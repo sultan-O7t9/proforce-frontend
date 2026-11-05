@@ -11,9 +11,13 @@ const navToggleStyles = twMerge(
 );
 
 const products = [
-  { name: "Proforce Phantom", slug: "proforce-phantom" },
-  { name: "Proforce Phantom+", slug: "proforce-phantom-plus" },
-  { name: "Proforce Apex", slug: "proforce-apex" },
+  { name: "Apex Flagship", slug: "apex-flagship" },
+  { name: "Apex Seven", slug: "apex-seven" },
+  { name: "Color PPF", slug: "color-ppf" },
+  { name: "Phantom+", slug: "phantom-plus" },
+  { name: "Phantom", slug: "phantom" },
+  { name: "Phantom Five", slug: "phantom-five" },
+  // { name: "Apex", slug: "apex" },
 ];
 ---
 
@@ -123,16 +127,20 @@ const products = [
                       href={ROUTES.PRODUCTS(product.slug, product.name).href}
                       class="hover:text-pf-yellow text-xs font-normal tracking-[1%] whitespace-nowrap text-white transition-colors"
                     >
-                      {product.name.split(" ")[0]}{" "}
                       <span
-                        class={
-                          product.name.split(" ")[1].toLowerCase() === "apex"
-                            ? "font-pf-mera-pro uppercase"
-                            : ""
-                        }
+                        class:list={[
+                          product.name.split(" ")[0].toLowerCase() === "color"
+                            ? "text-pf-red"
+                            : "",
+                          product.name.split(" ")[0].toLowerCase() === "apex" ||
+                          product.name.split(" ")[0].toLowerCase() === "color"
+                            ? "font-pf-mera-pro"
+                            : "",
+                        ]}
                       >
-                        {product.name.split(" ")[1]}
-                      </span>
+                        {product.name.split(" ")[0]}
+                      </span>{" "}
+                      {product.name.split(" ")[1]}
                     </a>
                   ))
                 }
@@ -210,7 +218,7 @@ const products = [
         ease: "power2.out",
       });
       gsap.to(productsAccordion, {
-        maxHeight: "166px",
+        maxHeight: "200px",
         duration: 0.3,
         ease: "power2.out",
         onComplete: () => {
