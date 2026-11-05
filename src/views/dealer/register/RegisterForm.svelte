@@ -101,7 +101,7 @@
             class="max-container px-4 py-8 sm:px-8 md:px-16.5 md:py-17.5 lg:px-[clamp(1rem,6.2vw+1rem,100px)]"
         >
             <div
-                class="bg-pf-gohst-white/50 flex flex-col items-center justify-center gap-8.75 rounded-lg px-4 py-8 md:gap-17.5 md:px-10 md:py-15"
+                class="bg-pf-ghost-white/50 flex flex-col items-center justify-center gap-8.75 rounded-lg px-4 py-8 md:gap-17.5 md:px-10 md:py-15"
             >
                 <div class="flex flex-col gap-4 md:gap-6">
                     <h1

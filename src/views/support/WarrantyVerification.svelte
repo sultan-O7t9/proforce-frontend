@@ -59,7 +59,7 @@
 <div
     id="tab-verification"
     style="display: none; opacity: 0;"
-    class="tab-panel bg-pf-gohst-white/50 rounded-lg px-4 py-8 sm:px-8 md:px-10 md:py-18.5 lg:px-15"
+    class="tab-panel bg-pf-ghost-white/50 rounded-lg px-4 py-8 sm:px-8 md:px-10 md:py-18.5 lg:px-15"
 >
     {#if viewState === "form"}
         <h3 class="font-pf-galano-grotesque mb-8 md:mb-15 text-xl md:text-2xl font-bold tracking-[2%] capitalize">

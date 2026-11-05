@@ -72,7 +72,7 @@
         </h6>
     </div>
 
-    <div class="bg-pf-gohst-white/50 flex flex-col items-center justify-between gap-6 rounded-lg px-4 py-8 sm:px-8 md:flex-row md:px-10 md:py-18.5 lg:px-15">
+    <div class="bg-pf-ghost-white/50 flex flex-col items-center justify-between gap-6 rounded-lg px-4 py-8 sm:px-8 md:flex-row md:px-10 md:py-18.5 lg:px-15">
       {#if !isSubmitted}
             <form
                 class="font-pf-galano-grotesque flex w-full max-w-120 flex-1 flex-col gap-6 md:gap-10 mx-auto"

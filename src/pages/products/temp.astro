@@ -1,319 +1,438 @@
 ---
-export function getStaticPaths() {
-  return [
-    { params: { slug: "proforce-phantom", id: "1", name: "Proforce Phantom" } },
-  ];
-}
-import MapImage from "@/assets/img/home/map.svg";
+import PhantomBg from "@/assets/img/products/bg-phantom.webp";
+import PhantomPlusBg from "@/assets/img/products/bg-phantom-plus.webp";
+import PhantomSatiBg from "@/assets/img/products/bg-phantom-five.webp";
+import PhantomFiveBg from "@/assets/img/products/bg-phantom-sati.webp";
+import ApexFlagshipBg from "@/assets/img/products/bg-apex-flagship.webp";
+import ApexSevenBg from "@/assets/img/products/bg-apex-seven.webp";
+import ColorPPF from "@/assets/img/products/bg-color-ppf.webp";
 
-import { getImage } from "astro:assets";
+import IconResistance from "@/components/icons/products/features/IconResistance.astro";
+import IconProtection from "@/components/icons/products/features/IconProtection.astro";
+import IconHealing from "@/components/icons/products/features/IconHealing.astro";
+import IconHydrophobic from "@/components/icons/products/features/IconHydrophobic.astro";
 
-import MainLayout from "@/layouts/MainLayout.astro";
-
-import HeroBg from "@/assets/img/phantom-bg.png";
-import JetSvg from "@/assets/img/jet.svg";
-import TempProductBg from "@/assets/img/temp-product-bg.png";
-import MainButton from "@/components/buttons/MainButton.svelte";
-
-const optimizedBg = await getImage({
-  src: HeroBg,
-  format: "webp",
-  width: 1366,
-});
-
-import IconResistance from "@/assets/img/icon-resistance.svg";
-import IconProtection from "@/assets/img/icon-protection.svg";
-import IconHydrophobic from "@/assets/img/icon-hydrophobic.svg";
-import IconHealing from "@/assets/img/icon-healing.svg";
-
-const product = {
-  id: 1,
-  title: "Proforce Phantom",
-  thickness: "7 mil",
-  warranty: "6 years",
-  image: "/images/products/product-phantom-plus.png",
-  features: [
-    {
-      id: 1,
-      title: "IMPACT RESISTANCE",
-      description: "Defends against rock chips, bug acids, and road debris.",
-      icon: IconResistance,
+const products = [
+  // Phantom
+  {
+    id: 1,
+    background: PhantomBg,
+    colors: {
+      textHeadingMain: "text-[#4D5A71]",
+      textWarranty: "text-white/5",
+      textWarrantyStroke:
+        "[-webkit-text-stroke:1px_white] md:[-webkit-text-stroke:2px_white]",
+      textHeadingStroke: "[-webkit-text-stroke:1px_#4D5A71]",
+      stroke: "#21314D",
+      fill: "#FDD637",
     },
-    {
-      id: 2,
-      title: "UV PROTECTION",
+    descriptionTitle: "Premium Everyday Protection",
+    video: "/vids/phantom.mp4",
+    title: "Proforce Phantom",
+    slug: "phantom",
+    thickness: "7 mil",
+    warranty: "6 years",
+    technology: {
+      heading: "HIGH-GLOSS FINISH",
       description:
-        "Prevents fading and yellowing from harsh sunlight exposure.",
-      icon: IconProtection,
+        "A crystal-clear topcoat enhances your paint's original look with brilliant shine, hydrophobic defense and everyday protection.",
     },
-    {
-      id: 3,
-      title: "HYDROPHOBIC",
+    image: "/images/products/product-phantom.webp",
+    sku: "PFP7-60-50",
+    description:
+      "Premium protection for the everyday driver. A 7-mil invisible shield defends against daily rock chips, bug splatter and sun damage while keeping your original paint bright and glossy.",
+    features: [
+      {
+        id: 1,
+        title: "Daily Armor",
+        description:
+          "Invisible 7-mil shield guards paint from stone chips and bug splatter.",
+        icon: IconResistance,
+      },
+      {
+        id: 2,
+        title: "Sun Barrier",
+        description:
+          "UV-blocking film keeps paint vibrant and the film crystal clear.",
+        icon: IconProtection,
+      },
+      {
+        id: 3,
+        title: "Easy Clean",
+        description:
+          "Water-repelling surface keeps dirt and mud from sticking for faster washes.",
+        icon: IconHydrophobic,
+      },
+      {
+        id: 4,
+        title: "Heat Healing",
+        description:
+          "Warm sun fades light swirl marks and scuffs, keeping paint fresh.",
+        icon: IconHealing,
+      },
+    ],
+  },
+  // Phantom+
+  {
+    id: 2,
+    background: PhantomBg,
+    colors: {
+      textHeadingMain: "text-[#4D5A71]",
+      textWarranty: "text-white/5",
+      textWarrantyStroke:
+        "[-webkit-text-stroke:1px_white] md:[-webkit-text-stroke:2px_white]",
+      textHeadingStroke: "[-webkit-text-stroke:1px_#4D5A71]",
+      stroke: "#21314D",
+      fill: "#FDD637",
+    },
+    descriptionTitle: "PRO-GRADE PROTECTION",
+    video: "/vids/phantom-plus.mp4",
+    title: "Proforce Phantom+",
+    slug: "phantom-plus",
+    thickness: "8 mil",
+    warranty: "6 years",
+    technology: {
+      heading: "ACTIVE SELF-HEALING",
       description:
-        "Advanced top coat repels water and makes cleaning effortless.",
-      icon: IconHydrophobic,
+        "Advanced elastomeric polymer in an 8-mil shield actively heals surface scratches and swirl marks with natural heat exposure.",
     },
-    {
-      id: 4,
-      title: "SELF-HEALING",
+    image: "/images/products/product-phantom-plus.webp",
+    sku: "PFP8-60-50",
+    description:
+      "Pro-grade protection for drivers on rough roads every day. A tough 8-mil shield with active self-healing defends against stone chips and highway wear, staying virtually invisible year-round.",
+    features: [
+      {
+        id: 1,
+        title: "Highway Armor",
+        description:
+          "Tough 8-mil film cushions your paint against tons of road grit and heavy speed.",
+        icon: IconResistance,
+      },
+      {
+        id: 2,
+        title: "Water Beading",
+        description:
+          "Hydrophobic behavior sends rainwater running right off your car.",
+        icon: IconHydrophobic,
+      },
+      {
+        id: 3,
+        title: "UV Guard",
+        description:
+          "Anti-yellowing formula blocks UV rays to prevent fading and hazing.",
+        icon: IconProtection,
+      },
+      {
+        id: 4,
+        title: "Active Heating",
+        description:
+          "Advanced polymer snaps open to heal wash-day surface scratches in seconds.",
+        icon: IconHealing,
+      },
+    ],
+  },
+  // Apex Flagship
+  {
+    id: 3,
+    background: PhantomBg,
+    colors: {
+      textHeadingMain: "text-[#4D5A71]",
+      textWarranty: "text-white/5",
+      textWarrantyStroke:
+        "[-webkit-text-stroke:1px_white] md:[-webkit-text-stroke:2px_white]",
+      textHeadingStroke: "[-webkit-text-stroke:1px_#4D5A71]",
+      stroke: "#21314D",
+      fill: "#FDD637",
+    },
+    descriptionTitle: "THE ULTIMATE PROTECTION",
+    video: "/vids/apex-flagship.mp4",
+    title: "Proforce Apex Flagship",
+    slug: "apex-flagship",
+    thickness: "8.5 mil",
+    warranty: "10 years",
+    technology: {
+      heading: "EVOCOAT TECHNOLOGY™",
       description:
-        "Minor scratches and swirl marks vanish with heat application.",
-      icon: IconHealing,
+        "Our proprietary nano-ceramic topcoat intensifies gloss to a mirror-like finish, repels water and stains, and shields paint from UV damage.",
     },
-  ],
-};
+    image: "/images/products/product-apex-flagship.webp",
+    sku: "PAF-85-50",
+    description:
+      "The apex of paint protection, built for owners who accept nothing less. An ultra-tough 8.5-mil shield defends against rock chips and road hazards, while mirror-deep EVOCOAT TECHNOLOGY™ keeps your car flawless for years.",
+    features: [
+      {
+        id: 1,
+        title: "Ultimate Armor",
+        description:
+          "Supreme 8.5-mil shield blocks rock chips, road debris and bug acids.",
+        icon: IconResistance,
+      },
+      {
+        id: 2,
+        title: "Ceramic Shield",
+        description:
+          "Built-in slickness nano-topcoat repels water, mud and dust for far easier washes.",
+        icon: IconHydrophobic,
+      },
+      {
+        id: 3,
+        title: "Mirror Gloss",
+        description:
+          "Evocoat topcoat gives deep, wet look, at 8.5 mil thickness and lasting shielding.",
+        icon: IconProtection,
+      },
+      {
+        id: 4,
+        title: "Scratch Healing",
+        description:
+          "Heat-activated topcoat erases scratches and scuffs with a blast from the sun or a heat gun.",
+        icon: IconHealing,
+      },
+    ],
+  },
+  // Apex Seven
+  {
+    id: 4,
+    background: PhantomBg,
+    colors: {
+      textHeadingMain: "text-[#4D5A71]",
+      textWarranty: "text-white/5",
+      textWarrantyStroke:
+        "[-webkit-text-stroke:1px_white] md:[-webkit-text-stroke:2px_white]",
+      textHeadingStroke: "[-webkit-text-stroke:1px_#4D5A71]",
+      stroke: "#21314D",
+      fill: "#FDD637",
+    },
+    descriptionTitle: "HEAVY-DUTY ARMOR",
+    video: "/vids/apex-seven.mp4",
+    title: "Proforce Apex Seven",
+    slug: "apex-seven",
+    thickness: "8.5 mil",
+    warranty: "7 years",
+    technology: {
+      heading: "EVOCOAT TECHNOLOGY™",
+      description:
+        "Heavy-duty 8.5-mil film paired with Evocoat nano-ceramic technology for maximum impact defense and a rich, stain-resistant gloss.",
+    },
+    image: "/images/products/product-apex-seven.webp",
+    sku: "PAS-85-50",
+    description:
+      "Heavy-duty protection for tough roads and harsh weather. Extra-thick 8.5-mil armor and EVOCOAT TECHNOLOGY™ defend your paint from gravel, salt and grime preserving showroom-new look for years.",
+    features: [
+      {
+        id: 1,
+        title: "Heavy Armor",
+        description:
+          "Extra-thick 8.5-mil film guards off gravel, stone chips and road salt.",
+        icon: IconResistance,
+      },
+      {
+        id: 2,
+        title: "Stain Defense",
+        description:
+          "Evocoat resilient coat repels tree sap, bird droppings and road grime.",
+        icon: IconHydrophobic,
+      },
+      {
+        id: 3,
+        title: "Gloss Clarity",
+        description:
+          "Distortion-free clarity enriches factory color with deep, high-gloss brilliance.",
+        icon: IconProtection,
+      },
+      {
+        id: 4,
+        title: "Swirl Healing",
+        description:
+          "Warm sun smooths light scuffs and wash swirls to a restored finish.",
+        icon: IconHealing,
+      },
+    ],
+  },
+  // Phantom Five
+  {
+    id: 5,
+    background: PhantomBg,
+    colors: {
+      textHeadingMain: "text-[#4D5A71]",
+      textWarranty: "text-white/5",
+      textWarrantyStroke:
+        "[-webkit-text-stroke:1px_white] md:[-webkit-text-stroke:2px_white]",
+      textHeadingStroke: "[-webkit-text-stroke:1px_#4D5A71]",
+      stroke: "#21314D",
+      fill: "#FDD637",
+    },
+    descriptionTitle: "SMART DAILY DEFENSE",
+    video: "/vids/phantom-five.mp4",
+    title: "Proforce Phantom Five",
+    slug: "phantom-five",
+    thickness: "7.5 mil",
+    warranty: "5 years",
+    technology: {
+      heading: "EVERYDAY DEFENSE",
+      description:
+        "A glossy, crystal-clear topcoat with built-in hydrophobic protection repels water, dirt and road grime, so your vehicle looks newer, longer.",
+    },
+    image: "/images/products/product-phantom-five.webp",
+    sku: "PFP5-75-50",
+    description:
+      "Smart, dependable protection for your daily commute. A 7.5-mil barrier guards your car against road chips, sun damage and dirt, giving you peace of mind at outstanding value.",
+    features: [
+      {
+        id: 1,
+        title: "Commuter Armor",
+        description:
+          "Reliable 7.5-mil barrier absorbs highway pebbles and scouring road salt.",
+        icon: IconResistance,
+      },
+      {
+        id: 2,
+        title: "Slick Surface",
+        description:
+          "The ultra-glossy topcoat sheds water and road dust for quicker washes.",
+        icon: IconHydrophobic,
+      },
+      {
+        id: 3,
+        title: "Fade Guard",
+        description:
+          "Filters harsh sunlight to protect paint from early fading.",
+        icon: IconProtection,
+      },
+      {
+        id: 4,
+        title: "Sun Healing",
+        description:
+          "Light wash line and product-V-fade marks-perk-up in warm sunlight.",
+        icon: IconHealing,
+      },
+    ],
+  },
+  // Phantom Satin
+  {
+    id: 6,
+    background: PhantomBg,
+    colors: {
+      textHeadingMain: "text-[#4D5A71]",
+      textWarranty: "text-white/5",
+      textWarrantyStroke:
+        "[-webkit-text-stroke:1px_white] md:[-webkit-text-stroke:2px_white]",
+      textHeadingStroke: "[-webkit-text-stroke:1px_#4D5A71]",
+      stroke: "#21314D",
+      fill: "#FDD637",
+    },
+    descriptionTitle: "MATTE FINISH WITH PROTECTION",
+    video: "/vids/phantom-satin.mp4",
+    title: "Proforce Phantom Satin",
+    slug: "phantom-satin",
+    thickness: "7.5 mil",
+    warranty: "6 years",
+    technology: {
+      heading: "SATIN MATTE FINISH",
+      description:
+        "A refined satin topcoat creates a smooth, low-sheen matte look while adding hydrophobic defense and UV protection against everyday road hazards.",
+    },
+    image: "/images/products/product-phantom-satin.webp",
+    sku: "PFPS-75-50",
+    description:
+      "Premium protection with a bold, modern satin finish. A 7.5-mil clear shield guards your paint from rock chips, road debris and UV fading while giving your car a smooth, understated matte look.",
+    features: [
+      {
+        id: 1,
+        title: "Satin Armor",
+        description:
+          "Durable 7.5-mil protection guards road-salt debris and daily scuffs.",
+        icon: IconResistance,
+      },
+      {
+        id: 2,
+        title: "Easy Care",
+        description:
+          "Hydrophobic barrier repels water, mud and road-mud for quick, easy washes.",
+        icon: IconHydrophobic,
+      },
+      {
+        id: 3,
+        title: "Matte Finish",
+        description:
+          "Transforms gloss paint into a smooth, rich matte look with a premium feel.",
+        icon: IconProtection,
+      },
+      {
+        id: 4,
+        title: "Heat Recovery",
+        description:
+          "Warm sun fades light swirls and scuffs, keeping the satin finish fresh.",
+        icon: IconHealing,
+      },
+    ],
+  },
+];
+// // Phantom Plus
+//   {
+//     id: 2,
+//     background: PhantomPlusBg,
+//     colors: {
+//       textHeadingMain: "text-[#4D5A71]",
+//       textWarranty: "text-white/5",
+//       textWarrantyStroke:
+//         "[-webkit-text-stroke:1px_white] md:[-webkit-text-stroke:2px_white]",
+//       textHeadingStroke: "[-webkit-text-stroke:1px_#4D5A71]",
+//       stroke: "#21314D",
+//       fill: "#FDD637",
+//       // text: "text-pf-navy",
+//       // bg: "bg-pf-navy",
+//       // border: "border-pf-navy",
+//       // hover: {
+//       //   text: "hover:text-pf-navy",
+//       //   bg: "hover:bg-pf-navy",
+//       //   border: "hover:border-pf-navy",
+//       // },
+//     },
+//     descriptionTitle: "Pro-Grade Protection",
+//     video: "/vids/phantom-plus.mp4",
+//     title: "Proforce Phantom Plus",
+//     slug: "phantom-plus",
+//     thickness: "8 mil",
+//     warranty: "6 years",
+//     technology: {
+//       heading: "Pro-Grade Protection",
+//       description:
+//         "Pro-grade protection for drivers on rough roads every day. A tough 8-mil shield with active self-healing defends against stone chips and highway wear, staying virtually invisible year-round.",
+//     },
+//     image: "/images/products/product-phantom.webp",
+//     sku: "PFP7-60-50",
+//     description:
+//       "Premium protection for the everyday driver. A 7-mil invisible shield defends against daily rock chips, bug splatter and sun damage while keeping your original paint bright and glossy.",
+//     features: [
+//       {
+//         id: 1,
+//         title: "Daily Armor",
+//         description:
+//           "Invisible 7-mil shield guards paint from stone chips and bug splatter.",
+//         icon: IconResistance,
+//       },
+//       {
+//         id: 2,
+//         title: "Sun Barrier",
+//         description:
+//           "UV-blocking film keeps paint vibrant and the film crystal clear.",
+//         icon: IconProtection,
+//       },
+//       {
+//         id: 3,
+//         title: "Easy Clean",
+//         description:
+//           "Water-repelling surface keeps dirt and mud from sticking for faster washes.",
+//         icon: IconHydrophobic,
+//       },
+//       {
+//         id: 4,
+//         title: "Heat Healing",
+//         description:
+//           "Warm sun fades light swirl marks and scuffs, keeping paint fresh.",
+//         icon: IconHealing,
+//       },
+//     ],
+//   },
 ---
-
-<MainLayout title="Home" className="relative">
-  <Fragment slot="head">
-    <link
-      rel="preload"
-      as="image"
-      href={optimizedBg.src}
-      fetchpriority="high"
-    />
-  </Fragment>
-  <section
-    class={"bg-pf-navy hero-section-container sticky top-0 flex min-h-[85vh] flex-col items-start justify-center bg-cover bg-right px-8 py-5 md:px-12 lg:px-[clamp(1rem,6.2vw+1rem,100px)]"}
-    style={`background-image: url('${optimizedBg.src}');`}
-  >
-    <div class="max-container flex w-full flex-col gap-12 md:gap-16">
-      <h2
-        class="font-pf-mera-pro flex flex-col text-[clamp(1rem,7vw,45px)] leading-10 tracking-[15%] text-white uppercase md:tracking-[18%] lg:leading-20"
-      >
-        <span class="animate-slide-up opacity-0"> Proforce </span>
-        <span
-          class="animate-slide-up text-transparent opacity-0 [-webkit-text-stroke:1.5px_white] lg:[-webkit-text-stroke:2px_white]"
-        >
-          Phantom
-        </span>
-      </h2>
-      <h4
-        class="font-pf-galano-grotesque text-[30px] tracking-[20%] text-white uppercase"
-      >
-        PFP7-60-50
-      </h4>
-    </div>
-  </section>
-  <section
-    class="bg-pf-gohst-white relative z-1 px-8 pt-12 pb-6 text-center md:pt-20 md:pb-20"
-  >
-    <h3
-      class="font-pf-mera-pro text-pf-navy-dark mx-auto mb-5 text-xs tracking-[25%] uppercase md:mb-12 md:text-sm"
-    >
-      Proforce Phantom
-    </h3>
-    <p
-      class="font-pf-galano-grotesque text-pf-navy-dark mx-auto max-w-218.5 text-base leading-8 sm:text-2xl md:leading-11"
-    >
-      Designed for the daily driver who refuses to compromise on aesthetics.
-      Proforce Phantom delivers an invisible, resilient shield against road
-      debris, rock chips, and harsh elements, all while maintaining absolute
-      clarity.
-    </p>
-    <!-- <div class="bg-pf-gohst-white absolute left-0 h-62.75 w-full"></div> -->
-  </section>
-  <section class="relative z-1 -m-1">
-    <!-- <img style={`background-image: url('${WarrantyBg.src}');`} class="w-full" /> -->
-    <!-- <WarrantyBg class="max-h-125.5 w-full" /> -->
-    <div class="relative">
-      <div class="absolute -bottom-px left-0 h-1/2 w-full bg-white"></div>
-      <div class="bg-pf-gohst-white absolute -top-px left-0 h-1/2 w-full"></div>
-      <div
-        class="bg-pf-navy-dark relative flex max-h-125.5 w-full items-center justify-center py-20 [clip-path:polygon(0_0,100%_22%,100%_78%,0%_100%)] md:h-[65vh] md:py-0"
-      >
-        <JetSvg class="absolute top-0 left-0 h-full" />
-        <h3
-          class="font-pf-mera-pro relative flex flex-col items-center gap-1 text-4xl tracking-[12%] whitespace-break-spaces text-[#4D5A71] md:block md:text-[80px]"
-        >
-          <span
-            class="font-pf-galano-grotesque relative font-extrabold text-white/5 uppercase md:text-[88px]"
-            ><span
-              class="absolute -left-0.5 w-full text-transparent [-webkit-text-stroke:2px_white]"
-              >6 years</span
-            >6 years</span
-          >{" "}<span class="relative"
-            ><span
-              class="absolute -right-0.5 text-transparent opacity-50 [-webkit-text-stroke:1px_#4D5A71]"
-              >Warranty</span
-            >Warranty</span
-          >
-        </h3>
-      </div>
-    </div>
-
-    <div class="relative z-1 bg-white px-8 md:px-25">
-      <!-- <div class="relative z-1 -mt-10 px-25"> -->
-
-      <div
-        class="max-container relative flex flex-col items-end justify-between gap-4 py-8 md:flex-row md:py-25"
-      >
-        <div class="order-2 mt-4 text-center md:mt-0 md:text-left">
-          <h6
-            class="font-pf-mera-pro text-pf-navy mb-3 text-xs tracking-[25%] uppercase opacity-50 md:mb-5 md:text-sm"
-          >
-            The Technology
-          </h6>
-          <h5
-            class="font-pf-galano-grotesque text-pf-navy mb-4 text-3xl font-bold uppercase md:mb-7 md:text-[50px]"
-          >
-            hyper-flex TECH
-          </h5>
-          <p
-            class="font-pf-galano-grotesque text-pf-navy-dark mb-7 max-w-165.75 text-base leading-9 opacity-80 md:mb-13 md:text-xl"
-          >
-            Our proprietary hyper-flex technology ensures the film contours
-            smoothly around the most aggressive curves without any risk of glue
-            shifting or top-coat distortion.
-          </p>
-          <MainButton
-            client:load
-            label="Download Specs"
-            href=""
-            className="text-pf-navy-dark border-pf-navy-dark hover:bg-pf-navy hover:border-pf-navy flex justify-center rounded-sm border bg-transparent px-5 py-3.5 text-sm font-semibold tracking-[1%] transition-colors duration-200 hover:text-white sm:w-4/5 md:max-w-62.5 md:px-4 md:py-4 md:text-base"
-          />
-        </div>
-        <div
-          class="relative right-0 order-1 h-auto w-full overflow-hidden rounded-xl bg-red-500 md:absolute md:order-3 md:h-154.5 md:w-86.75"
-        >
-          <img src={TempProductBg.src} class="h-full object-cover" />
-        </div>
-      </div>
-    </div>
-    <!-- Product Specs-->
-    <div class="bg-pf-gohst-white">
-      <div
-        class="max-container active z-10 col-start-1 row-start-1 px-8 pt-12 pb-14 opacity-100 transition-opacity duration-500 md:px-25 md:pt-25 md:pb-20"
-      >
-        <h6
-          class="mb-10 flex items-center justify-center gap-4 text-center text-xl font-bold tracking-[2%] uppercase md:mb-20 md:text-[60px]"
-        >
-          <span
-            >{product.thickness}{" "}
-            <span class="font-normal">Thickness</span></span
-          >
-        </h6>
-
-        <div
-          class="inset-0 mx-auto grid w-full max-w-292.75 grid-cols-1 items-center justify-items-center gap-8 md:grid-cols-[1fr_48.9%_1fr] md:gap-2"
-        >
-          <!-- Left Features (2 items) -->
-          <div
-            class="order-2 flex flex-col justify-between gap-8 text-left md:order-1 md:gap-4"
-          >
-            {
-              product.features.slice(0, 2).map((feature) => (
-                <div class="feature-item">
-                  <feature.icon class="mb-3 ml-0.5 md:mb-5" />
-                  <h3 class="slide-feature-title text-pf-navy font-pf-galano-grotesque mb-1 text-base font-bold md:text-lg">
-                    {feature.title}
-                  </h3>
-                  <p class="slide-feature-desc text-pf-navy font-pf-galano-grotesque text-xs leading-5 tracking-normal opacity-70 md:text-[13px]">
-                    {feature.description}
-                  </p>
-                </div>
-              ))
-            }
-          </div>
-
-          <!-- Center Image with Blur Transition -->
-          {
-            /* <div class="slide-image-wrapper flex flex-col items-center justify-center relative w-full order-1 md:order-2 "> */
-          }
-          <img
-            src={product.image}
-            alt={product.title}
-            class={`slide-image order-1 md:order-2 object-contain aspect-520/242 max-w-[520px] transition-all duration-700 w-full ease-out ${0 === 0 ? "filter-none scale-100" : "blur-xl scale-110 object-center"}`}
-          />
-
-          {/* </div> */}
-
-          <div
-            class="order-2 flex flex-col justify-between gap-8 text-left md:order-1 md:gap-4"
-          >
-            {
-              product.features.slice(2, 4).map((feature) => (
-                <div class="feature-item">
-                  <feature.icon class="mb-3 ml-0.5 md:mb-5" />
-                  <h3 class="slide-feature-title text-pf-navy font-pf-galano-grotesque mb-1 text-base font-bold md:text-lg">
-                    {feature.title}
-                  </h3>
-                  <p class="slide-feature-desc text-pf-navy font-pf-galano-grotesque text-xs leading-5 tracking-normal opacity-70 md:text-[13px]">
-                    {feature.description}
-                  </p>
-                </div>
-              ))
-            }
-          </div>
-          <!-- Right Features (2 items) -->
-          <!-- <div class="order-3 flex flex-col justify-between gap-4 text-left">
-            {
-              product.features.slice(2, 4).map((feature) => (
-                <div class="feature-item">
-                  <feature.icon class="mb-5 ml-0.5" />
-
-                  <h3 class="slide-feature-title text-pf-navy font-pf-galano-grotesque mb-1 text-base font-bold md:text-lg">
-                    {feature.title}
-                  </h3>
-                  <p class="slide-feature-desc text-pf-navy font-pf-galano-grotesque text-xs leading-5 tracking-normal opacity-70 md:text-[13px]">
-                    {feature.description}
-                  </p>
-                </div>
-              ))
-            }
-          </div> -->
-        </div>
-      </div>
-    </div>
-    <!-- Map -->
-    <div class="bg-pf-gohst-white -mt-0.5 px-4 pb-20 md:px-12.5">
-      <div
-        class="max-container bg-linear-to-r from-[#21314D] to-[#0D1833] p-4.5 md:p-11.25"
-      >
-        <div
-          class="flex flex-col justify-between border border-white/40 p-8 md:flex-row md:p-3.5"
-        >
-          <div
-            class="font-pf-galano-grotesque flex flex-col justify-end pb-7 pl-0 text-center md:pl-12 md:text-left"
-          >
-            <h5
-              class="mb-4 text-lg font-bold tracking-[5%] text-white uppercase md:text-[28px]"
-            >
-              Ready to Protect your Vehicle?
-            </h5>
-            <p
-              class="mb-8 max-w-136.75 text-[15px] leading-6.75 font-normal text-white/80"
-            >
-              Flawless film requires flawless application. Connect with a
-              certified Proforce installer today for a custom quote.
-            </p>
-            <MainButton
-              client:load
-              label="View Nearby Installers"
-              href=""
-              className="text-pf-navy flex max-w-75 justify-center border-white bg-white px-6 py-4.5 text-xs font-semibold tracking-[1%] transition-colors duration-200 hover:bg-transparent hover:text-white md:px-11 md:py-4.5 md:text-sm"
-            />
-          </div>
-          <div class="flex-1">
-            <img
-              src={MapImage.src}
-              class="ml-auto max-h-70.75 object-contain"
-              alt="Proforce Installer Locations Map - Worldwide"
-            />
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-</MainLayout>
-<script>
-  const header = document.querySelector(".main-header") as HTMLElement | null;
-  const heroSectionCotnainer = document.querySelector(
-    ".hero-section-container",
-  ) as HTMLElement | null;
-
-  if (header && heroSectionCotnainer) {
-    heroSectionCotnainer.style.paddingTop =
-      header.getBoundingClientRect().height + "px";
-  }
-</script>

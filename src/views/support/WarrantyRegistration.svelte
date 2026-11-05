@@ -111,7 +111,7 @@
 
 <div
     id="tab-registration"
-    class="tab-panel relative bg-pf-gohst-white/50 rounded-lg px-4 py-8 sm:px-8 md:px-10 md:py-18.5 lg:px-15"
+    class="tab-panel relative bg-pf-ghost-white/50 rounded-lg px-4 py-8 sm:px-8 md:px-10 md:py-18.5 lg:px-15"
 >
     {#if viewState === "form"}
         <h3 class="font-pf-galano-grotesque mb-8 text-xl font-bold tracking-[2%] capitalize md:mb-15 md:text-2xl">

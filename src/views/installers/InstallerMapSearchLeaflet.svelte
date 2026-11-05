@@ -396,7 +396,7 @@
 
 <div class="max-container flex flex-col gap-3.75 w-full">
   {#each Object.entries(dynamicOtherGrouped) as [countryName, installers]}
-    <div class="bg-pf-gohst-white px-10 pt-10 pb-8 md:px-14 md:pt-18.5 md:pb-15 lg:px-20">
+    <div class="bg-pf-ghost-white px-10 pt-10 pb-8 md:px-14 md:pt-18.5 md:pb-15 lg:px-20">
       <h3 class="font-pf-galano-grotesque text-pf-black mb-6 text-xl font-bold tracking-[2%] uppercase md:mb-12.5 md:text-[40px]">
         {countryName}
       </h3>
