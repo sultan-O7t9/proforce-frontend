@@ -2,8 +2,10 @@
 import MapImage from "@/assets/img/home/map.svg";
 import { getImage } from "astro:assets";
 import MainLayout from "@/layouts/MainLayout.astro";
-import PhantomBg from "@/assets/img/products/phantom.webp";
-import PhantomPlusBg from "@/assets/img/products/phantom-plus.webp";
+import PhantomBg from "@/assets/img/products/bg-phantom.webp";
+import PhantomPlusBg from "@/assets/img/products/bg-phantom-plus.webp";
+import PhantomSatiBg from "@/assets/img/products/bg-phantom-five.webp";
+import PhantomFiveBg from "@/assets/img/products/bg-phantom-sati.webp";
 import ApexBg from "@/assets/img/products/apex.webp";
 import JetSvg from "@/assets/img/jet.svg";
 import TempProductBg from "@/assets/img/temp-product-bg.png";
@@ -21,6 +23,16 @@ export function getStaticPaths() {
     {
       id: 1,
       background: PhantomBg,
+      colors: {
+        text: "text-pf-navy",
+        bg: "bg-pf-navy",
+        border: "border-pf-navy",
+        hover: {
+          text: "hover:text-pf-navy",
+          bg: "hover:bg-pf-navy",
+          border: "hover:border-pf-navy",
+        },
+      },
       video: "/vids/phantom.mp4",
       title: "Proforce Phantom",
       slug: "proforce-phantom",
@@ -68,6 +80,16 @@ export function getStaticPaths() {
     },
     {
       id: 2,
+      colors: {
+        text: "text-pf-navy",
+        bg: "bg-pf-navy",
+        border: "border-pf-navy",
+        hover: {
+          text: "hover:text-pf-navy",
+          bg: "hover:bg-pf-navy",
+          border: "hover:border-pf-navy",
+        },
+      },
       video: "/vids/phantom-plus.mp4",
       background: PhantomPlusBg,
       title: "Proforce Phantom+",
@@ -117,6 +139,16 @@ export function getStaticPaths() {
     {
       id: 3,
       video: "/vids/apex.mp4",
+      colors: {
+        text: "text-pf-black",
+        bg: "bg-pf-black",
+        border: "border-pf-black",
+        hover: {
+          text: "hover:text-pf-black",
+          bg: "hover:bg-pf-black",
+          border: "hover:border-pf-black",
+        },
+      },
       background: ApexBg,
       title: "Proforce Apex",
       productColor: "primary",
@@ -220,9 +252,9 @@ const subName = titleParts.slice(1).join(" ");
         </span>
         <span
           class={twMerge(
-            "animate-slide-up text-transparent opacity-0 [-webkit-text-stroke:1.5px_white] lg:[-webkit-text-stroke:2px_white]",
-            subName.toLowerCase() === "apex"
-              ? "[-webkit-text-stroke:1.5px_#FDD637] lg:[-webkit-text-stroke:2px_#FDD637]"
+            "animate-slide-up text-transparent opacity-0 [-webkit-text-stroke:1.5px_#FDD637] lg:[-webkit-text-stroke:2px_#FDD637]",
+            subName.toLowerCase() === "color"
+              ? "[-webkit-text-stroke:1.5px_#AE3D66] lg:[-webkit-text-stroke:2px_#AE3D66]"
               : "",
           )}
         >
@@ -319,6 +351,7 @@ const subName = titleParts.slice(1).join(" ");
           >
             {product.technology.description}
           </p>
+
           <MainButton
             client:load
             label="Download Specs"
