@@ -8,6 +8,7 @@ import PhantomSatinBg from "@/assets/img/products/bg-phantom-satin.webp";
 import PhantomFiveBg from "@/assets/img/products/bg-phantom-five.webp";
 import ApexFlagshipBg from "@/assets/img/products/bg-apex-flagship.webp";
 import ApexSevenBg from "@/assets/img/products/bg-apex-seven.webp";
+import ColorPPFBg from "@/assets/img/products/bg-color-ppf.webp";
 import ApexBg from "@/assets/img/products/apex.webp";
 import JetSvg from "@/assets/img/jet.svg";
 import TempProductBg from "@/assets/img/temp-product-bg.png";
@@ -26,6 +27,67 @@ import { twMerge } from "tailwind-merge";
 
 export function getStaticPaths() {
   const products = [
+    // Color PPF
+    {
+      id: 7,
+      background: ColorPPFBg,
+      colors: {
+        warrantyBg: "bg-pf-black",
+        textHeadingMain: "text-[#7C2E4D]",
+        textWarranty: "text-[#AE3D66]/10",
+        textWarrantyStroke:
+          "[-webkit-text-stroke:1px_#AE3D66] md:[-webkit-text-stroke:2px_#AE3D66]",
+        textHeadingStroke: "[-webkit-text-stroke:1px_#AE3D66]",
+        stroke: "#060A14",
+        fill: "#AE3D66",
+        textHeading: "text-[#AE3D66]",
+      },
+      descriptionTitle: "Color That Protects",
+      video: "/vids/phantom.mp4",
+      title: "Proforce Color PPF",
+      slug: "color-ppf",
+      thickness: "7.5 mil",
+      warranty: "5 years",
+      technology: {
+        heading: "RICH COLOR FINISH",
+        description:
+          "Color pigments are built directly into resilient polyurethane film for a flawless, paint-like finish and everyday road protection.",
+      },
+      image: "/images/products/product-color-ppf.webp",
+      sku: "PFP7-60-50",
+      description:
+        "Change your car's color without giving up protection. Proforce Color PPF pairs rich, paint-like color with a 7.5-mil shield that defends against rock chips and heals light scratches, something standard vinyl can't do.",
+      features: [
+        {
+          id: 1,
+          title: "Rock Armor",
+          description:
+            "Durable 7.5-mil film delivers bold color with real stone-chip defense.",
+          icon: IconResistance,
+        },
+        {
+          id: 2,
+          title: "Rich Color",
+          description:
+            "Deep, paint-like color with a smooth, high-gloss shine vinyl can't match.",
+          icon: IconProtection,
+        },
+        {
+          id: 3,
+          title: "Color Lock",
+          description:
+            "Hydrophobic, UV-resistant topcoat repels dirt and keeps color vibrant.",
+          icon: IconHydrophobic,
+        },
+        {
+          id: 4,
+          title: "Swirl Eraser",
+          description:
+            "Self-healing finish erases light swirls with heat for a flawless look.",
+          icon: IconHealing,
+        },
+      ],
+    },
     // Phantom
     {
       id: 1,
