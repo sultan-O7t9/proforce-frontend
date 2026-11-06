@@ -25,6 +25,8 @@ import IconHydrophobic from "@/components/icons/products/features/IconHydrophobi
 import { ROUTES } from "@/lib/site";
 import { twMerge } from "tailwind-merge";
 
+import ColorSlider from "@/components/ColorSlider.astro";
+
 export function getStaticPaths() {
   const products = [
     // Color PPF
@@ -101,6 +103,7 @@ export function getStaticPaths() {
         textHeadingStroke: "[-webkit-text-stroke:1px_#4D5A71]",
         stroke: "#21314D",
         fill: "#FDD637",
+        textHeading: "text-pf-navy-dark",
       },
       descriptionTitle: "Premium Everyday Protection",
       video: "/vids/phantom.mp4",
@@ -161,6 +164,7 @@ export function getStaticPaths() {
         textHeadingStroke: "[-webkit-text-stroke:1px_#4D5A71]",
         stroke: "#21314D",
         fill: "#FDD637",
+        textHeading: "text-pf-navy-dark",
       },
       descriptionTitle: "PRO-GRADE PROTECTION",
       video: "/vids/phantom-plus.mp4",
@@ -221,6 +225,7 @@ export function getStaticPaths() {
         textHeadingStroke: "[-webkit-text-stroke:1px_#51535A]",
         stroke: "#FFFFFF",
         fill: "#060A14",
+        textHeading: "text-pf-navy-dark",
       },
       descriptionTitle: "THE ULTIMATE PROTECTION",
       video: "/vids/apex.mp4",
@@ -281,6 +286,7 @@ export function getStaticPaths() {
         textHeadingStroke: "[-webkit-text-stroke:1px_#51535A]",
         stroke: "#FFFFFF",
         fill: "#060A14",
+        textHeading: "text-pf-navy-dark",
       },
       descriptionTitle: "HEAVY-DUTY ARMOR",
       video: "/vids/apex.mp4",
@@ -342,6 +348,7 @@ export function getStaticPaths() {
         textHeadingStroke: "[-webkit-text-stroke:1px_#4D5A71]",
         stroke: "#21314D",
         fill: "#FDD637",
+        textHeading: "text-pf-navy-dark",
       },
       descriptionTitle: "SMART DAILY DEFENSE",
       video: "/vids/phantom.mp4",
@@ -402,6 +409,7 @@ export function getStaticPaths() {
         textHeadingStroke: "[-webkit-text-stroke:1px_#4D5A71]",
         stroke: "#21314D",
         fill: "#FDD637",
+        textHeading: "text-pf-navy-dark",
       },
       descriptionTitle: "MATTE FINISH WITH PROTECTION",
       video: "/vids/phantom.mp4",
@@ -552,7 +560,10 @@ const customOrder = { 1: 0, 3: 1, 2: 2, 4: 3 };
     class="bg-pf-ghost-white relative z-1 px-8 pt-12 pb-6 text-center md:pt-20 md:pb-20"
   >
     <h3
-      class="font-pf-mera-pro text-pf-navy-dark product-title-heading mx-auto mb-5 text-[10px] tracking-[25%] uppercase md:mb-12 md:text-sm"
+      class:list={[
+        "font-pf-mera-pro product-title-heading mx-auto mb-5 text-[10px] tracking-[25%] uppercase md:mb-12 md:text-sm",
+        product.colors.textHeading,
+      ]}
     >
       {product.descriptionTitle}
     </h3>
@@ -633,37 +644,45 @@ const customOrder = { 1: 0, 3: 1, 2: 2, 4: 3 };
           />
         </div>
         <div class="-mt-8 px-10 md:mt-0 md:hidden md:px-0">
-          <div
-            class="tech-banner product-features-section relative right-0 bottom-[5vh] order-1 h-auto w-full overflow-hidden rounded-lg bg-gray-900 md:order-3 md:h-154.5 md:w-86.75 md:rounded-xl md:px-0 lg:absolute"
-          >
-            <video
-              autoplay
-              loop
-              muted
-              playsinline
-              class="h-full w-full object-cover"
-              aria-label="Technology background video"
-            >
-              <source src={product.video} type="video/mp4" />
-              Your browser does not support HTML5 video.
-            </video>
-          </div>
+          {
+            product.slug.includes("color") ? (
+              <ColorSlider client:load />
+            ) : (
+              <div class="tech-banner product-features-section relative right-0 bottom-[5vh] order-1 h-auto w-full overflow-hidden rounded-lg bg-gray-900 md:order-3 md:h-154.5 md:w-86.75 md:rounded-xl md:px-0 lg:absolute">
+                <video
+                  autoplay
+                  loop
+                  muted
+                  playsinline
+                  class="h-full w-full object-cover"
+                  aria-label="Technology background video"
+                >
+                  <source src={product.video} type="video/mp4" />
+                  Your browser does not support HTML5 video.
+                </video>
+              </div>
+            )
+          }
         </div>
-        <div
-          class="tech-banner product-features-section relative right-0 bottom-[5vh] order-1 hidden h-auto w-full overflow-hidden rounded-lg bg-gray-900 md:order-3 md:block md:h-154.5 md:w-86.75 md:rounded-xl md:px-0 lg:absolute"
-        >
-          <video
-            autoplay
-            loop
-            muted
-            playsinline
-            class="h-full w-full object-cover"
-            aria-label="Technology background video"
-          >
-            <source src={product.video} type="video/mp4" />
-            Your browser does not support HTML5 video.
-          </video>
-        </div>
+        {
+          product.slug.includes("color") ? (
+            <ColorSlider client:load />
+          ) : (
+            <div class="tech-banner product-features-section relative right-0 bottom-[5vh] order-1 hidden h-auto w-full overflow-hidden rounded-lg bg-gray-900 md:order-3 md:block md:h-154.5 md:w-86.75 md:rounded-xl md:px-0 lg:absolute">
+              <video
+                autoplay
+                loop
+                muted
+                playsinline
+                class="h-full w-full object-cover"
+                aria-label="Technology background video"
+              >
+                <source src={product.video} type="video/mp4" />
+                Your browser does not support HTML5 video.
+              </video>
+            </div>
+          )
+        }
         <!-- <div
           class="tech-banner product-features-section relative right-0 bottom-[5vh] order-1 h-auto w-full overflow-hidden rounded-xl bg-gray-900 md:order-3 md:h-154.5 md:w-86.75 lg:absolute"
         >
