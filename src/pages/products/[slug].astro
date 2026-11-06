@@ -646,7 +646,7 @@ const customOrder = { 1: 0, 3: 1, 2: 2, 4: 3 };
         <div class="-mt-8 px-10 md:mt-0 md:hidden md:px-0">
           {
             product.slug.includes("color") ? (
-              <ColorSlider client:load />
+              <ColorSlider class="mx-auto" />
             ) : (
               <div class="tech-banner product-features-section relative right-0 bottom-[5vh] order-1 h-auto w-full overflow-hidden rounded-lg bg-gray-900 md:order-3 md:h-154.5 md:w-86.75 md:rounded-xl md:px-0 lg:absolute">
                 <video
@@ -666,7 +666,9 @@ const customOrder = { 1: 0, 3: 1, 2: 2, 4: 3 };
         </div>
         {
           product.slug.includes("color") ? (
-            <ColorSlider client:load />
+            <div class="order-1 hidden w-full shrink-0 md:order-3 md:block md:w-100">
+              <ColorSlider />
+            </div>
           ) : (
             <div class="tech-banner product-features-section relative right-0 bottom-[5vh] order-1 hidden h-auto w-full overflow-hidden rounded-lg bg-gray-900 md:order-3 md:block md:h-154.5 md:w-86.75 md:rounded-xl md:px-0 lg:absolute">
               <video
