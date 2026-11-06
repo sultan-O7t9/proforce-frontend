@@ -2,6 +2,17 @@ import IconFacebook from "@/components/icons/IconFacebook.astro";
 import IconInstagram from "@/components/icons/IconInstagram.astro";
 import IconTiktok from "@/components/icons/IconTiktok.astro";
 import IconYoutube from "@/components/icons/IconYoutube.astro";
+import PhantomBg from "@/assets/img/products/bg-phantom.webp";
+import PhantomPlusBg from "@/assets/img/products/bg-phantom-plus.webp";
+import PhantomSatinBg from "@/assets/img/products/bg-phantom-satin.webp";
+import PhantomFiveBg from "@/assets/img/products/bg-phantom-five.webp";
+import ApexFlagshipBg from "@/assets/img/products/bg-apex-flagship.webp";
+import ApexSevenBg from "@/assets/img/products/bg-apex-seven.webp";
+import ColorPPFBg from "@/assets/img/products/bg-color-ppf.webp";
+import IconResistance from "@/components/icons/products/features/IconResistance.astro";
+import IconProtection from "@/components/icons/products/features/IconProtection.astro";
+import IconHealing from "@/components/icons/products/features/IconHealing.astro";
+import IconHydrophobic from "@/components/icons/products/features/IconHydrophobic.astro";
 
 export const SITE = {
   name: "Proforce Frontend",
@@ -648,3 +659,440 @@ export function getInstallerOptions(country?: string, city?: string) {
   }
   return options.map(({ label, value }) => ({ label, value }));
 }
+
+// ---------------------------------------------------------------------------
+// Full product catalog (copied from pages/products/[slug].astro)
+// ---------------------------------------------------------------------------
+export const PRODUCTS = [
+  // Color PPF
+  {
+    id: 7,
+    background: ColorPPFBg,
+    colors: {
+      warrantyBg: "bg-pf-black",
+      textHeadingMain: "text-[#7C2E4D]",
+      textWarranty: "text-[#AE3D66]/10",
+      textWarrantyStroke:
+        "[-webkit-text-stroke:1px_#AE3D66] md:[-webkit-text-stroke:2px_#AE3D66]",
+      textHeadingStroke: "[-webkit-text-stroke:1px_#AE3D66]",
+      stroke: "#060A14",
+      fill: "#AE3D66",
+      textHeading: "text-[#AE3D66]",
+    },
+    descriptionTitle: "Color That Protects",
+    video: "/vids/phantom.mp4",
+    title: "Proforce Color PPF",
+    slug: "color-ppf",
+    thickness: "7.5 mil",
+    warranty: "5 years",
+    technology: {
+      heading: "RICH COLOR FINISH",
+      description:
+        "Color pigments are built directly into resilient polyurethane film for a flawless, paint-like finish and everyday road protection.",
+    },
+    image: "/images/products/product-color-ppf.webp",
+    sku: "PFP7-60-50",
+    description:
+      "Change your car's color without giving up protection. Proforce Color PPF pairs rich, paint-like color with a 7.5-mil shield that defends against rock chips and heals light scratches, something standard vinyl can't do.",
+    features: [
+      {
+        id: 1,
+        title: "Rock Armor",
+        description:
+          "Durable 7.5-mil film delivers bold color with real stone-chip defense.",
+        icon: IconResistance,
+      },
+      {
+        id: 2,
+        title: "Rich Color",
+        description:
+          "Deep, paint-like color with a smooth, high-gloss shine vinyl can't match.",
+        icon: IconProtection,
+      },
+      {
+        id: 3,
+        title: "Color Lock",
+        description:
+          "Hydrophobic, UV-resistant topcoat repels dirt and keeps color vibrant.",
+        icon: IconHydrophobic,
+      },
+      {
+        id: 4,
+        title: "Swirl Eraser",
+        description:
+          "Self-healing finish erases light swirls with heat for a flawless look.",
+        icon: IconHealing,
+      },
+    ],
+  },
+  // Phantom
+  {
+    id: 1,
+    background: PhantomBg,
+    colors: {
+      warrantyBg: "bg-pf-navy-dark",
+      textHeadingMain: "text-[#4D5A71]",
+      textWarranty: "text-white/5",
+      textWarrantyStroke:
+        "[-webkit-text-stroke:1px_white] md:[-webkit-text-stroke:2px_white]",
+      textHeadingStroke: "[-webkit-text-stroke:1px_#4D5A71]",
+      stroke: "#21314D",
+      fill: "#FDD637",
+      textHeading: "text-pf-navy-dark",
+    },
+    descriptionTitle: "Premium Everyday Protection",
+    video: "/vids/phantom.mp4",
+    title: "Proforce Phantom",
+    slug: "phantom",
+    thickness: "7 mil",
+    warranty: "6 years",
+    technology: {
+      heading: "HIGH-GLOSS FINISH",
+      description:
+        "A crystal-clear topcoat enhances your paint's original look with brilliant shine, hydrophobic defense and everyday protection.",
+    },
+    image: "/images/products/product-phantom.webp",
+    sku: "PFP7-60-50",
+    description:
+      "Premium protection for the everyday driver. A 7-mil invisible shield defends against daily rock chips, bug splatter and sun damage while keeping your original paint bright and glossy.",
+    features: [
+      {
+        id: 1,
+        title: "Daily Armor",
+        description:
+          "Invisible 7-mil shield guards paint from stone chips and bug splatter.",
+        icon: IconResistance,
+      },
+      {
+        id: 2,
+        title: "Sun Barrier",
+        description:
+          "UV-blocking film keeps paint vibrant and the film crystal clear.",
+        icon: IconProtection,
+      },
+      {
+        id: 3,
+        title: "Easy Clean",
+        description:
+          "Water-repelling surface keeps dirt and mud from sticking for faster washes.",
+        icon: IconHydrophobic,
+      },
+      {
+        id: 4,
+        title: "Heat Healing",
+        description:
+          "Warm sun fades light swirl marks and scuffs, keeping paint fresh.",
+        icon: IconHealing,
+      },
+    ],
+  },
+  // Phantom+
+  {
+    id: 2,
+    background: PhantomPlusBg,
+    colors: {
+      warrantyBg: "bg-pf-navy-dark",
+      textHeadingMain: "text-[#4D5A71]",
+      textWarranty: "text-white/5",
+      textWarrantyStroke:
+        "[-webkit-text-stroke:1px_white] md:[-webkit-text-stroke:2px_white]",
+      textHeadingStroke: "[-webkit-text-stroke:1px_#4D5A71]",
+      stroke: "#21314D",
+      fill: "#FDD637",
+      textHeading: "text-pf-navy-dark",
+    },
+    descriptionTitle: "PRO-GRADE PROTECTION",
+    video: "/vids/phantom-plus.mp4",
+    title: "Proforce Phantom+",
+    slug: "phantom-plus",
+    thickness: "8 mil",
+    warranty: "6 years",
+    technology: {
+      heading: "ACTIVE SELF-HEALING",
+      description:
+        "Advanced elastomeric polymer in an 8-mil shield actively heals surface scratches and swirl marks with natural heat exposure.",
+    },
+    image: "/images/products/product-phantom-plus.webp",
+    sku: "PFP8-60-50",
+    description:
+      "Pro-grade protection for drivers on rough roads every day. A tough 8-mil shield with active self-healing defends against stone chips and highway wear, staying virtually invisible year-round.",
+    features: [
+      {
+        id: 1,
+        title: "Highway Armor",
+        description:
+          "Upgraded 8-mil film cushions your paint against rock chips at highway speed.",
+        icon: IconResistance,
+      },
+      {
+        id: 3,
+        title: "UV Guard",
+        description:
+          "Anti-yellowing formula blocks UV rays to prevent fading and hazing.",
+        icon: IconProtection,
+      },
+      {
+        id: 2,
+        title: "Water Beading",
+        description:
+          "Hydrophobic topcoat sends rain and road spray rolling off your paint.",
+        icon: IconHydrophobic,
+      },
+      {
+        id: 4,
+        title: "Active Healing",
+        description:
+          "Advanced polymers erase everyday wash marks with sun or warm water.",
+        icon: IconHealing,
+      },
+    ],
+  },
+  // Apex Flagship
+  {
+    id: 3,
+    background: ApexFlagshipBg,
+    colors: {
+      warrantyBg: "bg-pf-black",
+      textHeadingMain: "text-[#51535A]",
+      textWarranty: "text-white/10",
+      textWarrantyStroke:
+        "[-webkit-text-stroke:1px_white] md:[-webkit-text-stroke:2px_white]",
+      textHeadingStroke: "[-webkit-text-stroke:1px_#51535A]",
+      stroke: "#FFFFFF",
+      fill: "#060A14",
+      textHeading: "text-pf-navy-dark",
+    },
+    descriptionTitle: "THE ULTIMATE PROTECTION",
+    video: "/vids/apex.mp4",
+    title: "Proforce Apex Flagship",
+    slug: "apex-flagship",
+    thickness: "8.5 mil",
+    warranty: "10 years",
+    technology: {
+      heading: "EVOCOAT TECHNOLOGY™",
+      description:
+        "Our proprietary nano-ceramic topcoat intensifies gloss to a mirror-like finish, repels water and stains, and shields paint from UV damage.",
+    },
+    image: "/images/products/product-apex-flagship.webp",
+    sku: "PAF-85-50",
+    description:
+      "The apex of paint protection, built for owners who accept nothing less. An ultra-tough 8.5-mil shield defends against rock chips and road hazards, while mirror-deep EVOCOAT TECHNOLOGY™ keeps your car flawless for years.",
+    features: [
+      {
+        id: 1,
+        title: "Ultimate Armor",
+        description:
+          "Top-tier 8.5-mil shield absorbs rock chips, road debris and bug acids.",
+        icon: IconResistance,
+      },
+      {
+        id: 3,
+        title: "Mirror Gloss",
+        description:
+          "Evocoat topcoat adds deep, wet-look shine and blocks UV fading.",
+        icon: IconProtection,
+      },
+      {
+        id: 2,
+        title: "Ceramic Shield",
+        description:
+          "Hydrophobic ceramic surface repels water, mud and stains for easy washes.",
+        icon: IconHydrophobic,
+      },
+      {
+        id: 4,
+        title: "Scratch Healing",
+        description:
+          "Heat-activated top layer erases fine scratches and swirl marks in the sun.",
+        icon: IconHealing,
+      },
+    ],
+  },
+  // Apex Seven
+  {
+    id: 4,
+    background: ApexSevenBg,
+    colors: {
+      warrantyBg: "bg-pf-black",
+      textHeadingMain: "text-[#51535A]",
+      textWarranty: "text-white/10",
+      textWarrantyStroke:
+        "[-webkit-text-stroke:1px_white] md:[-webkit-text-stroke:2px_white]",
+      textHeadingStroke: "[-webkit-text-stroke:1px_#51535A]",
+      stroke: "#FFFFFF",
+      fill: "#060A14",
+      textHeading: "text-pf-navy-dark",
+    },
+    descriptionTitle: "HEAVY-DUTY ARMOR",
+    video: "/vids/apex.mp4",
+    title: "Proforce Apex Seven",
+    slug: "apex-seven",
+    thickness: "8.5 mil",
+    warranty: "7 years",
+    technology: {
+      heading: "EVOCOAT TECHNOLOGY™",
+      description:
+        "Heavy-duty 8.5-mil film paired with Evocoat nano-ceramic technology for maximum impact defense and a rich, stain-resistant gloss.",
+    },
+    image: "/images/products/product-apex-seven.webp",
+    sku: "PAS-85-50",
+    description:
+      "Heavy-duty protection for tough roads and harsh weather. Extra-thick 8.5-mil armor and EVOCOAT TECHNOLOGY™ defend your paint from gravel, salt and grime preserving showroom-new look for years.",
+    features: [
+      {
+        id: 1,
+        title: "Heavy Armor",
+        description:
+          "Extra-thick 8.5-mil film shrugs off gravel, stone chips and road salt.",
+        icon: IconResistance,
+      },
+      {
+        id: 3,
+        title: "Gloss Clarity",
+        description:
+          "Distortion-free clarity enriches factory color with deep, high-gloss shine.",
+        icon: IconProtection,
+      },
+      {
+        id: 2,
+        title: "Stain Defense",
+        description:
+          "Ceramic-infused coat repels water spots, bird droppings and road grime.",
+        icon: IconHydrophobic,
+      },
+
+      {
+        id: 4,
+        title: "Swirl Healing",
+        description:
+          "Warm sun smooths light scuffs and wash swirls automatically.",
+        icon: IconHealing,
+      },
+    ],
+  },
+  // Phantom Five
+  {
+    id: 5,
+    background: PhantomFiveBg,
+    colors: {
+      warrantyBg: "bg-pf-navy-dark",
+      textHeadingMain: "text-[#4D5A71]",
+      textWarranty: "text-white/5",
+      textWarrantyStroke:
+        "[-webkit-text-stroke:1px_white] md:[-webkit-text-stroke:2px_white]",
+      textHeadingStroke: "[-webkit-text-stroke:1px_#4D5A71]",
+      stroke: "#21314D",
+      fill: "#FDD637",
+      textHeading: "text-pf-navy-dark",
+    },
+    descriptionTitle: "SMART DAILY DEFENSE",
+    video: "/vids/phantom.mp4",
+    title: "Proforce Phantom Five",
+    slug: "phantom-five",
+    thickness: "7.5 mil",
+    warranty: "5 years",
+    technology: {
+      heading: "EVERYDAY DEFENSE",
+      description:
+        "A glossy, crystal-clear topcoat with built-in hydrophobic protection repels water, dirt and road grime, so your vehicle looks newer, longer.",
+    },
+    image: "/images/products/product-phantom-five.webp",
+    sku: "PFP5-75-50",
+    description:
+      "Smart, dependable protection for your daily commute. A 7.5-mil barrier guards your car against road chips, sun damage and dirt, giving you peace of mind at outstanding value.",
+    features: [
+      {
+        id: 1,
+        title: "Commuter Armor",
+        description:
+          "Reliable 7.5-mil barrier absorbs highway pebbles and parking-lot scuffs.",
+        icon: IconResistance,
+      },
+      {
+        id: 3,
+        title: "Fade Guard",
+        description:
+          "Filters harsh sunlight to protect paint from early fading.",
+        icon: IconProtection,
+      },
+      {
+        id: 2,
+        title: "Slick Surface",
+        description:
+          "Smooth, glossy topcoat sheds rain and road dust for quicker washes.",
+        icon: IconHydrophobic,
+      },
+      {
+        id: 4,
+        title: "Sun Healing",
+        description:
+          "Light wash marks gradually fade when parked in warm sunlight.",
+        icon: IconHealing,
+      },
+    ],
+  },
+  // Phantom Satin
+  {
+    id: 6,
+    background: PhantomSatinBg,
+    colors: {
+      warrantyBg: "bg-pf-navy-dark",
+      textHeadingMain: "text-[#4D5A71]",
+      textWarranty: "text-white/5",
+      textWarrantyStroke:
+        "[-webkit-text-stroke:1px_white] md:[-webkit-text-stroke:2px_white]",
+      textHeadingStroke: "[-webkit-text-stroke:1px_#4D5A71]",
+      stroke: "#21314D",
+      fill: "#FDD637",
+      textHeading: "text-pf-navy-dark",
+    },
+    descriptionTitle: "MATTE FINISH WITH PROTECTION",
+    video: "/vids/phantom.mp4",
+    title: "Proforce Phantom Satin",
+    slug: "phantom-satin",
+    thickness: "7.5 mil",
+    warranty: "6 years",
+    technology: {
+      heading: "SATIN MATTE FINISH",
+      description:
+        "A refined satin topcoat creates a smooth, low-sheen matte look while adding hydrophobic defense and UV protection against everyday road hazards.",
+    },
+    image: "/images/products/product-phantom-satin.webp",
+    sku: "PFPS-75-50",
+    description:
+      "Premium protection with a bold, modern satin finish. A 7.5-mil clear shield guards your paint from rock chips, road debris and UV fading while giving your car a smooth, understated matte look.",
+    features: [
+      {
+        id: 1,
+        title: "Satin Armor",
+        description:
+          "Durable 7.5-mil protection guards road-salt debris and daily scuffs.",
+        icon: IconResistance,
+      },
+      {
+        id: 3,
+        title: "Matte Finish",
+        description:
+          "Transforms gloss paint into a smooth, rich matte look with a premium feel.",
+        icon: IconProtection,
+      },
+      {
+        id: 2,
+        title: "Easy Care",
+        description:
+          "Hydrophobic barrier repels water, mud and road-mud for quick, easy washes.",
+        icon: IconHydrophobic,
+      },
+
+      {
+        id: 4,
+        title: "Heat Recovery",
+        description:
+          "Warm sun fades light swirls and scuffs, keeping the satin finish fresh.",
+        icon: IconHealing,
+      },
+    ],
+  },
+];
+
+export type Product = (typeof PRODUCTS)[number];
