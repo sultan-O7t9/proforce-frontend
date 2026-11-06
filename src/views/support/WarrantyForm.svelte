@@ -6,7 +6,7 @@
     import RadioGroup from "@/components/forms/RadioGroup.svelte";
     import Checkbox from "@/components/forms/Checkbox.svelte";
     import MainButton from "@/components/buttons/MainButton.svelte";
-    import { COUNTRY_OPTIONS, ROUTES } from "@/lib/site";
+    import { COUNTRY_OPTIONS, ROUTES, getInstallerOptions } from "@/lib/site";
 
     const dispatch = createEventDispatcher();
 
@@ -31,6 +31,11 @@
     let warrantyNumber = "";
     let applicationDate = "";
     let termsAccepted = false;
+
+    // Installer list narrowed by selected country/city (from INSTALLERS in site.ts)
+    $: installerOptions = getInstallerOptions(installerCountry, installerCity);
+    // Clear a selected installer that's no longer in the narrowed list
+    $: if (installer && !installerOptions.some((o) => o.value === installer)) installer = "";
 
     // Error state dictionary
     let errors: Record<string, string> = {};
@@ -114,7 +119,7 @@
             <Input label="Mobile Number" placeholder="Customer WhatsApp Number" id="customer-phone" name="customer-phone" bind:value={customerPhone} error={errors.customerPhone} on:input={() => delete errors.customerPhone} />
             <SearchableSelect label="Country" placeholder="Select Country" id="installer-country" name="installer-country" options={COUNTRY_OPTIONS} bind:value={installerCountry} error={errors.installerCountry} />
             <SearchableSelect label="City" placeholder="Select City" id="installer-city" name="installer-city" options={COUNTRY_OPTIONS} bind:value={installerCity} error={errors.installerCity} />
-            <SearchableSelect options={COUNTRY_OPTIONS} label="Installer" placeholder="Select Studio" id="installer" name="installer" bind:value={installer} error={errors.installer} />
+            <SearchableSelect options={installerOptions} label="Installer" placeholder="Select Studio" id="installer" name="installer" bind:value={installer} error={errors.installer} />
         </div>
 
         <div class="flex flex-1 flex-col gap-6">

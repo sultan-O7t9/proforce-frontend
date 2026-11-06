@@ -9,7 +9,7 @@
     import Textarea from "@/components/forms/Textarea.svelte";
     import IconGift from "@/components/icons/IconGift.svelte";
     import ModalComponent from "@/components/ModalComponent.svelte";
-    import { COUNTRY_OPTIONS, PRODUCT_OPTIONS } from "@/lib/site";
+    import { COUNTRY_OPTIONS, PRODUCT_OPTIONS, getInstallerOptions } from "@/lib/site";
 
     // Form field states
     let fullName = "";
@@ -24,6 +24,11 @@
     let product = "";
     let message = "";
     let attachment: FileList | null = null;
+
+    // Installer list narrowed by selected country/city (from INSTALLERS in site.ts)
+    $: installerOptions = getInstallerOptions(country, city);
+    // Clear a selected installer that's no longer in the narrowed list
+    $: if (installer && !installerOptions.some((o) => o.value === installer)) installer = "";
 
     // Error dictionary
     let errors: Record<string, string> = {};
@@ -206,7 +211,7 @@
               {#if isAuthorized}
                   <!-- Authorized: pick installer from list -->
                   <SearchableSelect
-                      options={COUNTRY_OPTIONS}
+                      options={installerOptions}
                       label="Select Installer"
                       labelClass="md:mb-2.5"
                       inputClass="h-auto py-3 md:py-3.5"

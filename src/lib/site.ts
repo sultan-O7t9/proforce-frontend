@@ -611,3 +611,40 @@ export const INSTALLERS = {
 };
 
 export const MAPS_API_KEY = "AIzaSyAGp6xHO7mzYFUki6OoNqgBCyM7tIJhLOI";
+
+// ---------------------------------------------------------------------------
+// Installer dropdown options (flattened from INSTALLERS: country -> city -> list)
+// ---------------------------------------------------------------------------
+const slugify = (str: string) =>
+  str.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+
+export const INSTALLER_OPTIONS = Object.entries(INSTALLERS).flatMap(
+  ([countryCode, cities]) =>
+    Object.entries(cities as Record<string, { name: string }[]>).flatMap(([cityKey, installers]) =>
+      installers.map((installer) => ({
+        label: installer.name,
+        value: `${countryCode}-${cityKey}-${slugify(installer.name)}`,
+        country: countryCode,
+        city: cityKey,
+      })),
+    ),
+);
+
+/**
+ * Installer options narrowed to the selected country / city.
+ * A filter is only applied when it matches a key in INSTALLERS,
+ * otherwise the full list is returned.
+ */
+export function getInstallerOptions(country?: string, city?: string) {
+  const countryKey = country ? String(country).toLowerCase() : "";
+  const cityKey = city ? String(city).toLowerCase() : "";
+
+  let options = INSTALLER_OPTIONS;
+  if (countryKey && options.some((o) => o.country === countryKey)) {
+    options = options.filter((o) => o.country === countryKey);
+    if (cityKey && options.some((o) => o.city === cityKey)) {
+      options = options.filter((o) => o.city === cityKey);
+    }
+  }
+  return options.map(({ label, value }) => ({ label, value }));
+}

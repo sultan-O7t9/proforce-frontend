@@ -7,7 +7,7 @@
     import Checkbox from "@/components/forms/Checkbox.svelte";
     import MainButton from "@/components/buttons/MainButton.svelte";
     import AlertMessage from "@/components/AlertMessage.svelte";
-    import { COUNTRY_OPTIONS, PRODUCT_OPTIONS, ROUTES } from "@/lib/site";
+    import { COUNTRY_OPTIONS, PRODUCT_OPTIONS, ROUTES, getInstallerOptions } from "@/lib/site";
     import AlertMessageModal from "@/components/AlertMessageModal.svelte";
 
     export let activeTab: string;
@@ -43,6 +43,11 @@
     // Figma input specs (Activate Your Warranty form)
     const fieldLabelClass = "mb-3.5 md:mb-3.5 text-sm leading-3.5 font-semibold text-pf-black";
     const fieldInputClass = "h-12.5 py-0 px-3.75 rounded-[3px] border-[1.4px] text-sm font-medium placeholder:text-pf-black/40";
+
+    // Installer list narrowed by selected country/city (from INSTALLERS in site.ts)
+    $: installerOptions = getInstallerOptions(installerCountry, installerCity);
+    // Clear a selected installer that's no longer in the narrowed list
+    $: if (installer && !installerOptions.some((o) => o.value === installer)) installer = "";
 
     // Error state dictionary
     let errors: Record<string, string> = {};
@@ -162,7 +167,7 @@
                         labelClass={fieldLabelClass}
                         inputClass={`${fieldInputClass} pr-11`}
                         iconClass="text-pf-navy-dark"
-                        options={COUNTRY_OPTIONS}
+                        options={installerOptions}
                         label="Installer"
                         placeholder="Select Studio"
                         id="installer"
