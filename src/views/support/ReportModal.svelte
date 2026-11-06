@@ -5,6 +5,7 @@
     import FilePicker from "@/components/forms/FilePicker.svelte";
     import Input from "@/components/forms/Input.svelte";
     import Select from "@/components/forms/Select.svelte";
+    import SearchableSelect from "@/components/forms/SearchableSelect.svelte";
     import Textarea from "@/components/forms/Textarea.svelte";
     import IconGift from "@/components/icons/IconGift.svelte";
     import ModalComponent from "@/components/ModalComponent.svelte";
@@ -137,7 +138,7 @@
               />
 
               <!-- Authorized Installer Select -->
-              <CustomSelect
+              <SearchableSelect
                   options={COUNTRY_OPTIONS}
                   label="Authorized Installer"
                   labelClass="md:mb-2.5"

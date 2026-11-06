@@ -1,7 +1,7 @@
 <script lang="ts">
     import { createEventDispatcher } from "svelte";
     import Input from "@/components/forms/Input.svelte";
-    import Select from "@/components/forms/Select.svelte";
+    import SearchableSelect from "@/components/forms/SearchableSelect.svelte";
     import DatePicker from "@/components/forms/DatePicker.svelte";
     import RadioGroup from "@/components/forms/RadioGroup.svelte";
     import Checkbox from "@/components/forms/Checkbox.svelte";
@@ -112,9 +112,9 @@
             <Input label="Customer Name" placeholder="Full Name" id="customer-name" name="customer-name" bind:value={customerName} error={errors.customerName} on:input={() => delete errors.customerName} />
             <Input label="Email" placeholder="Customer Email Address" id="customer-email" name="customer-email" type="email" bind:value={email} error={errors.email} on:input={() => delete errors.email} />
             <Input label="Mobile Number" placeholder="Customer WhatsApp Number" id="customer-phone" name="customer-phone" bind:value={customerPhone} error={errors.customerPhone} on:input={() => delete errors.customerPhone} />
-            <Select label="Country" placeholder="Select Country" id="installer-country" name="installer-country" options={COUNTRY_OPTIONS} bind:value={installerCountry} error={errors.installerCountry} />
-            <Select label="City" placeholder="Select City" id="installer-city" name="installer-city" options={COUNTRY_OPTIONS} bind:value={installerCity} error={errors.installerCity} />
-            <Select options={COUNTRY_OPTIONS} label="Installer" placeholder="Select Studio" id="installer" name="installer" bind:value={installer} error={errors.installer} />
+            <SearchableSelect label="Country" placeholder="Select Country" id="installer-country" name="installer-country" options={COUNTRY_OPTIONS} bind:value={installerCountry} error={errors.installerCountry} />
+            <SearchableSelect label="City" placeholder="Select City" id="installer-city" name="installer-city" options={COUNTRY_OPTIONS} bind:value={installerCity} error={errors.installerCity} />
+            <SearchableSelect options={COUNTRY_OPTIONS} label="Installer" placeholder="Select Studio" id="installer" name="installer" bind:value={installer} error={errors.installer} />
         </div>
 
         <div class="flex flex-1 flex-col gap-6">

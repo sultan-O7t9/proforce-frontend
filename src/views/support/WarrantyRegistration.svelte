@@ -1,8 +1,9 @@
 <script lang="ts">
     import Input from "@/components/forms/Input.svelte";
+    import PhoneInput from "@/components/forms/PhoneInput.svelte";
     import Select from "@/components/forms/Select.svelte";
+    import SearchableSelect from "@/components/forms/SearchableSelect.svelte";
     import DatePicker from "@/components/forms/DatePicker.svelte";
-    import RadioGroup from "@/components/forms/RadioGroup.svelte";
     import Checkbox from "@/components/forms/Checkbox.svelte";
     import MainButton from "@/components/buttons/MainButton.svelte";
     import AlertMessage from "@/components/AlertMessage.svelte";
@@ -22,16 +23,18 @@
     let alertTitle = "Record Not Found";
     let alertMessage = "Please ensure the entered details are correct.";
 
-    const productRadioOptions = [
-        { name: "Proforce Phantom", description: "PFP7-60-50", value: "PFP7-60-50" },
-        { name: "Proforce Phantom +", description: "PFP8-60-50", value: "PFP8-60-50" },
-        { name: "Proforce Apex", description: "PFA8-60-50", value: "PFA8-60-50" },
+    const productOptions = [
+        { label: "Proforce Phantom", value: "PFP7-60-50" },
+        { label: "Proforce Phantom +", value: "PFP8-60-50" },
+        { label: "Proforce Apex", value: "PFA8-60-50" },
     ];
 
     // Form field states
     let product_model = "";
     let customerName = "";
     let email = "";
+    let phoneCountry = "us";
+    let dialCode = "+1";
     let customerPhone = "";
     let installerCountry = "";
     let installerCity = "";
@@ -40,9 +43,12 @@
     let carModel = "";
     let chasisNumber = "";
     let productRollId = "";
-    let warrantyNumber = "";
     let applicationDate = "";
     let termsAccepted = false;
+
+    // Figma input specs (Activate Your Warranty form)
+    const fieldLabelClass = "mb-3.5 md:mb-3.5 text-sm leading-3.5 font-semibold text-pf-black";
+    const fieldInputClass = "h-12.5 py-0 px-3.75 rounded-[3px] border-[1.4px] text-sm font-medium placeholder:text-pf-black/40";
 
     // Error state dictionary
     let errors: Record<string, string> = {};
@@ -51,7 +57,7 @@
         errors = {}; // Reset errors
 
 
-        if (!product_model) errors.product_model = "Please select a product model.";
+        if (!product_model) errors.product_model = "Please select a product.";
         if (!customerName) errors.customerName = "This field is required.";
 
         if (!email) {
@@ -66,7 +72,7 @@
         if (!customerPhone) {
             errors.customerPhone = "This field is required.";
         } else {
-            const phoneRegex = /^\+?[0-9]{7,15}$/;
+            const phoneRegex = /^[0-9]{6,14}$/;
             if (!phoneRegex.test(customerPhone.replace(/[\s-]/g, ""))) {
                 errors.customerPhone = "Please enter a valid mobile number.";
             }
@@ -79,18 +85,17 @@
         if (!carModel) errors.carModel = "This field is required.";
         if (!chasisNumber) errors.chasisNumber = "This field is required.";
         if (!productRollId) errors.productRollId = "This field is required.";
-        if (!warrantyNumber) errors.warrantyNumber = "This field is required.";
         if (!applicationDate) errors.applicationDate = "This field is required.";
         if (!termsAccepted) errors.terms = "You must accept the terms and conditions.";
 
         if (Object.keys(errors).length === 0) {
-            // Check specific warranty number condition
+            // Demo conditions (Warranty Number field was removed per Figma, so Product Roll ID drives these)
 
-            if (warrantyNumber === "112233445566") {
+            if (productRollId === "112233445566") {
                 alertTitle = "Warranty Already Registered";
                 alertMessage = "This product warranty has already been registered. Please verify your details.";
                 viewState = "alert";
-            } else if(warrantyNumber === "123456"){
+            } else if(productRollId === "123456"){
                 // Display Modal
                 warrantyRegistrationModal.showModal()
             } else {
@@ -105,7 +110,7 @@
 
     function handleReset() {
         viewState = "form";
-        warrantyNumber = ""; // Clear warranty number so they can try again smoothly
+        productRollId = ""; // Clear roll ID so they can try again smoothly
     }
 </script>
 
@@ -118,22 +123,13 @@
             Activate your Warranty
         </h3>
 
-        <form on:submit|preventDefault={handleSubmit} class="font-pf-galano-grotesque mt-10" novalidate>
-            <!-- Radio Group -->
-            <div class="mb-8">
-                <RadioGroup
-                    name="product_model"
-                    options={productRadioOptions}
-                    bind:value={product_model}
-                    error={errors.product_model}
-                    containerClass="w-full max-w-168.5 justify-between"
-                />
-            </div>
-
+        <form on:submit|preventDefault={handleSubmit} class="warranty-registration-form font-pf-galano-grotesque mt-10" novalidate>
             <div class="flex flex-col gap-6 lg:flex-row lg:gap-15">
                 <!-- Left Column -->
                 <div class="flex flex-1 flex-col gap-6">
                     <Input
+                        labelClass={fieldLabelClass}
+                        inputClass={fieldInputClass}
                         label="Customer Name"
                         placeholder="Full Name"
                         id="customer-name"
@@ -142,7 +138,60 @@
                         error={errors.customerName}
                         on:input={() => delete errors.customerName}
                     />
+                    <SearchableSelect
+                        labelClass={fieldLabelClass}
+                        inputClass={`${fieldInputClass} pr-11`}
+                        iconClass="text-pf-navy-dark"
+                        label="Country"
+                        placeholder="Select Country"
+                        id="installer-country"
+                        name="installer-country"
+                        options={COUNTRY_OPTIONS}
+                        bind:value={installerCountry}
+                        error={errors.installerCountry}
+                        on:change={() => delete errors.installerCountry}
+                    />
+                    <SearchableSelect
+                        labelClass={fieldLabelClass}
+                        inputClass={`${fieldInputClass} pr-11`}
+                        iconClass="text-pf-navy-dark"
+                        label="City"
+                        placeholder="Select City"
+                        id="installer-city"
+                        name="installer-city"
+                        options={COUNTRY_OPTIONS}
+                        bind:value={installerCity}
+                        error={errors.installerCity}
+                        on:change={() => delete errors.installerCity}
+                    />
+                    <SearchableSelect
+                        labelClass={fieldLabelClass}
+                        inputClass={`${fieldInputClass} pr-11`}
+                        iconClass="text-pf-navy-dark"
+                        options={COUNTRY_OPTIONS}
+                        label="Installer"
+                        placeholder="Select Studio"
+                        id="installer"
+                        name="installer"
+                        bind:value={installer}
+                        error={errors.installer}
+                        on:change={() => delete errors.installer}
+                    />
+                    <PhoneInput
+                        label="Mobile Number"
+                        id="customer-phone"
+                        name="customer-phone"
+                        labelClass={fieldLabelClass}
+                        inputClass="h-12.5 rounded-[3px] border-[1.4px]"
+                        bind:value={customerPhone}
+                        bind:country={phoneCountry}
+                        bind:dialCode
+                        error={errors.customerPhone}
+                        on:input={() => delete errors.customerPhone}
+                    />
                     <Input
+                        labelClass={fieldLabelClass}
+                        inputClass={fieldInputClass}
                         label="Email"
                         placeholder="Customer Email Address"
                         id="customer-email"
@@ -152,47 +201,23 @@
                         error={errors.email}
                         on:input={() => delete errors.email}
                     />
-                    <Input
-                        label="Mobile Number"
-                        placeholder="Customer WhatsApp Number"
-                        id="customer-phone"
-                        name="customer-phone"
-                        bind:value={customerPhone}
-                        error={errors.customerPhone}
-                        on:input={() => delete errors.customerPhone}
-                    />
-                    <Select
-                        label="Country"
-                        placeholder="Select Country"
-                        id="installer-country"
-                        name="installer-country"
-                        options={COUNTRY_OPTIONS}
-                        bind:value={installerCountry}
-                        error={errors.installerCountry}
-                    />
-                    <Select
-                        label="City"
-                        placeholder="Select City"
-                        id="installer-city"
-                        name="installer-city"
-                        options={COUNTRY_OPTIONS}
-                        bind:value={installerCity}
-                        error={errors.installerCity}
-                    />
-                    <Select
-                        options={COUNTRY_OPTIONS}
-                        label="Installer"
-                        placeholder="Select Studio"
-                        id="installer"
-                        name="installer"
-                        bind:value={installer}
-                        error={errors.installer}
-                    />
                 </div>
 
                 <!-- Right Column -->
                 <div class="flex flex-1 flex-col gap-6">
+                    <Select
+                        labelClass={fieldLabelClass}
+                        label="Select Product"
+                        placeholder="Select Product"
+                        id="product-model"
+                        name="product-model"
+                        options={productOptions}
+                        bind:value={product_model}
+                        error={errors.product_model}
+                    />
                     <Input
+                        labelClass={fieldLabelClass}
+                        inputClass={fieldInputClass}
                         label="Car Brand"
                         placeholder="Car Brand"
                         id="car-brand"
@@ -202,6 +227,8 @@
                         on:input={() => delete errors.carBrand}
                     />
                     <Input
+                        labelClass={fieldLabelClass}
+                        inputClass={fieldInputClass}
                         label="Car Model"
                         placeholder="Car Model"
                         id="car-model"
@@ -212,8 +239,10 @@
                         on:input={() => delete errors.carModel}
                     />
                     <Input
-                        label="Chasis / Registration Number"
-                        placeholder="Chasis / Registration Number"
+                        labelClass={fieldLabelClass}
+                        inputClass={fieldInputClass}
+                        label="Chassis / Registration Number"
+                        placeholder="Chassis / Registration Number"
                         id="chasis-number"
                         name="chasis-number"
                         bind:value={chasisNumber}
@@ -221,26 +250,21 @@
                         on:input={() => delete errors.chasisNumber}
                     />
                     <Input
+                        labelClass={fieldLabelClass}
+                        inputClass={fieldInputClass}
                         label="Product Roll ID"
-                        placeholder="Enter ID mentioned on PFF Roll"
+                        placeholder="Enter ID mentioned on PPF roll"
                         id="product-roll-id"
                         name="product-roll-id"
                         bind:value={productRollId}
                         error={errors.productRollId}
                         on:input={() => delete errors.productRollId}
                     />
-                    <Input
-                        label="Warranty Number"
-                        placeholder="Warranty Number"
-                        id="warranty-number"
-                        name="warranty-number"
-                        bind:value={warrantyNumber}
-                        error={errors.warrantyNumber}
-                        on:input={() => delete errors.warrantyNumber}
-                    />
                     <DatePicker
+                        labelClass={fieldLabelClass}
+                        inputClass={fieldInputClass}
                         label="Date of Application"
-                        placeholder="Select date when the PFF was applied"
+                        placeholder="Select date when the PPF was applied"
                         id="application-date"
                         name="application-date"
                         bind:value={applicationDate}
@@ -321,3 +345,44 @@
     </svelte:fragment>
     </AlertMessageModal>
 </div>
+
+<style>
+    /* Figma specs for selects in this form only (Select.svelte left untouched) */
+    :global(.warranty-registration-form .custom-slim-wrapper .ss-main) {
+        min-height: 50px !important;
+        height: 50px !important;
+        padding: 0 15px !important;
+        border: 1.4px solid rgba(33, 49, 77, 0.3) !important;
+        border-radius: 3px !important;
+    }
+    :global(.warranty-registration-form .custom-slim-wrapper.has-error .ss-main) {
+        border-color: #ef4444 !important;
+    }
+    :global(.warranty-registration-form .custom-slim-wrapper .ss-placeholder),
+    :global(.warranty-registration-form .custom-slim-wrapper .ss-single) {
+        font-size: 0.875rem !important;
+        font-weight: 500 !important;
+    }
+    :global(.warranty-registration-form .custom-slim-wrapper .ss-placeholder) {
+        color: rgba(6, 10, 20, 0.4) !important;
+    }
+    :global(.warranty-registration-form .custom-slim-wrapper .ss-single) {
+        color: #060a14 !important;
+    }
+    :global(.warranty-registration-form .custom-slim-wrapper .ss-main .ss-arrow) {
+        width: 14px !important;
+        height: 14px !important;
+        margin: 0 !important;
+    }
+    :global(.warranty-registration-form .custom-slim-wrapper .ss-main .ss-arrow path) {
+        stroke: #0d1833 !important;
+    }
+
+    /* Figma has no calendar icon on Date of Application */
+    :global(.warranty-registration-form input#application-date + div) {
+        display: none;
+    }
+    :global(.warranty-registration-form input#application-date) {
+        padding-right: 15px;
+    }
+</style>

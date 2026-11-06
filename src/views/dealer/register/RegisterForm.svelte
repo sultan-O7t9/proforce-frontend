@@ -4,7 +4,7 @@
     import { COUNTRY_OPTIONS } from "@/lib/site";
     import Input from "@/components/forms/Input.svelte";
     import RadioGroup from "@/components/forms/RadioGroup.svelte";
-    import Select from "@/components/forms/Select.svelte";
+    import SearchableSelect from "@/components/forms/SearchableSelect.svelte";
     import FilePicker from "@/components/forms/FilePicker.svelte";// Adjust path to your modal component as needed
     import AlertMessageModal from "@/components/AlertMessageModal.svelte";
 
@@ -167,7 +167,7 @@
                                 error={errors.businessAddress}
                                 on:input={() => delete errors.businessAddress}
                             />
-                            <Select
+                            <SearchableSelect
                                 label="Country"
                                 placeholder="Select Country"
                                 id="installer-country"
