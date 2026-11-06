@@ -42,7 +42,7 @@
         // Example condition: if ID contains "INVALID", throw error view, otherwise success
         if (productRollId.toUpperCase().includes("INVALID")) {
             alertType = "error";
-            alertTitle = "Verification Failed";
+            alertTitle = "Record Not Found";
         } else {
             alertType = "success";
             alertTitle = "Product Verified";
@@ -106,7 +106,12 @@
                 />
             </div>
             {:else}
-                <AlertMessage title={alertTitle} type={alertType}>
+                <AlertMessage title={alertTitle} type={alertType} messageClass="text-sm md:text-base">
+                    <svelte:fragment slot="message">
+                        {#if alertType === "error"}
+                            Please ensure your details are entered correctly. If you suspect the product is not authentic, report it to get <b class="text-pf-black font-bold">$35</b> reward.
+                        {/if}
+                    </svelte:fragment>
                     <svelte:fragment slot="action">
                         {#if alertType === "success"}
                             <div class="border-y border-y-pf-navy/20 w-full ">
@@ -133,12 +138,12 @@
                                 <ReportModal/>
                             </div>
                         {:else}
-                            <div class="mt-4">
-                                <p class="text-pf-black/70 mb-6 text-center">Please verify the Product Roll ID combination.</p>
+                            <div class="mt-3.5 flex w-full flex-col items-center justify-center gap-4 md:mt-10.5 md:flex-row md:gap-7.5">
+                                <ReportModal />
                                 <MainButton
                                     label="Try Again"
                                     on:click={handleReset}
-                                    className="bg-pf-navy hover:text-pf-navy border-pf-navy mx-auto flex max-w-62.5 justify-center px-5 py-3.5 text-xs font-semibold tracking-[1%] transition-colors duration-200 hover:bg-transparent sm:w-4/5 md:px-4 md:py-4 md:text-sm"
+                                    className="bg-pf-navy hover:text-pf-navy border-pf-navy flex w-full justify-center px-5 py-3.5 text-xs font-semibold tracking-[1%] transition-colors duration-200 hover:bg-transparent sm:w-4/5 md:max-w-62.5 md:px-4 md:py-4 md:text-sm"
                                 />
                             </div>
                         {/if}

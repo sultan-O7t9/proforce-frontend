@@ -22,7 +22,7 @@
         {title}
     </h4>
     <h6 class={twMerge("font-pf-galano-grotesque text-pf-black/70 text-center font-medium",messageClass)}>
-        {message}
+        <slot name="message">{message ?? ""}</slot>
     </h6>
     <slot name="action" />
 </div>
