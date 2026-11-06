@@ -4,19 +4,23 @@
     import CustomSelect from "@/components/forms/CustomSelect.svelte";
     import FilePicker from "@/components/forms/FilePicker.svelte";
     import Input from "@/components/forms/Input.svelte";
-    import Select from "@/components/forms/Select.svelte";
+    import RadioGroup from "@/components/forms/RadioGroup.svelte";
     import SearchableSelect from "@/components/forms/SearchableSelect.svelte";
     import Textarea from "@/components/forms/Textarea.svelte";
     import IconGift from "@/components/icons/IconGift.svelte";
     import ModalComponent from "@/components/ModalComponent.svelte";
-    import { COUNTRY_OPTIONS } from "@/lib/site";
+    import { COUNTRY_OPTIONS, PRODUCT_OPTIONS } from "@/lib/site";
 
     // Form field states
     let fullName = "";
     let email = "";
+    let country = "";
+    let city = "";
+    let installerType: "authorized" | "unauthorized" = "authorized";
     let installer = "";
     let installerName = "";
     let installerAddress = "";
+    let installerContact = "";
     let product = "";
     let message = "";
     let attachment: FileList | null = null;
@@ -27,8 +31,22 @@
     let reportModalAlert:AlertMessageModal;
     let modalComponent:ModalComponent;
 
-    // Conditional visibility: show extra installer fields if "other" is selected
-    $: showInstallerFields = installer.toLowerCase() === "other";
+    const installerTypeOptions = [
+        { name: "Authorized Installer", value: "authorized" },
+        { name: "Unauthorized Installer", value: "unauthorized" },
+    ];
+
+    // Authorized -> pick from the installer list; Unauthorized -> enter installer details manually
+    $: isAuthorized = installerType === "authorized";
+
+    // Drop errors belonging to the hidden branch when switching installer type
+    $: if (isAuthorized) {
+        delete errors.installerName;
+        delete errors.installerAddress;
+        delete errors.installerContact;
+    } else {
+        delete errors.installer;
+    }
 
     function handleSubmit() {
         errors = {};
@@ -42,10 +60,14 @@
                 errors.email = "Please enter a valid email address.";
             }
         }
-        if (!installer) errors.installer = "Please select an installer.";
-        if (showInstallerFields) {
+        if (!country) errors.country = "This field is required.";
+        if (!city) errors.city = "This field is required.";
+        if (isAuthorized) {
+            if (!installer) errors.installer = "Please select an installer.";
+        } else {
             if (!installerName) errors.installerName = "This field is required.";
             if (!installerAddress) errors.installerAddress = "This field is required.";
+            if (!installerContact) errors.installerContact = "This field is required.";
         }
         if (!product) errors.product = "Please select a product.";
         if (!message) errors.message = "This field is required.";
@@ -54,9 +76,13 @@
             const reportData = {
                 fullName,
                 email,
-                installer,
-                installerName: showInstallerFields ? installerName : undefined,
-                installerAddress: showInstallerFields ? installerAddress : undefined,
+                country,
+                city,
+                installerType,
+                installer: isAuthorized ? installer : undefined,
+                installerName: !isAuthorized ? installerName : undefined,
+                installerAddress: !isAuthorized ? installerAddress : undefined,
+                installerContact: !isAuthorized ? installerContact : undefined,
                 product,
                 message,
                 attachment: attachment?.[0] || null,
@@ -67,9 +93,13 @@
             // Reset form
             fullName = "";
             email = "";
+            country = "";
+            city = "";
+            installerType = "authorized";
             installer = "";
             installerName = "";
             installerAddress = "";
+            installerContact = "";
             product = "";
             message = "";
             attachment = null;
@@ -137,39 +167,63 @@
                   on:input={() => delete errors.email}
               />
 
-              <!-- Authorized Installer Select -->
+              <!-- Country -->
               <SearchableSelect
                   options={COUNTRY_OPTIONS}
-                  label="Authorized Installer"
+                  label="Country"
                   labelClass="md:mb-2.5"
-                  containerClass="py-3 md:py-3.5"
-                  placeholder="Select Studio"
-                  id="installer"
-                  name="installer"
-                  bind:value={installer}
-                  error={errors.installer}
-                  on:change={() => delete errors.installer}
+                  inputClass="h-auto py-3 md:py-3.5"
+                  placeholder="Select Country"
+                  id="report-country"
+                  name="country"
+                  bind:value={country}
+                  error={errors.country}
+                  on:change={() => delete errors.country}
               />
-              <!-- <Select inModal
-                  options={COUNTRY_OPTIONS}
-                  label="Authorized Installer"
-                  labelClass="md:mb-2.5"
-                  containerClass="py-3 md:py-3.5"
-                  placeholder="Select Studio"
-                  id="installer"
-                  name="installer"
-                  bind:value={installer}
-                  error={errors.installer}
-                  on:change={() => delete errors.installer}
-              /> -->
 
-              <!-- Conditional Fields Container -->
-              {#if showInstallerFields}
+              <!-- City -->
+              <SearchableSelect
+                  options={COUNTRY_OPTIONS}
+                  label="City"
+                  labelClass="md:mb-2.5"
+                  inputClass="h-auto py-3 md:py-3.5"
+                  placeholder="Select City"
+                  id="report-city"
+                  name="city"
+                  bind:value={city}
+                  error={errors.city}
+                  on:change={() => delete errors.city}
+              />
+
+              <!-- Installer Type -->
+              <RadioGroup
+                  name="installer-type"
+                  options={installerTypeOptions}
+                  bind:value={installerType}
+                  containerClass="py-1"
+              />
+
+              {#if isAuthorized}
+                  <!-- Authorized: pick installer from list -->
+                  <SearchableSelect
+                      options={COUNTRY_OPTIONS}
+                      label="Select Installer"
+                      labelClass="md:mb-2.5"
+                      inputClass="h-auto py-3 md:py-3.5"
+                      placeholder="Select Studio"
+                      id="installer"
+                      name="installer"
+                      bind:value={installer}
+                      error={errors.installer}
+                      on:change={() => delete errors.installer}
+                  />
+              {:else}
+                  <!-- Unauthorized: enter installer details -->
                   <div class="flex flex-col gap-4 transition-all duration-200">
                       <Input
                           labelClass="md:mb-2.5"
                           name="installer-name"
-                          placeholder="Installer Name"
+                          placeholder="Studio Name"
                           id="installer-name"
                           type="text"
                           label="Installer Name"
@@ -181,24 +235,35 @@
                       <Input
                           labelClass="md:mb-2.5"
                           name="installer-address"
-                          placeholder="Installer's Address"
+                          placeholder="Installer’s Address"
                           id="installer-address"
                           type="text"
-                          label="Installer's Address"
+                          label="Installer’s Address"
                           inputClass="py-3 md:py-3.5"
                           bind:value={installerAddress}
                           error={errors.installerAddress}
                           on:input={() => delete errors.installerAddress}
+                      />
+                      <Input
+                          labelClass="md:mb-2.5"
+                          name="installer-contact"
+                          placeholder="Installer’s Contact"
+                          id="installer-contact"
+                          type="text"
+                          label="Installer’s Contact"
+                          inputClass="py-3 md:py-3.5"
+                          bind:value={installerContact}
+                          error={errors.installerContact}
+                          on:input={() => delete errors.installerContact}
                       />
                   </div>
               {/if}
 
               <!-- Product Select -->
               <CustomSelect
-                  options={COUNTRY_OPTIONS}
+                  options={PRODUCT_OPTIONS}
                   label="Product"
                   labelClass="md:mb-2.5"
-                  containerClass="py-3 md:py-3.5"
                   placeholder="Select Product"
                   id="report-product"
                   name="product"

@@ -232,7 +232,7 @@
             on:click={open}
             on:keydown={handleKeydown}
             class={twMerge(
-                "w-full min-h-[52px] pl-5 pr-12 rounded-sm border bg-transparent text-pf-black placeholder-gray-400 placeholder:text-gray-400 text-sm focus:outline-none transition-colors",
+                "w-full h-13 pl-5 pr-12 rounded-sm border bg-transparent text-pf-black placeholder-gray-400 placeholder:text-gray-400 text-sm focus:outline-none transition-colors",
                 error
                     ? "border-red-500 focus:ring-1 focus:ring-red-500 bg-red-50/10"
                     : "border-black/20 hover:border-pf-navy-dark focus:border-pf-navy-dark focus:ring-1 focus:ring-pf-navy-dark",

@@ -238,6 +238,16 @@ export const COUNTRY_OPTIONS = [
   { label: "Portugal", value: "pt" },
   { label: "Georgia", value: "ge" },
 ];
+// Product dropdown options (keep in sync with pages/products/[slug].astro)
+export const PRODUCT_OPTIONS = [
+  { label: "Proforce Color PPF", value: "color-ppf" },
+  { label: "Proforce Phantom", value: "phantom" },
+  { label: "Proforce Phantom+", value: "phantom-plus" },
+  { label: "Proforce Apex Flagship", value: "apex-flagship" },
+  { label: "Proforce Apex Seven", value: "apex-seven" },
+  { label: "Proforce Phantom Five", value: "phantom-five" },
+  { label: "Proforce Phantom Satin", value: "phantom-satin" },
+];
 export const ALL_COUNTRIES = {
   af: "afghanistan",
   al: "albania",

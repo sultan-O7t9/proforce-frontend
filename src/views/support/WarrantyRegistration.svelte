@@ -7,7 +7,7 @@
     import Checkbox from "@/components/forms/Checkbox.svelte";
     import MainButton from "@/components/buttons/MainButton.svelte";
     import AlertMessage from "@/components/AlertMessage.svelte";
-    import { COUNTRY_OPTIONS, ROUTES } from "@/lib/site";
+    import { COUNTRY_OPTIONS, PRODUCT_OPTIONS, ROUTES } from "@/lib/site";
     import AlertMessageModal from "@/components/AlertMessageModal.svelte";
 
     export let activeTab: string;
@@ -22,12 +22,6 @@
     let viewState: "form" | "alert" = "form";
     let alertTitle = "Record Not Found";
     let alertMessage = "Please ensure the entered details are correct.";
-
-    const productOptions = [
-        { label: "Proforce Phantom", value: "PFP7-60-50" },
-        { label: "Proforce Phantom +", value: "PFP8-60-50" },
-        { label: "Proforce Apex", value: "PFA8-60-50" },
-    ];
 
     // Form field states
     let product_model = "";
@@ -211,7 +205,7 @@
                         placeholder="Select Product"
                         id="product-model"
                         name="product-model"
-                        options={productOptions}
+                        options={PRODUCT_OPTIONS}
                         bind:value={product_model}
                         error={errors.product_model}
                     />
