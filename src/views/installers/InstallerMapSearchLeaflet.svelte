@@ -138,6 +138,10 @@
     return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svgString);
   }
 
+  // Inline copies of IconWhatsApp / IconLocation for the InfoWindow HTML string
+  const POPUP_ICON_WHATSAPP = `<svg class="min-w-4 min-h-4" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><g opacity="0.5"><path d="M11.6713 9.53846L11.6653 9.58846C10.1993 8.85781 10.046 8.76048 9.85665 9.04447C9.72532 9.24114 9.34266 9.68713 9.22733 9.81913C9.11067 9.94912 8.99467 9.95912 8.79667 9.86913C8.59667 9.76913 7.95469 9.55913 7.1947 8.87914C6.60271 8.34915 6.20538 7.69916 6.08805 7.49917C5.89272 7.16184 6.30138 7.11384 6.67338 6.40985C6.74004 6.26986 6.70604 6.15986 6.65671 6.06053C6.60671 5.96053 6.20872 4.98055 6.04205 4.58989C5.88206 4.20056 5.71739 4.24989 5.59406 4.24989C5.21007 4.21656 4.92941 4.22189 4.68208 4.47922C3.6061 5.66187 3.87743 6.88185 4.79808 8.17916C6.60738 10.5471 7.57136 10.9831 9.334 11.5884C9.80999 11.7398 10.244 11.7184 10.5873 11.6691C10.97 11.6084 11.7653 11.1884 11.9313 10.7184C12.1013 10.2485 12.1013 9.85846 12.0513 9.76846C12.0019 9.67846 11.8713 9.62846 11.6713 9.53846Z" fill="#21314D"/><path d="M13.6798 2.29958C8.55384 -2.65566 0.0706654 0.938271 0.0673321 7.92881C0.0673321 9.32612 0.433325 10.6888 1.13065 11.8921L0 16L4.22326 14.8987C9.49316 17.7453 15.997 13.9654 15.9997 7.93281C15.9997 5.81552 15.1731 3.82289 13.6698 2.32558L13.6798 2.29958ZM14.6677 7.91081C14.6637 12.9994 9.07784 16.1773 4.65992 13.58L4.41992 13.4374L1.91997 14.0874L2.58995 11.6574L2.43062 11.4074C-0.318661 7.03083 2.83995 1.31093 8.04785 1.31093C9.81715 1.31093 11.4778 2.00092 12.7284 3.2509C13.9784 4.49021 14.6677 6.15084 14.6677 7.91081Z" fill="#21314D"/></g></svg>`;
+  const POPUP_ICON_LOCATION = `<svg class="min-w-4 min-h-4" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><g opacity="0.5"><path d="M8.00065 4C7.47324 4 6.95766 4.1564 6.51913 4.44941C6.0806 4.74243 5.73881 5.15891 5.53697 5.64618C5.33514 6.13345 5.28233 6.66962 5.38522 7.18691C5.48812 7.70419 5.74209 8.17934 6.11503 8.55228C6.48797 8.92522 6.96313 9.1792 7.48041 9.28209C7.99769 9.38499 8.53387 9.33218 9.02114 9.13034C9.50841 8.92851 9.92489 8.58672 10.2179 8.14819C10.5109 7.70966 10.6673 7.19408 10.6673 6.66667C10.6673 5.95942 10.3864 5.28115 9.88627 4.78105C9.38617 4.28095 8.7079 4 8.00065 4ZM8.00065 8C7.73694 8 7.47916 7.9218 7.25989 7.77529C7.04063 7.62878 6.86973 7.42055 6.76881 7.17691C6.6679 6.93328 6.64149 6.66519 6.69294 6.40655C6.74439 6.1479 6.87137 5.91033 7.05784 5.72386C7.24431 5.53739 7.48189 5.4104 7.74053 5.35895C7.99917 5.30751 8.26726 5.33391 8.5109 5.43483C8.75453 5.53574 8.96277 5.70664 9.10928 5.92591C9.25579 6.14517 9.33399 6.40296 9.33399 6.66667C9.33399 7.02029 9.19351 7.35943 8.94346 7.60947C8.69341 7.85952 8.35427 8 8.00065 8Z" fill="#21314D"/><path d="M8.00021 16.0004C7.43884 16.0032 6.88495 15.8716 6.38492 15.6164C5.88489 15.3612 5.45327 14.99 5.12621 14.5337C2.58554 11.029 1.29688 8.39436 1.29688 6.70236C1.29688 4.92452 2.00312 3.2195 3.26024 1.96238C4.51735 0.705266 6.22237 -0.000976562 8.00021 -0.000976562C9.77804 -0.000976562 11.4831 0.705266 12.7402 1.96238C13.9973 3.2195 14.7035 4.92452 14.7035 6.70236C14.7035 8.39436 13.4149 11.029 10.8742 14.5337C10.5471 14.99 10.1155 15.3612 9.6155 15.6164C9.11547 15.8716 8.56158 16.0032 8.00021 16.0004ZM8.00021 1.45436C6.60849 1.45595 5.27422 2.00951 4.29012 2.99361C3.30603 3.9777 2.75246 5.31197 2.75087 6.70369C2.75087 8.04369 4.01287 10.5217 6.30354 13.681C6.498 13.9489 6.75312 14.1669 7.04802 14.3172C7.34291 14.4675 7.66921 14.5459 8.00021 14.5459C8.33121 14.5459 8.6575 14.4675 8.9524 14.3172C9.24729 14.1669 9.50241 13.9489 9.69687 13.681C11.9875 10.5217 13.2495 8.04369 13.2495 6.70369C13.248 5.31197 12.6944 3.9777 11.7103 2.99361C10.7262 2.00951 9.39193 1.45595 8.00021 1.45436Z" fill="#21314D"/></g></svg>`;
+
   function renderMarkers(zoomToNearestCity = false) {
     if (!map) return;
 
@@ -172,15 +176,23 @@
       const whatsappUrl = "https://api.whatsapp.com/send?phone=" + installer.contact.replaceAll(" ", "").replaceAll("+", "");
 
       const popupContent = `
-        <div style="font-family: var(--font-galano-grotesque); font-size: 13px;">
-          <b style="font-size: 14px; color: #0d1b2a;">${installer.name}</b><br><br>
-          <span style="color: #555;">${installer.address}</span><br>
-          <a style="color: #555; margin-top:0.5rem; display:inline-block;" target="_blank" rel="noopener noreferrer" href="${whatsappUrl}">
-            <span>📞 ${installer.contact}</span>
-          </a><br>
-          <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" style="background-color: #0d1b2a; color: white; padding: 6px 12px; text-decoration: none; border-radius: 4px; display: inline-block; font-weight: bold; margin-top: 6px;">
-            Get Directions ↗
-          </a>
+        <div class="font-pf-galano-grotesque w-[280px] max-w-full bg-white px-1 pt-2 pb-1 sm:w-[320px]">
+          <h4 class="text-pf-navy mb-2 text-lg font-bold tracking-[2%] uppercase">${installer.name}</h4>
+          <p class="text-pf-navy/70 mb-6 text-xs font-medium tracking-[1%] capitalize md:text-sm">${installer.location}</p>
+          <address class="text-pf-navy mb-6 flex flex-col gap-4 text-sm font-medium tracking-[1%] not-italic">
+            <a class="flex items-center gap-1.25 outline-none" target="_blank" rel="noopener noreferrer" href="${whatsappUrl}">
+              ${POPUP_ICON_WHATSAPP}
+              <span>${installer.contact}</span>
+            </a>
+            <span class="flex items-center gap-1.25">
+              ${POPUP_ICON_LOCATION}
+              <span class="line-clamp-2">${installer.address}</span>
+            </span>
+          </address>
+          <div class="flex flex-col gap-3 sm:flex-row">
+            <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" class="text-pf-navy border-pf-navy hover:bg-pf-navy flex w-full items-center justify-center rounded-xs border bg-white px-4 py-3 text-[13px] font-medium tracking-[1%] uppercase outline-none transition-colors duration-200 hover:text-white">Directions</a>
+            <a href="${whatsappUrl}" target="_blank" rel="noopener noreferrer" class="bg-pf-navy hover:text-pf-navy border-pf-navy hover:bg-pf-yellow hover:border-pf-yellow flex w-full items-center justify-center rounded-xs border px-4 py-3 text-[13px] font-semibold tracking-[1%] text-white uppercase outline-none transition-colors duration-200">Get Quote</a>
+          </div>
         </div>
       `;
 
