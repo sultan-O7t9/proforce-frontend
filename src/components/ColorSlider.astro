@@ -5,36 +5,72 @@
  * - Hovering/focusing a swatch shows its name below; leaving restores the selected one
  * - Clicking a swatch makes it the selected (raised) one
  * - Pill dot navigation + swipe on touch
+ * - Selected swatch auto-rotates every 1s (paused while hovering the palette)
  */
 interface Swatch {
-  name: string;
+  color: string;
+  finish: string;
   stops: [string, string, string]; // 0%, 50%, 100%
 }
 
 interface Props {
   slideCount?: number;
-  finish?: string;
   defaultIndex?: number;
   class?: string;
 }
 
 const {
   slideCount = 3,
-  finish = "High Gloss",
-  defaultIndex = 4, // Isle of Man Green
+  defaultIndex = 0, // start with the first swatch (Nardo Grey)
   class: className = "",
 } = Astro.props;
 
 const SWATCHES: Swatch[] = [
-  { name: "Dark Slate", stops: ["#9DA0A2", "#686A6C", "#3B3D3E"] },
-  { name: "Jet Black", stops: ["#3A3A3D", "#1C1C1E", "#0A0A0B"] },
-  { name: "Light Silver", stops: ["#F2F1EE", "#D2D1CD", "#9E9D98"] },
-  { name: "Cyan Blue", stops: ["#4CE0FF", "#009CC6", "#005F7A"] },
-  { name: "Isle of Man Green", stops: ["#238A62", "#0E4D34", "#052619"] },
-  { name: "Graphite", stops: ["#73777B", "#4A4D50", "#26282A"] },
-  { name: "Crimson Red", stops: ["#FF4D4D", "#D40000", "#7A0000"] },
-  { name: "Midnight Purple", stops: ["#633B94", "#2E1A47", "#140921"] },
-  { name: "Bright Yellow", stops: ["#FFF078", "#F7D117", "#B89600"] },
+  {
+    color: "Nardo Grey",
+    finish: "High Gloss",
+    stops: ["#9DA0A2", "#686A6C", "#3B3D3E"],
+  },
+  {
+    color: "Satin Obsidian Black",
+    finish: "Satin Matte",
+    stops: ["#3A3A3D", "#1C1C1E", "#0A0A0B"],
+  },
+  {
+    color: "Chalk / Crayon Grey",
+    finish: "High Gloss",
+    stops: ["#F2F1EE", "#D2D1CD", "#9E9D98"],
+  },
+  {
+    color: "Miami Blue",
+    finish: "High Gloss",
+    stops: ["#4CE0FF", "#009CC6", "#005F7A"],
+  },
+  {
+    color: "Isle of Man Green",
+    finish: "High Gloss",
+    stops: ["#238A62", "#0E4D34", "#052619"],
+  },
+  {
+    color: "Satin Gunmetal Grey",
+    finish: "Satin Matte",
+    stops: ["#73777B", "#4A4D50", "#26282A"],
+  },
+  {
+    color: "Rosso Corsa Red",
+    finish: "High Gloss",
+    stops: ["#FF4D4D", "#D40000", "#7A0000"],
+  },
+  {
+    color: "Midnight Purple",
+    finish: "High Gloss",
+    stops: ["#633B94", "#2E1A47", "#140921"],
+  },
+  {
+    color: "Giallo Racing Yellow",
+    finish: "High Gloss",
+    stops: ["#FFF078", "#F7D117", "#B89600"],
+  },
 ];
 
 const hexToRgba = (hex: string, alpha: number) => {
@@ -44,7 +80,7 @@ const hexToRgba = (hex: string, alpha: number) => {
 
 const swatches = SWATCHES.map((s) => ({
   ...s,
-  label: `${s.name} • ${finish}`,
+  label: `${s.color} • ${s.finish}`,
   gradient: `linear-gradient(135deg, ${s.stops[0]} 0%, ${s.stops[1]} 50%, ${s.stops[2]} 100%)`,
   glow: hexToRgba(s.stops[1], 0.5), // raised swatch glow uses its mid tone
 }));
@@ -63,7 +99,10 @@ const defaultLabel = swatches[defaultIndex]?.label ?? "";
 >
   <!-- Viewport (negative margin + padding so swatch shadows aren't clipped) -->
   <div class="palette-viewport -mx-4 overflow-hidden" data-viewport>
-    <div class="palette-track flex transition-transform duration-500 ease-out" data-track>
+    <div
+      class="palette-track flex transition-transform duration-500 ease-out"
+      data-track
+    >
       {
         slides.map((slideIdx) => (
           <div
@@ -78,7 +117,10 @@ const defaultLabel = swatches[defaultIndex]?.label ?? "";
               {swatches.map((swatch, i) => (
                 <button
                   type="button"
-                  class:list={["swatch aspect-square w-full cursor-pointer rounded-xl border border-black/8", { "is-active": i === defaultIndex }]}
+                  class:list={[
+                    "swatch aspect-square w-full cursor-pointer rounded-xl border border-black/8",
+                    { "is-active": i === defaultIndex },
+                  ]}
                   style={`background-image: ${swatch.gradient}; --glow: ${swatch.glow};`}
                   aria-label={swatch.label}
                   aria-pressed={i === defaultIndex ? "true" : "false"}
@@ -104,7 +146,11 @@ const defaultLabel = swatches[defaultIndex]?.label ?? "";
   </p>
 
   <!-- Dot navigation -->
-  <div class="mt-5 flex h-3.5 items-center justify-center gap-1.5" role="tablist" aria-label="Color palette slides">
+  <div
+    class="mt-5 flex h-3.5 items-center justify-center gap-1.5"
+    role="tablist"
+    aria-label="Color palette slides"
+  >
     {
       slides.map((slideIdx) => (
         <button
@@ -149,6 +195,10 @@ const defaultLabel = swatches[defaultIndex]?.label ?? "";
     touch-action: pan-y;
   }
 
+  [data-label-text] {
+    transition: opacity 150ms ease-in-out;
+  }
+
   /* Dots: pill size shrinks with distance from the active one (set via data-distance) */
   .palette-dot {
     width: 5px;
@@ -187,8 +237,12 @@ const defaultLabel = swatches[defaultIndex]?.label ?? "";
     const track = root.querySelector<HTMLElement>("[data-track]");
     const viewport = root.querySelector<HTMLElement>("[data-viewport]");
     const labelEl = root.querySelector<HTMLElement>("[data-label-text]");
-    const slides = Array.from(root.querySelectorAll<HTMLElement>("[data-slide]"));
-    const dots = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-dot]"));
+    const slides = Array.from(
+      root.querySelectorAll<HTMLElement>("[data-slide]"),
+    );
+    const dots = Array.from(
+      root.querySelectorAll<HTMLButtonElement>("[data-dot]"),
+    );
     if (!track || !viewport || !labelEl || !slides.length) return;
 
     let current = 0;
@@ -198,7 +252,8 @@ const defaultLabel = swatches[defaultIndex]?.label ?? "";
       Array.from(slide.querySelectorAll<HTMLButtonElement>("[data-swatch]"));
 
     const labelFor = (index: number) =>
-      slides[0].querySelector<HTMLElement>(`[data-swatch="${index}"]`)?.dataset.label ?? "";
+      slides[0].querySelector<HTMLElement>(`[data-swatch="${index}"]`)?.dataset
+        .label ?? "";
 
     // Raise one swatch (hovered or selected) in every slide and update the label
     function setActive(index: number) {
@@ -207,15 +262,33 @@ const defaultLabel = swatches[defaultIndex]?.label ?? "";
           s.classList.toggle("is-active", Number(s.dataset.swatch) === index),
         ),
       );
-      const text = labelFor(index);
-      if (labelEl!.textContent !== text) labelEl!.textContent = text;
+      setLabel(labelFor(index));
+    }
+
+    // Cross-fade the color name: fade out, swap text, fade in
+    const LABEL_FADE_MS = 150; // keep in sync with the CSS transition
+    let labelTarget = labelEl.textContent?.trim() ?? "";
+    let labelTimer: number | undefined;
+
+    function setLabel(text: string) {
+      if (text === labelTarget) return;
+      labelTarget = text;
+      window.clearTimeout(labelTimer);
+      labelEl!.style.opacity = "0";
+      labelTimer = window.setTimeout(() => {
+        labelEl!.textContent = text;
+        labelEl!.style.opacity = "1";
+      }, LABEL_FADE_MS);
     }
 
     function select(index: number) {
       selected = index;
       slides.forEach((slide) =>
         swatchesIn(slide).forEach((s) =>
-          s.setAttribute("aria-pressed", String(Number(s.dataset.swatch) === index)),
+          s.setAttribute(
+            "aria-pressed",
+            String(Number(s.dataset.swatch) === index),
+          ),
         ),
       );
       setActive(index);
@@ -241,20 +314,58 @@ const defaultLabel = swatches[defaultIndex]?.label ?? "";
 
     // Swatch interactions (delegated)
     track.addEventListener("pointerover", (e) => {
-      const swatch = (e.target as HTMLElement).closest<HTMLElement>("[data-swatch]");
+      const swatch = (e.target as HTMLElement).closest<HTMLElement>(
+        "[data-swatch]",
+      );
       if (swatch) setActive(Number(swatch.dataset.swatch));
     });
     track.addEventListener("pointerleave", () => setActive(selected));
     track.addEventListener("focusin", (e) => {
-      const swatch = (e.target as HTMLElement).closest<HTMLElement>("[data-swatch]");
+      const swatch = (e.target as HTMLElement).closest<HTMLElement>(
+        "[data-swatch]",
+      );
       if (swatch) setActive(Number(swatch.dataset.swatch));
     });
     track.addEventListener("focusout", (e) => {
       if (!track.contains(e.relatedTarget as Node)) setActive(selected);
     });
     track.addEventListener("click", (e) => {
-      const swatch = (e.target as HTMLElement).closest<HTMLElement>("[data-swatch]");
-      if (swatch) select(Number(swatch.dataset.swatch));
+      const swatch = (e.target as HTMLElement).closest<HTMLElement>(
+        "[data-swatch]",
+      );
+      if (!swatch) return;
+      select(Number(swatch.dataset.swatch));
+      if (!hovering) startAutoRotate(); // touch tap: restart from tapped swatch
+    });
+
+    // Auto-rotate: advance the selected swatch every AUTO_ROTATE_MS.
+    // Pauses while the mouse is over the palette, resumes when it leaves.
+    const AUTO_ROTATE_MS = 2500;
+    const swatchCount = swatchesIn(slides[0]).length;
+    let timer: number | undefined;
+
+    function stopAutoRotate() {
+      window.clearInterval(timer);
+      timer = undefined;
+    }
+
+    function startAutoRotate() {
+      stopAutoRotate();
+      if (swatchCount < 2) return;
+      timer = window.setInterval(() => {
+        if (document.hidden) return;
+        select((selected + 1) % swatchCount);
+      }, AUTO_ROTATE_MS);
+    }
+
+    let hovering = false;
+    root.addEventListener("mouseenter", () => {
+      hovering = true;
+      stopAutoRotate();
+    });
+    root.addEventListener("mouseleave", () => {
+      hovering = false;
+      startAutoRotate();
     });
 
     // Dots
@@ -283,6 +394,7 @@ const defaultLabel = swatches[defaultIndex]?.label ?? "";
 
     goTo(0);
     select(selected);
+    startAutoRotate();
   }
 
   document

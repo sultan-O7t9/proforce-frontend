@@ -1,5 +1,5 @@
 ---
-const { stroke, fill } = Astro.props;
+const { stroke, fill, rectClass } = Astro.props;
 ---
 
 <svg
@@ -10,7 +10,8 @@ const { stroke, fill } = Astro.props;
   fill="none"
   xmlns="http://www.w3.org/2000/svg"
 >
-  <rect width="44.09" height="44.09" rx="14" fill={fill}></rect>
+  <rect class={rectClass} width="44.09" height="44.09" rx="14" fill={fill}
+  ></rect>
   <path
     d="M22.045 25.7192C24.0742 25.7192 25.7191 24.0742 25.7191 22.045C25.7191 20.0158 24.0742 18.3708 22.045 18.3708C20.0158 18.3708 18.3708 20.0158 18.3708 22.045C18.3708 24.0742 20.0158 25.7192 22.045 25.7192Z"
     stroke={stroke}

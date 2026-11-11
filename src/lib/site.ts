@@ -2,13 +2,13 @@ import IconFacebook from "@/components/icons/IconFacebook.astro";
 import IconInstagram from "@/components/icons/IconInstagram.astro";
 import IconTiktok from "@/components/icons/IconTiktok.astro";
 import IconYoutube from "@/components/icons/IconYoutube.astro";
-import PhantomBg from "@/assets/img/products/bg-phantom.webp";
-import PhantomPlusBg from "@/assets/img/products/bg-phantom-plus.webp";
-import PhantomSatinBg from "@/assets/img/products/bg-phantom-satin.webp";
-import PhantomFiveBg from "@/assets/img/products/bg-phantom-five.webp";
-import ApexFlagshipBg from "@/assets/img/products/bg-apex-flagship.webp";
-import ApexSevenBg from "@/assets/img/products/bg-apex-seven.webp";
-import ColorPPFBg from "@/assets/img/products/bg-color-ppf.webp";
+import PhantomBg from "@/assets/img/products/bg-phantom.png";
+import PhantomPlusBg from "@/assets/img/products/bg-phantom-plus.png";
+import PhantomSatinBg from "@/assets/img/products/bg-phantom-satin.png";
+import PhantomFiveBg from "@/assets/img/products/bg-phantom-five.png";
+import ApexFlagshipBg from "@/assets/img/products/bg-apex-flagship.png";
+import ApexSevenBg from "@/assets/img/products/bg-apex-seven.png";
+import ColorPPFBg from "@/assets/img/products/bg-color-ppf.png";
 import IconResistance from "@/components/icons/products/features/IconResistance.astro";
 import IconProtection from "@/components/icons/products/features/IconProtection.astro";
 import IconHealing from "@/components/icons/products/features/IconHealing.astro";
@@ -627,17 +627,21 @@ export const MAPS_API_KEY = "AIzaSyAGp6xHO7mzYFUki6OoNqgBCyM7tIJhLOI";
 // Installer dropdown options (flattened from INSTALLERS: country -> city -> list)
 // ---------------------------------------------------------------------------
 const slugify = (str: string) =>
-  str.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+  str
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
 
 export const INSTALLER_OPTIONS = Object.entries(INSTALLERS).flatMap(
   ([countryCode, cities]) =>
-    Object.entries(cities as Record<string, { name: string }[]>).flatMap(([cityKey, installers]) =>
-      installers.map((installer) => ({
-        label: installer.name,
-        value: `${countryCode}-${cityKey}-${slugify(installer.name)}`,
-        country: countryCode,
-        city: cityKey,
-      })),
+    Object.entries(cities as Record<string, { name: string }[]>).flatMap(
+      ([cityKey, installers]) =>
+        installers.map((installer) => ({
+          label: installer.name,
+          value: `${countryCode}-${cityKey}-${slugify(installer.name)}`,
+          country: countryCode,
+          city: cityKey,
+        })),
     ),
 );
 
@@ -669,6 +673,7 @@ export const PRODUCTS = [
     id: 7,
     background: ColorPPFBg,
     colors: {
+      rectClass: "opacity-90",
       warrantyBg: "bg-pf-black",
       textHeadingMain: "text-[#7C2E4D]",
       textWarranty: "text-[#AE3D66]/10",
@@ -730,6 +735,7 @@ export const PRODUCTS = [
     id: 1,
     background: PhantomBg,
     colors: {
+      rectClass: "opacity-70",
       warrantyBg: "bg-pf-navy-dark",
       textHeadingMain: "text-[#4D5A71]",
       textWarranty: "text-white/5",
@@ -792,6 +798,7 @@ export const PRODUCTS = [
     background: PhantomPlusBg,
     colors: {
       warrantyBg: "bg-pf-navy-dark",
+      rectClass: "opacity-70",
       textHeadingMain: "text-[#4D5A71]",
       textWarranty: "text-white/5",
       textWarrantyStroke:
@@ -852,6 +859,7 @@ export const PRODUCTS = [
     id: 3,
     background: ApexFlagshipBg,
     colors: {
+      rectClass: "opacity-90",
       warrantyBg: "bg-pf-black",
       textHeadingMain: "text-[#51535A]",
       textWarranty: "text-white/10",
@@ -913,6 +921,7 @@ export const PRODUCTS = [
     id: 4,
     background: ApexSevenBg,
     colors: {
+      rectClass: "opacity-90",
       warrantyBg: "bg-pf-black",
       textHeadingMain: "text-[#51535A]",
       textWarranty: "text-white/10",
@@ -975,6 +984,7 @@ export const PRODUCTS = [
     id: 5,
     background: PhantomFiveBg,
     colors: {
+      rectClass: "opacity-70",
       warrantyBg: "bg-pf-navy-dark",
       textHeadingMain: "text-[#4D5A71]",
       textWarranty: "text-white/5",
@@ -1036,6 +1046,7 @@ export const PRODUCTS = [
     id: 6,
     background: PhantomSatinBg,
     colors: {
+      rectClass: "opacity-70",
       warrantyBg: "bg-pf-navy-dark",
       textHeadingMain: "text-[#4D5A71]",
       textWarranty: "text-white/5",

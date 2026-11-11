@@ -140,7 +140,7 @@ const slides = ORDER.map((slug) => PRODUCTS.find((p) => p.slug === slug))
               <div class="col-start-1 row-start-2 grid grid-cols-1 gap-y-6 self-start lg:grid-cols-2 lg:gap-x-15 lg:gap-y-10">
                 {s.features.map((feature) => (
                   <div class="feature-item flex max-w-75 flex-col items-start text-left">
-                    <feature.icon class="mb-3.5 h-8.5 w-8.5 opacity-90 lg:mb-5 lg:h-11 lg:w-11" fill="#060A14" stroke="#FFFFFF" />
+                    <feature.icon class="mb-3.5 h-8.5 w-8.5 lg:mb-5 lg:h-11 lg:w-11" fill={s.product.colors.fill} stroke={s.product.colors.stroke} rectClass={s.product.colors.rectClass} />
                     <h3 class="text-pf-navy font-pf-galano-grotesque mb-2 text-base leading-4.5 font-semibold tracking-[1%] capitalize lg:mb-3 lg:text-lg">
                       {feature.title}
                     </h3>
