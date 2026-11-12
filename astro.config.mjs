@@ -25,7 +25,7 @@ export default defineConfig({
         variants: [
           {
             src: ["./src/assets/fonts/mera-pro/MeraPro.woff2"],
-            weight: "700", // ⚠️ confirm this matches the actual file — placeholder for now
+            weight: "700", // ⚠️ confirm this matches the actual file - placeholder for now
             style: "normal",
           },
         ],

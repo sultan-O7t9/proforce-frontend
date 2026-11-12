@@ -383,7 +383,7 @@ const slides = ORDER.map((slug) => PRODUCTS.find((p) => p.slug === slug))
       startAutoplay();
     });
     area.addEventListener("focusin", (e) => {
-      // keyboard focus only — a tap/click also focuses the tab, but shouldn't pause
+      // keyboard focus only - a tap/click also focuses the tab, but shouldn't pause
       if (!(e.target as Element).matches(":focus-visible")) return;
       focused = true;
       stopAutoplay();

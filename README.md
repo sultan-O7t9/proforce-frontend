@@ -2,7 +2,7 @@
 
 A clean, empty-but-working Astro project set up with a conventional
 folder structure, Tailwind CSS v4, and two dummy pages built from a
-small component library — ready to delete the dummy content and build
+small component library - ready to delete the dummy content and build
 your real site on top of it.
 
 ## Getting started
@@ -27,10 +27,10 @@ src/
 │   └── Button.astro
 ├── layouts/
 │   └── Layout.astro   The one base layout every page wraps in
-├── lib/               Plain TypeScript — no markup
+├── lib/               Plain TypeScript - no markup
 │   ├── site.ts         Site-wide constants (name, nav links, etc.)
 │   └── format.ts        Small shared helper functions
-├── pages/               File-based routing — one file per route
+├── pages/               File-based routing - one file per route
 │   ├── index.astro       "/"
 │   └── about.astro       "/about"
 └── styles/
@@ -38,8 +38,8 @@ src/
 public/                   Static assets served as-is (favicons, robots.txt, etc.)
 ```
 
-This split — `components/` (markup + minimal logic), `lib/` (pure
-logic, no `.astro` files), `layouts/` (page shells), `pages/` (routes) —
+This split - `components/` (markup + minimal logic), `lib/` (pure
+logic, no `.astro` files), `layouts/` (page shells), `pages/` (routes) -
 is the conventional Astro project layout and scales cleanly as the
 project grows; you'd add `content.config.ts` + `src/content/` later if
 you introduce blog posts or docs, and `src/actions/` if you add forms
@@ -48,18 +48,18 @@ that need server-side handling.
 ## Why these choices
 
 - **`output: 'static'`** (Astro's default, kept explicit in
-  `astro.config.mjs`) — since this is "mostly static pages," every
+  `astro.config.mjs`) - since this is "mostly static pages," every
   route is prerendered to plain HTML at build time. No server runtime
   is required at all; `dist/` can be deployed to any static host or
   CDN. If one page later needs live/per-request data, add
   `export const prerender = false` to just that page plus a server
-  adapter — everything else stays static.
-- **Tailwind CSS v4 via `@tailwindcss/vite`** — the currently
+  adapter - everything else stays static.
+- **Tailwind CSS v4 via `@tailwindcss/vite`** - the currently
   recommended integration path. The older `@astrojs/tailwind`
   integration is deprecated for v4; Tailwind v4 is "CSS-first," so there
-  is no `tailwind.config.js` — theme customization lives directly in
+  is no `tailwind.config.js` - theme customization lives directly in
   `src/styles/global.css` via the `@theme` block.
-- **Zero client-side JavaScript** — nothing in this starter uses a
+- **Zero client-side JavaScript** - nothing in this starter uses a
   `client:*` hydration directive. Every component (Header, Footer,
   Hero, FeatureCard, Button) is plain server-rendered markup, which is
   the correct default for content with no interactive state. Add
@@ -76,4 +76,4 @@ that need server-side handling.
 3. Swap the Tailwind `--color-brand-*` tokens in `src/styles/global.css`
    for your actual brand colors.
 4. Delete `Hero.astro` / `FeatureCard.astro` if your real design doesn't
-   need them, or keep building on top of them — they're just examples.
+   need them, or keep building on top of them - they're just examples.

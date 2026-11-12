@@ -5,7 +5,7 @@
  * instead of a separate JS config file.
  *
  * This file is imported exactly once, in the base layout
- * (src/layouts/Layout.astro) — Tailwind then works in every page and
+ * (src/layouts/Layout.astro) - Tailwind then works in every page and
  * component project-wide from that one import.
  */
 @import "tailwindcss";

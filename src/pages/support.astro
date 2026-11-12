@@ -1,8 +1,9 @@
 ---
 import MainLayout from "@/layouts/MainLayout.astro";
+import { SITE } from "@/lib/site";
 import SupportPageContainerAstroComponent from "@/views/support/SupportPageContainer.svelte";
 ---
 
-<MainLayout title={"title"} className="relative" headerTheme="dark">
+<MainLayout title={"Support"} className="relative" headerTheme="dark">
   <SupportPageContainerAstroComponent client:only />
 </MainLayout>

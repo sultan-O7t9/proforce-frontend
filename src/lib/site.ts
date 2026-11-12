@@ -15,7 +15,7 @@ import IconHealing from "@/components/icons/products/features/IconHealing.astro"
 import IconHydrophobic from "@/components/icons/products/features/IconHydrophobic.astro";
 
 export const SITE = {
-  name: "Proforce Frontend",
+  name: "Proforce PPF",
   description: "A minimal, best-practice Astro + Tailwind starter project.",
   url: "https://example.com",
 } as const;
