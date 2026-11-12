@@ -57,6 +57,7 @@ const slides = ORDER.map((slug) => PRODUCTS.find((p) => p.slug === slug))
     </h4>
 
     <div
+      data-lineup-area
       class="grid grid-cols-1 px-4.5 sm:px-10 lg:grid-cols-[220px_minmax(0,1fr)] lg:items-center lg:gap-x-10 lg:pr-0 lg:pl-10 xl:grid-cols-[250px_minmax(0,1fr)] xl:gap-x-16.25 xl:pl-20"
     >
       <!-- ============ Product menu ============ -->
@@ -347,6 +348,65 @@ const slides = ORDER.map((slug) => PRODUCTS.find((p) => p.slug === slug))
     window.addEventListener("resize", resnap);
     desktopMq.addEventListener("change", resnap);
     document.fonts?.ready.then(resnap);
+
+    // ---------- Autoplay ----------
+    // Advances every PRODUCTS_AUTOPLAY_MS while the slider is on screen. Pauses while the
+    // mouse is over the slider (or keyboard focus is inside it) and resumes after.
+    const PRODUCTS_AUTOPLAY_MS = 5000;
+    const area = root.querySelector<HTMLElement>("[data-lineup-area]") ?? root;
+    let autoplayTimer: number | undefined;
+    let hovering = false;
+    let focused = false;
+    let inView = false;
+
+    function stopAutoplay() {
+      window.clearTimeout(autoplayTimer);
+      autoplayTimer = undefined;
+    }
+
+    // (Re)start the countdown so each slide gets the full interval
+    function startAutoplay() {
+      stopAutoplay();
+      if (hovering || focused || !inView || slides.length < 2) return;
+      autoplayTimer = window.setTimeout(function tick() {
+        if (!document.hidden) goTo((current + 1) % slides.length);
+        autoplayTimer = window.setTimeout(tick, PRODUCTS_AUTOPLAY_MS);
+      }, PRODUCTS_AUTOPLAY_MS);
+    }
+
+    area.addEventListener("mouseenter", () => {
+      hovering = true;
+      stopAutoplay();
+    });
+    area.addEventListener("mouseleave", () => {
+      hovering = false;
+      startAutoplay();
+    });
+    area.addEventListener("focusin", (e) => {
+      // keyboard focus only — a tap/click also focuses the tab, but shouldn't pause
+      if (!(e.target as Element).matches(":focus-visible")) return;
+      focused = true;
+      stopAutoplay();
+    });
+    area.addEventListener("focusout", (e) => {
+      if (area.contains(e.relatedTarget as Node)) return;
+      focused = false;
+      startAutoplay();
+    });
+
+    // Touch swipes/taps don't hover: give the user a fresh interval after they navigate
+    slidesWrap?.addEventListener("touchend", () => startAutoplay(), { passive: true });
+    tabs.forEach((tab) => tab.addEventListener("touchend", () => startAutoplay(), { passive: true }));
+
+    // Only run while the slider is visible
+    new IntersectionObserver(
+      ([entry]) => {
+        inView = entry.isIntersecting;
+        if (inView) startAutoplay();
+        else stopAutoplay();
+      },
+      { threshold: 0.25 },
+    ).observe(area);
 
     moveIndicator(0, true);
   }
