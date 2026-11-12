@@ -1,11 +1,13 @@
 ---
 /**
  * Color PPF palette (Figma: "Square Swatch").
- * - 3 slides, 9 gradient swatches per slide (same colors on each slide)
+ * - One 3x3 grid of 9 gradient swatches
  * - Hovering/focusing a swatch shows its name below; leaving restores the selected one
  * - Clicking a swatch makes it the selected (raised) one
- * - Pill dot navigation + swipe on touch
- * - Selected swatch auto-rotates every 1s (paused while hovering the palette)
+ * - Dot navigation steps through swatches: middle dot = current, left/right = prev/next
+ * - Swipe on touch steps prev/next; arrow keys work on the dots
+ * - Selected swatch auto-rotates (paused while hovering the palette)
+ * - All motion is driven by GSAP
  */
 interface Swatch {
   color: string;
@@ -14,13 +16,11 @@ interface Swatch {
 }
 
 interface Props {
-  slideCount?: number;
   defaultIndex?: number;
   class?: string;
 }
 
 const {
-  slideCount = 3,
   defaultIndex = 0, // start with the first swatch (Nardo Grey)
   class: className = "",
 } = Astro.props;
@@ -85,7 +85,6 @@ const swatches = SWATCHES.map((s) => ({
   glow: hexToRgba(s.stops[1], 0.5), // raised swatch glow uses its mid tone
 }));
 
-const slides = Array.from({ length: slideCount }, (_, i) => i);
 const defaultLabel = swatches[defaultIndex]?.label ?? "";
 ---
 
@@ -97,40 +96,23 @@ const defaultLabel = swatches[defaultIndex]?.label ?? "";
   data-color-palette
   data-selected={defaultIndex}
 >
-  <!-- Viewport (negative margin + padding so swatch shadows aren't clipped) -->
-  <div class="palette-viewport -mx-4 overflow-hidden" data-viewport>
-    <div
-      class="palette-track flex transition-transform duration-500 ease-out"
-      data-track
-    >
+  <!-- Swatch grid (padding so the raised swatch + glow aren't clipped) -->
+  <div class="palette-grid pt-2 pb-5" data-grid>
+    <div class="grid grid-cols-3 gap-x-5 gap-y-3.75">
       {
-        slides.map((slideIdx) => (
-          <div
-            class="w-full shrink-0 px-4 pt-2 pb-5"
-            role="group"
-            aria-roledescription="slide"
-            aria-label={`Slide ${slideIdx + 1} of ${slideCount}`}
-            aria-hidden={slideIdx === 0 ? "false" : "true"}
-            data-slide
-          >
-            <div class="grid grid-cols-3 gap-x-5 gap-y-3.75">
-              {swatches.map((swatch, i) => (
-                <button
-                  type="button"
-                  class:list={[
-                    "swatch aspect-square w-full cursor-pointer rounded-xl border border-black/8",
-                    { "is-active": i === defaultIndex },
-                  ]}
-                  style={`background-image: ${swatch.gradient}; --glow: ${swatch.glow};`}
-                  aria-label={swatch.label}
-                  aria-pressed={i === defaultIndex ? "true" : "false"}
-                  tabindex={slideIdx === 0 ? 0 : -1}
-                  data-swatch={i}
-                  data-label={swatch.label}
-                />
-              ))}
-            </div>
-          </div>
+        swatches.map((swatch, i) => (
+          <button
+            type="button"
+            class:list={[
+              "swatch aspect-square w-full cursor-pointer rounded-xl border border-black/8",
+              { "is-active": i === defaultIndex },
+            ]}
+            style={`background-image: ${swatch.gradient}; --glow: ${swatch.glow};`}
+            aria-label={swatch.label}
+            aria-pressed={i === defaultIndex ? "true" : "false"}
+            data-swatch={i}
+            data-label={swatch.label}
+          />
         ))
       }
     </div>
@@ -145,22 +127,23 @@ const defaultLabel = swatches[defaultIndex]?.label ?? "";
     {defaultLabel}
   </p>
 
-  <!-- Dot navigation -->
+  <!--
+    Dot navigation: one dot per swatch. JS positions them so the active swatch's
+    dot is always in the middle, with 2 neighbours visible on each side.
+  -->
   <div
-    class="mt-5 flex h-3.5 items-center justify-center gap-1.5"
-    role="tablist"
-    aria-label="Color palette slides"
+    class="relative mx-auto mt-5 h-3.5 w-16"
+    role="group"
+    aria-label="Color swatch navigation"
+    data-dots
   >
     {
-      slides.map((slideIdx) => (
+      swatches.map((swatch, i) => (
         <button
           type="button"
-          class="palette-dot cursor-pointer rounded-full"
-          role="tab"
-          aria-label={`Go to slide ${slideIdx + 1}`}
-          aria-selected={slideIdx === 0 ? "true" : "false"}
-          tabindex={slideIdx === 0 ? 0 : -1}
-          data-dot={slideIdx}
+          class="palette-dot absolute top-1/2 left-1/2 cursor-pointer rounded-full"
+          aria-label={`Show ${swatch.label}`}
+          data-dot={i}
         />
       ))
     }
@@ -168,18 +151,17 @@ const defaultLabel = swatches[defaultIndex]?.label ?? "";
 </div>
 
 <style>
+  /* Transform (lift) is animated by GSAP; only the shadow uses a CSS transition */
   .swatch {
     box-shadow:
       inset 2px 2px 4px 0 rgba(255, 255, 255, 0.35),
       inset -4px -4px 10px 0 rgba(0, 0, 0, 0.35),
       0 8px 16px -1px rgba(0, 0, 0, 0.12);
-    transition:
-      transform 0.3s ease-out,
-      box-shadow 0.3s ease-out;
+    transition: box-shadow 0.3s ease-out;
+    will-change: transform;
   }
 
   .swatch.is-active {
-    transform: translateY(-5px);
     box-shadow:
       inset 2px 2px 4px 0 rgba(255, 255, 255, 0.35),
       inset -4px -4px 10px 0 rgba(0, 0, 0, 0.35),
@@ -191,32 +173,18 @@ const defaultLabel = swatches[defaultIndex]?.label ?? "";
     outline-offset: 3px;
   }
 
-  .palette-viewport {
+  .palette-grid {
     touch-action: pan-y;
   }
 
-  [data-label-text] {
-    transition: opacity 150ms ease-in-out;
-  }
-
-  /* Dots: pill size shrinks with distance from the active one (set via data-distance) */
+  /* Size, position, colour and visibility are set/animated by GSAP */
   .palette-dot {
+    display: block;
     width: 5px;
     height: 6px;
     background-color: rgba(33, 49, 77, 0.2);
-    transition:
-      width 0.3s ease,
-      height 0.3s ease,
-      background-color 0.3s ease;
-  }
-  .palette-dot[data-distance="1"] {
-    width: 7px;
-    height: 12px;
-  }
-  .palette-dot[data-distance="0"] {
-    width: 8px;
-    height: 14px;
-    background-color: #21314d;
+    opacity: 0; /* hidden until JS lays the dots out */
+    transform: translate(-50%, -50%);
   }
   .palette-dot:focus-visible {
     outline: 2px solid #21314d;
@@ -225,123 +193,239 @@ const defaultLabel = swatches[defaultIndex]?.label ?? "";
 
   @media (prefers-reduced-motion: reduce) {
     .swatch,
-    .palette-dot,
-    [data-track] {
+    .palette-dot {
       transition: none !important;
     }
   }
 </style>
 
 <script>
+  import { gsap } from "@/lib/gsap";
+
+  const reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+
   function initColorPalette(root: HTMLElement) {
-    const track = root.querySelector<HTMLElement>("[data-track]");
-    const viewport = root.querySelector<HTMLElement>("[data-viewport]");
+    const grid = root.querySelector<HTMLElement>("[data-grid]");
     const labelEl = root.querySelector<HTMLElement>("[data-label-text]");
-    const slides = Array.from(
-      root.querySelectorAll<HTMLElement>("[data-slide]"),
+    const dotsWrap = root.querySelector<HTMLElement>("[data-dots]");
+    const swatches = Array.from(
+      root.querySelectorAll<HTMLButtonElement>("[data-swatch]"),
     );
     const dots = Array.from(
       root.querySelectorAll<HTMLButtonElement>("[data-dot]"),
     );
-    if (!track || !viewport || !labelEl || !slides.length) return;
+    if (!grid || !labelEl || !dotsWrap || !swatches.length) return;
 
-    let current = 0;
+    const count = swatches.length;
+    const LIFT = -5;
     let selected = Number(root.dataset.selected ?? 0);
+    let active = -1;
 
-    const swatchesIn = (slide: HTMLElement) =>
-      Array.from(slide.querySelectorAll<HTMLButtonElement>("[data-swatch]"));
+    const wrap = (i: number) => ((i % count) + count) % count;
+    const dur = (s: number) => (reduceMotion ? 0 : s);
 
-    const labelFor = (index: number) =>
-      slides[0].querySelector<HTMLElement>(`[data-swatch="${index}"]`)?.dataset
-        .label ?? "";
-
-    // Raise one swatch (hovered or selected) in every slide and update the label
+    // --- Swatch lift ------------------------------------------------------
     function setActive(index: number) {
-      slides.forEach((slide) =>
-        swatchesIn(slide).forEach((s) =>
-          s.classList.toggle("is-active", Number(s.dataset.swatch) === index),
-        ),
+      if (index === active) return;
+      const prev = active;
+      active = index;
+
+      swatches.forEach((s, i) => s.classList.toggle("is-active", i === index));
+
+      if (prev >= 0) {
+        gsap.to(swatches[prev], {
+          y: 0,
+          scale: 1,
+          duration: dur(0.35),
+          ease: "power2.out",
+          overwrite: "auto",
+        });
+      }
+      gsap.fromTo(
+        swatches[index],
+        { scale: 0.96 },
+        {
+          y: LIFT,
+          scale: 1,
+          duration: dur(0.45),
+          ease: "back.out(2.2)",
+          overwrite: "auto",
+        },
       );
-      setLabel(labelFor(index));
+
+      setLabel(swatches[index].dataset.label ?? "");
     }
 
-    // Cross-fade the color name: fade out, swap text, fade in
-    const LABEL_FADE_MS = 150; // keep in sync with the CSS transition
+    // --- Label cross-fade -------------------------------------------------
     let labelTarget = labelEl.textContent?.trim() ?? "";
-    let labelTimer: number | undefined;
+    let labelDir = 1;
 
     function setLabel(text: string) {
       if (text === labelTarget) return;
       labelTarget = text;
-      window.clearTimeout(labelTimer);
-      labelEl!.style.opacity = "0";
-      labelTimer = window.setTimeout(() => {
-        labelEl!.textContent = text;
-        labelEl!.style.opacity = "1";
-      }, LABEL_FADE_MS);
+      gsap.killTweensOf(labelEl);
+      gsap
+        .timeline()
+        .to(labelEl, {
+          autoAlpha: 0,
+          y: -6 * labelDir,
+          duration: dur(0.15),
+          ease: "power1.in",
+        })
+        .add(() => {
+          labelEl!.textContent = text;
+        })
+        .fromTo(
+          labelEl,
+          { autoAlpha: 0, y: 6 * labelDir },
+          { autoAlpha: 1, y: 0, duration: dur(0.25), ease: "power2.out" },
+        );
     }
 
-    function select(index: number) {
-      selected = index;
-      slides.forEach((slide) =>
-        swatchesIn(slide).forEach((s) =>
-          s.setAttribute(
-            "aria-pressed",
-            String(Number(s.dataset.swatch) === index),
-          ),
-        ),
-      );
-      setActive(index);
-    }
+    // --- Dots -----------------------------------------------------------------
+    // Look of a dot by its distance from the active one (matches the design:
+    // small · medium · ACTIVE · medium · small). Distance 3+ is hidden.
+    const DOT_GAP = 6;
+    const DOT_STYLE = [
+      { width: 8, height: 14, color: "#21314d", alpha: 1 },
+      { width: 7, height: 12, color: "rgba(33, 49, 77, 0.2)", alpha: 1 },
+      { width: 5, height: 6, color: "rgba(33, 49, 77, 0.2)", alpha: 1 },
+      { width: 4, height: 4, color: "rgba(33, 49, 77, 0.2)", alpha: 0 },
+    ];
+    const styleAt = (dist: number) =>
+      DOT_STYLE[Math.min(dist, DOT_STYLE.length - 1)];
 
-    function goTo(index: number) {
-      current = Math.max(0, Math.min(slides.length - 1, index));
-      track!.style.transform = `translateX(-${current * 100}%)`;
+    // Centre x of a dot at a signed offset from the middle
+    const xAt = (offset: number) => {
+      let x = 0;
+      for (let d = 1; d <= Math.abs(offset); d++) {
+        x += styleAt(d - 1).width / 2 + DOT_GAP + styleAt(d).width / 2;
+      }
+      return Math.sign(offset) * x;
+    };
 
-      slides.forEach((slide, i) => {
-        const isCurrent = i === current;
-        slide.setAttribute("aria-hidden", String(!isCurrent));
-        swatchesIn(slide).forEach((s) => (s.tabIndex = isCurrent ? 0 : -1));
-      });
+    // Shortest signed distance from the selected swatch (wraps around)
+    const offsetOf = (i: number) => {
+      let o = wrap(i - selected);
+      if (o > count / 2) o -= count;
+      return o;
+    };
 
+    const dotOffsets = dots.map(() => 0);
+
+    function layoutDots(animate: boolean) {
       dots.forEach((dot, i) => {
-        const isCurrent = i === current;
-        dot.dataset.distance = String(Math.min(Math.abs(i - current), 2));
-        dot.setAttribute("aria-selected", String(isCurrent));
-        dot.tabIndex = isCurrent ? 0 : -1;
+        const offset = offsetOf(i);
+        const prevOffset = dotOffsets[i];
+        dotOffsets[i] = offset;
+
+        const dist = Math.abs(offset);
+        const s = styleAt(dist);
+        const visible = dist <= 2;
+
+        dot.tabIndex = visible ? 0 : -1;
+        dot.setAttribute("aria-hidden", String(!visible));
+        if (offset === 0) dot.setAttribute("aria-current", "true");
+        else dot.removeAttribute("aria-current");
+
+        const vars = {
+          x: xAt(offset),
+          width: s.width,
+          height: s.height,
+          backgroundColor: s.color,
+          autoAlpha: s.alpha,
+        };
+
+        // Wrapped from one far side to the other while hidden: jump there
+        const wrapped = Math.abs(offset - prevOffset) > count / 2;
+        if (!animate || reduceMotion || wrapped) {
+          gsap.killTweensOf(dot);
+          gsap.set(dot, { xPercent: -50, yPercent: -50, ...vars });
+          return;
+        }
+
+        gsap.to(dot, {
+          ...vars,
+          duration: 0.5,
+          ease: "power3.out",
+          overwrite: "auto",
+        });
       });
+
+      // The new active dot gets a little squash-and-stretch
+      if (animate && !reduceMotion) {
+        gsap.fromTo(
+          dots[selected],
+          { scaleX: 1.3, scaleY: 0.7 },
+          {
+            scaleX: 1,
+            scaleY: 1,
+            duration: 0.6,
+            ease: "elastic.out(1, 0.5)",
+          },
+        );
+      }
     }
 
-    // Swatch interactions (delegated)
-    track.addEventListener("pointerover", (e) => {
-      const swatch = (e.target as HTMLElement).closest<HTMLElement>(
-        "[data-swatch]",
+    // --- Selection --------------------------------------------------------
+    function select(index: number, animate = true) {
+      const target = wrap(index);
+      if (target !== selected) labelDir = Math.sign(offsetOf(target)) || 1;
+      selected = target;
+      swatches.forEach((s, i) =>
+        s.setAttribute("aria-pressed", String(i === selected)),
       );
-      if (swatch) setActive(Number(swatch.dataset.swatch));
+      setActive(selected);
+      layoutDots(animate);
+    }
+
+    function step(dir: 1 | -1) {
+      select(selected + dir);
+    }
+
+    // --- Swatch interactions (delegated) ----------------------------------
+    const swatchFrom = (e: Event) =>
+      (e.target as HTMLElement).closest<HTMLElement>("[data-swatch]");
+
+    grid.addEventListener("pointerover", (e) => {
+      const s = swatchFrom(e);
+      if (s) setActive(Number(s.dataset.swatch));
     });
-    track.addEventListener("pointerleave", () => setActive(selected));
-    track.addEventListener("focusin", (e) => {
-      const swatch = (e.target as HTMLElement).closest<HTMLElement>(
-        "[data-swatch]",
-      );
-      if (swatch) setActive(Number(swatch.dataset.swatch));
+    grid.addEventListener("pointerleave", () => setActive(selected));
+    grid.addEventListener("focusin", (e) => {
+      const s = swatchFrom(e);
+      if (s) setActive(Number(s.dataset.swatch));
     });
-    track.addEventListener("focusout", (e) => {
-      if (!track.contains(e.relatedTarget as Node)) setActive(selected);
+    grid.addEventListener("focusout", (e) => {
+      if (!grid.contains(e.relatedTarget as Node)) setActive(selected);
     });
-    track.addEventListener("click", (e) => {
-      const swatch = (e.target as HTMLElement).closest<HTMLElement>(
-        "[data-swatch]",
-      );
-      if (!swatch) return;
-      select(Number(swatch.dataset.swatch));
+    grid.addEventListener("click", (e) => {
+      const s = swatchFrom(e);
+      if (!s) return;
+      select(Number(s.dataset.swatch));
       if (!hovering) startAutoRotate(); // touch tap: restart from tapped swatch
     });
 
-    // Auto-rotate: advance the selected swatch every AUTO_ROTATE_MS.
-    // Pauses while the mouse is over the palette, resumes when it leaves.
+    // --- Dots ---------------------------------------------------------------
+    // Clicking any dot selects its swatch; that dot then slides to the middle
+    dots.forEach((dot, i) =>
+      dot.addEventListener("click", () => {
+        if (i === selected) return;
+        select(i);
+        if (!hovering) startAutoRotate();
+      }),
+    );
+    dotsWrap.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      e.preventDefault();
+      step(e.key === "ArrowRight" ? 1 : -1);
+      dots[selected].focus();
+    });
+
+    // --- Auto-rotate (paused while hovering) -------------------------------
     const AUTO_ROTATE_MS = 2500;
-    const swatchCount = swatchesIn(slides[0]).length;
     let timer: number | undefined;
 
     function stopAutoRotate() {
@@ -351,10 +435,10 @@ const defaultLabel = swatches[defaultIndex]?.label ?? "";
 
     function startAutoRotate() {
       stopAutoRotate();
-      if (swatchCount < 2) return;
+      if (count < 2) return;
       timer = window.setInterval(() => {
         if (document.hidden) return;
-        select((selected + 1) % swatchCount);
+        step(1);
       }, AUTO_ROTATE_MS);
     }
 
@@ -368,32 +452,38 @@ const defaultLabel = swatches[defaultIndex]?.label ?? "";
       startAutoRotate();
     });
 
-    // Dots
-    dots.forEach((dot, i) => {
-      dot.addEventListener("click", () => goTo(i));
-      dot.addEventListener("keydown", (e) => {
-        if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-        e.preventDefault();
-        goTo(current + (e.key === "ArrowRight" ? 1 : -1));
-        dots[current].focus();
-      });
-    });
-
-    // Swipe (touch / pen)
+    // --- Swipe (touch / pen) -----------------------------------------------
     let startX: number | null = null;
-    viewport.addEventListener("pointerdown", (e) => {
+    grid.addEventListener("pointerdown", (e) => {
       if (e.pointerType !== "mouse") startX = e.clientX;
     });
-    viewport.addEventListener("pointerup", (e) => {
+    grid.addEventListener("pointerup", (e) => {
       if (startX === null) return;
       const dx = e.clientX - startX;
       startX = null;
-      if (Math.abs(dx) > 40) goTo(current + (dx < 0 ? 1 : -1));
+      if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1);
     });
-    viewport.addEventListener("pointercancel", () => (startX = null));
+    grid.addEventListener("pointercancel", () => (startX = null));
 
-    goTo(0);
-    select(selected);
+    // --- Init ---------------------------------------------------------------
+    select(selected, false);
+
+    if (!reduceMotion) {
+      gsap.from(swatches, {
+        autoAlpha: 0,
+        y: 14,
+        scale: 0.9,
+        duration: 0.5,
+        ease: "power2.out",
+        stagger: { each: 0.05, grid: [3, 3], from: "start" },
+        clearProps: "opacity,visibility",
+        onComplete: () => {
+          // re-apply the lift in case the intro overwrote it
+          gsap.to(swatches[active], { y: LIFT, duration: 0.3 });
+        },
+      });
+    }
+
     startAutoRotate();
   }
 
