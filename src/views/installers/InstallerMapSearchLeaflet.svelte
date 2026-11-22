@@ -360,7 +360,7 @@
             type="text"
             bind:value={searchQuery}
             on:focus={() => { isDropdownOpen = true; }}
-            placeholder="Search by city or installer name..."
+            placeholder="Search by country or installer name..."
             class="w-full focus:border-white/75 py-4 md:py-6 rounded-xs border border-white/50 bg-transparent text-white px-6 pr-14 outline-none placeholder:text-white/60"
           />
           <div class="absolute right-5 flex items-center pointer-events-none opacity-60">
