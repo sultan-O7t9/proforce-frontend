@@ -812,17 +812,17 @@ export const PRODUCTS = [
     video: "/vids/phantom-plus.mp4",
     title: "Proforce Phantom+",
     slug: "phantom-plus",
-    thickness: "8 mil",
+    thickness: "8.5 mil",
     warranty: "6 years",
     technology: {
       heading: "ACTIVE SELF-HEALING",
       description:
-        "Advanced elastomeric polymer in an 8-mil shield actively heals surface scratches and swirl marks with natural heat exposure.",
+        "Advanced elastomeric polymer in an 8.5-mil shield actively heals surface scratches and swirl marks with natural heat exposure.",
     },
     image: "/images/products/product-phantom-plus.webp",
     sku: "PFP8-60-50",
     description:
-      "Pro-grade protection for drivers on rough roads every day. A tough 8-mil shield with active self-healing defends against stone chips and highway wear, staying virtually invisible year-round.",
+      "Pro-grade protection for drivers on rough roads every day. A tough 8.5-mil shield with active self-healing defends against stone chips and highway wear, staying virtually invisible year-round.",
     features: [
       {
         id: 1,
@@ -847,7 +847,7 @@ export const PRODUCTS = [
       },
       {
         id: 4,
-        title: "Active Healing",
+        title: "Self Healing",
         description:
           "Advanced polymers erase everyday wash marks with sun or warm water.",
         icon: IconHealing,
