@@ -112,8 +112,7 @@
                     <h6
                         class="font-pf-galano-grotesque text-center text-sm font-medium tracking-[1%] md:text-base"
                     >
-                        Provide your business details below, our team will review your
-                        application and contact you.
+                        Provide your business details below, our team will review your application and contact you.
                     </h6>
                 </div>
 
