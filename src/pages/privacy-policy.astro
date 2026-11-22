@@ -4,7 +4,7 @@ import InfoPageLayout from "@/layouts/InfoPageLayout.astro";
 import { PRIVACY_POLICY } from "@/lib/site";
 ---
 
-<InfoPageLayout title="Privacy Policy">
+<InfoPageLayout title="Privacy Policy" updatedAt="November 26, 2026">
   {
     PRIVACY_POLICY
       ? PRIVACY_POLICY.map((policy) => (
@@ -24,6 +24,11 @@ import { PRIVACY_POLICY } from "@/lib/site";
                   </li>
                 ))}
               </ul>
+            ) : null}
+            {policy.postDesc ? (
+              <p class="text-pf-black mt-6 text-base leading-8 opacity-80 md:text-xl">
+                {policy.postDesc}
+              </p>
             ) : null}
           </div>
         ))

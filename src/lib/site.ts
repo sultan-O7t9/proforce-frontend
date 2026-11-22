@@ -78,49 +78,55 @@ export const PRIVACY_POLICY: LegalInfoInterface[] = [
     id: 1,
     heading: "Introduction",
     description:
-      "At Proforce (engineered by OneFilm USA), protecting your privacy is our priority. This policy explains how we collect, use, and protect your data when you interact with our website and products. By using our platform, you agree to these practices.",
+      "At Proforce a product of ONEFILM PPF LLC., protecting your privacy is important to us. This Privacy Policy explains how we collect, use, share, and safeguard your information when you visit our website, submit inquiries, register or claim a warranty, or use our Dealer Portal.",
   },
   {
     id: 2,
     heading: "Information We Collect",
-    description: "We gather information in two primary ways:",
+    description: "We collect information in two primary ways:",
     bullets: [
       {
         id: 1,
-        heading: "Directly Provided Data",
+        heading: "Information You Provide Directly",
         description:
-          " Name, email, and business details when you submit inquiries or apply for our global distributor network",
+          " Name, email address, phone number, business details, account credentials, and proof-of-purchase or installation details when you submit inquiries, register or submit warranty claims, use the Dealer Portal, or apply to join our distributor or installer network.",
       },
       {
         id: 2,
-        heading: "Automated Data",
+        heading: "Automatically Collected Information",
         description:
-          " Non-identifiable information like browser type and site interaction through cookies to enhance your browsing experience.",
+          " Technical and usage data such as IP address, browser type, device information, pages visited, and site interaction data collected through cookies and similar technologies to operate and improve our website.",
       },
     ],
   },
   {
     id: 3,
     heading: "How We Use Your Data",
-    description: "The information we collect is strictly used to:",
+    description: "We use the information we collect to:",
     bullets: [
       {
         id: 1,
         heading: "",
         description:
-          "Respond to your requests and manage distributor applications efficiently.",
+          "Respond to your inquiries, process warranty claims, and manage Dealer Portal accounts and distributor/installer applications.",
       },
       {
         id: 2,
         heading: "",
         description:
-          "Improve the performance of our website and our Paint Protection Film (PPF) offerings.",
+          "Operate, maintain, and improve the performance of our website and our Paint Protection Film (PPF) products and services.",
       },
       {
         id: 3,
         heading: "",
         description:
-          "Send relevant updates regarding our products, such as the Phantom series, or policy changes.",
+          "Send important administrative or policy updates, as well as product updates where permitted by law (you may opt out of promotional communications at any time via the unsubscribe link or by contacting us).",
+      },
+      {
+        id: 4,
+        heading: "",
+        description:
+          "Protect against fraud, enforce our Terms and Conditions, and comply with legal obligations.",
       },
     ],
   },
@@ -128,13 +134,59 @@ export const PRIVACY_POLICY: LegalInfoInterface[] = [
     id: 4,
     heading: "Data Sharing and Protection",
     description:
-      "We respect your privacy and do not sell your personal data. We only share information with our parent company, authorized distributors, or trusted service providers strictly to fulfill your requests. We employ industry-standard security protocols to keep your data safe from unauthorized access.",
+      "We do not sell your personal information. We may share your information only with:",
+    bullets: [
+      {
+        id: 1,
+        heading: "",
+        description:
+          "Our parent company, affiliates, authorized installers/distributors, and trusted service providers (such as website hosting, analytics, and support tools) as needed to fulfill your requests and operate our business.",
+      },
+      {
+        id: 2,
+        heading: "",
+        description:
+          "Legal authorities or regulators when required by law, subpoena, or to protect our legal rights.",
+      },
+      {
+        id: 3,
+        heading: "",
+        description:
+          "Successors in the event of a merger, acquisition, or asset sale.",
+      },
+    ],
+    postDesc:
+      "We implement commercially reasonable, industry-standard security measures designed to protect your personal information from unauthorized access. However, no method of internet transmission or electronic storage is 100% secure, and we cannot guarantee absolute security.",
   },
   {
     id: 5,
-    heading: "Your Rights and Contact",
+    heading: "Cookies and Tracking",
     description:
-      "You retain full control over your personal information. You may request to access, update, or delete your data at any time. For any privacy-related questions or requests, please reach out through the contact section on our website.",
+      "We use cookies and similar technologies to enhance site functionality and analyze website traffic. You can control or disable cookies through your browser settings, though some website features may not function properly without them.",
+  },
+  {
+    id: 6,
+    heading: "Data Retention and Your Rights",
+    description:
+      "We retain personal information only for as long as necessary to fulfill the purposes described in this policy, honor product warranties, or meet legal, accounting, and reporting requirements. Subject to applicable law and legitimate retention obligations, you may request to access, correct, update, or delete your personal information, or opt out of marketing emails.",
+  },
+  {
+    id: 7,
+    heading: "Children's Privacy",
+    description:
+      "Our website and products are not directed to individuals under the age of 16, and we do not knowingly collect personal information from children.",
+  },
+  {
+    id: 8,
+    heading: "Changes to This Policy",
+    description:
+      "We may update this Privacy Policy periodically. Any changes will be posted on this page with an updated effective date.",
+  },
+  {
+    id: 9,
+    heading: "Contact Us",
+    description:
+      "For any privacy-related questions or data requests, please contact us through the dedicated support or contact form on our website.",
   },
 ] as const;
 
