@@ -70,6 +70,7 @@ interface LegalInfoInterface {
   heading: string;
   description: string;
   bullets?: { id: number; heading: string; description: string }[];
+  postDesc?: string;
 }
 
 export const PRIVACY_POLICY: LegalInfoInterface[] = [
@@ -142,13 +143,13 @@ export const TERMS: LegalInfoInterface[] = [
     id: 1,
     heading: "Introduction",
     description:
-      "Welcome to Proforce. These Terms and Conditions govern your use of the Proforce website and the purchase or use of our Paint Protection Film (PPF) products and services. By accessing our website or engaging with our business, you agree to be bound by these terms. If you do not agree with any part of these terms, please refrain from using our website.",
+      "Welcome to Proforce a product of ONEFILM PPF LLC. These Terms and Conditions govern your use of the Proforce website and the purchase or use of our Paint Protection Film (PPF) products and services. By accessing our website or engaging with our business, you agree to be bound by these terms. If you do not agree with any part of these terms, please refrain from using our website.",
   },
   {
     id: 2,
     heading: "Intellectual Property",
     description:
-      "All content on this website, including but not limited to text, graphics, logos, images, product names (e.g., Proforce, Phantom), and digital downloads, is the property of Proforce or its content suppliers and is protected by international copyright and trademark laws. Unauthorized use, reproduction, or distribution of this material is strictly prohibited.",
+      "All content on this website, including but not limited to text, graphics, logos, images, product names, trademarks, and digital downloads, is the property of Proforce or its licensors and is protected by applicable copyright and trademark laws. Unauthorized use, reproduction, or distribution of this material is strictly prohibited.",
   },
   {
     id: 3,
@@ -158,15 +159,15 @@ export const TERMS: LegalInfoInterface[] = [
     bullets: [
       {
         id: 1,
-        heading: "Professional Installation",
+        heading: "Authorized Installation",
         description:
-          " To ensure the highest quality results and to maintain the validity of any product warranties, Proforce products should be installed by certified and authorized Proforce distributors or detailers",
+          " To ensure proper performance and maintain warranty eligibility, Proforce products must be installed by an authorized Proforce installer.",
       },
       {
         id: 2,
         heading: "Accuracy of Information",
         description:
-          " While we strive to ensure that all product descriptions, specifications, and features (such as self-healing, hydrophobic properties, and impact resistance) are accurate, Proforce does not warrant that the content is entirely error-free.",
+          " While we strive to keep all product descriptions, specifications, and features (such as self-healing, hydrophobic properties, and impact resistance) accurate, Proforce does not warrant that website content is completely error-free, complete. Product specifications are subject to change without notice.",
       },
     ],
   },
@@ -174,7 +175,7 @@ export const TERMS: LegalInfoInterface[] = [
     id: 4,
     heading: "Warranty Policy",
     description:
-      "Proforce stands behind the quality of its products. Our flagship PPF lines, such as the Phantom series, come with a specific warranty 6 years against cracking, bubbling, or yellowing under normal use.",
+      "Proforce stands behind the quality of its products. Products are covered by the warranty period and terms stated on the relevant product pages against cracking, bubbling, delamination, or yellowing under normal use.",
     bullets: [
       {
         id: 1,
@@ -186,7 +187,7 @@ export const TERMS: LegalInfoInterface[] = [
         id: 2,
         heading: "",
         description:
-          "The warranty does not cover damage resulting from accidents, collisions, intentional misuse, or improper maintenance.",
+          "The warranty does not cover normal wear and tear, rock chips, scratches, environmental fallout, harsh chemicals, improper washing or maintenance, unauthorized alterations, accidents, collisions, or misuse (whether intentional or accidental).",
       },
       {
         id: 3,
@@ -195,30 +196,44 @@ export const TERMS: LegalInfoInterface[] = [
           "Claims must be submitted with original proof of purchase and installation.",
       },
     ],
+    postDesc:
+      "To the fullest extent permitted by law, Proforce's sole obligation under this warranty is limited to replacing the defective film material, and excludes removal, re-installation labor, or incidental vehicle costs unless explicitly stated otherwise on the applicable product warranty document. Except as expressly stated on the relevant product pages, Proforce disclaims all implied warranties, including implied warranties of merchantability and fitness for a particular purpose.",
   },
   {
     id: 5,
     heading: "Limitation of Liability",
     description:
-      "To the fullest extent permitted by law, Proforce and its affiliates, directors, or employees shall not be liable for any direct, indirect, incidental, consequential, or punitive damages arising out of your use of our website, products, or services. Our liability in any claim related to the purchase of a product shall not exceed the purchase price of the product in question.",
+      "To the fullest extent permitted by law, Proforce and its parent company, affiliates, directors, officers, and employees shall not be liable for any indirect, incidental, special, consequential, or punitive damages arising out of or related to your use of our website, products, or services. In no event shall Proforce's total aggregate liability for any claim related to a product exceed the original purchase price paid for the product in question.",
   },
   {
     id: 6,
     heading: "Business Partnerships and Distributor Network",
     description:
-      "For businesses aligning with Proforce as certified detailers or distributors, additional B2B agreements and terms will apply. The information provided on this website regarding our global network (e.g., 60+ distributors across 12 countries) is for informational purposes and does not constitute a binding partnership agreement until formal contracts are signed.",
+      "For businesses partnering with Proforce as authorized installers or distributors, separate written B2B agreements and terms will apply. Any general information provided on this website regarding our distributor or installer network is for informational purposes only and does not constitute a binding partnership or distribution agreement until formal contracts are signed by both parties.",
   },
   {
     id: 7,
     heading: "Third-Party Links",
     description:
-      "Our website may contain links to third-party websites or services that are not owned or controlled by Proforce. We hold no responsibility for the content, privacy policies, or practices of any third-party websites.",
+      "Our website may contain links to third-party websites or services that are not owned or controlled by Proforce. We assume no responsibility for the content, privacy policies, or practices of any third-party websites.",
   },
   {
     id: 8,
+    heading: "Changes to These Terms",
+    description:
+      "Proforce reserves the right to update or modify these Terms and Conditions at any time by posting the revised version on this page with an updated effective date. Continued use of the website after changes are posted constitutes acceptance of the revised terms.",
+  },
+  {
+    id: 9,
+    heading: "Governing Law and Severability",
+    description:
+      "These Terms and Conditions are governed by and construed in accordance with the laws of the State of Indiana, USA, without regard to conflict-of-law principles. If any provision of these terms is found to be invalid or unenforceable, the remaining provisions shall remain in full force and effect.",
+  },
+  {
+    id: 10,
     heading: "Contact Us",
     description:
-      "If you have any questions regarding these Terms and Conditions, please contact us through our dedicated support channels provided on the website",
+      "If you have any questions regarding these Terms and Conditions, please contact us through the dedicated support or contact form on our website.",
   },
 ] as const;
 

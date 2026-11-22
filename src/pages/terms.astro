@@ -4,12 +4,7 @@ import InfoPageLayout from "@/layouts/InfoPageLayout.astro";
 import { TERMS } from "@/lib/site";
 ---
 
-<InfoPageLayout title="Terms & Conditions">
-  <h6
-    class="font-pf-galano-grotesque text-pf-navy-dark mr-auto text-left text-xs font-medium tracking-[8%] uppercase opacity-60 md:text-lg"
-  >
-    LAST UPDATED: <b class="font-semibold">July 11, 2026</b>
-  </h6>
+<InfoPageLayout title="Terms & Conditions" updatedAt="November 26, 2026">
   {
     TERMS
       ? TERMS.map((policy) => (
@@ -29,6 +24,11 @@ import { TERMS } from "@/lib/site";
                   </li>
                 ))}
               </ul>
+            ) : null}
+            {policy.postDesc ? (
+              <p class="text-pf-black mt-6 text-base leading-8 opacity-80 md:text-xl">
+                {policy.postDesc}
+              </p>
             ) : null}
           </div>
         ))

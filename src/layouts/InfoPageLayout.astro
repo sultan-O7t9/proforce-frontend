@@ -3,8 +3,9 @@ import MainLayout from "@/layouts/MainLayout.astro";
 
 interface Props {
   title?: string;
+  updatedAt?: string;
 }
-const { title = "" } = Astro.props;
+const { title = "", updatedAt = "" } = Astro.props;
 ---
 
 <MainLayout title={title} className="relative" headerTheme="dark">
@@ -17,6 +18,13 @@ const { title = "" } = Astro.props;
     <div
       class="max-container font-pf-galano-grotesque flex min-h-screen flex-col gap-6 px-8 md:gap-10 md:px-12 lg:px-[clamp(1rem,6.2vw+1rem,100px)]"
     >
+      {
+        updatedAt ? (
+          <h6 class="font-pf-galano-grotesque text-pf-navy-dark ml-auto text-right text-xs font-medium tracking-[8%] uppercase opacity-60 md:text-lg">
+            UPDATED: <b class="font-semibold">{updatedAt}</b>
+          </h6>
+        ) : null
+      }
       <slot />
     </div>
   </section>
