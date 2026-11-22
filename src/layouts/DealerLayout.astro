@@ -1,46 +1,12 @@
 ---
-import { getImage } from "astro:assets";
-
 import MainLayout from "@/layouts/MainLayout.astro";
-
-import LoginBgDesktop from "@/assets/img/dealer-login-bg.png";
-import LoginBgMobile from "@/assets/img/dealer-login-bg-mobile.png"; // Import your mobile background
 import MainButton from "@/components/buttons/MainButton.svelte";
 import { ROUTES } from "@/lib/site";
-
-const optimizedBgDesktop = await getImage({
-  src: LoginBgDesktop,
-  format: "webp",
-  width: 1266,
-});
-
-const optimizedBgMobile = await getImage({
-  src: LoginBgMobile,
-  format: "webp",
-  width: 600,
-});
 
 const { title, subTitle } = Astro.props;
 ---
 
 <MainLayout title={title} className="relative" headerTheme="dark">
-  <Fragment slot="head">
-    <link
-      rel="preload"
-      as="image"
-      href={optimizedBgDesktop.src}
-      media="(min-width: 768px)"
-      fetchpriority="high"
-    />
-    <link
-      rel="preload"
-      as="image"
-      href={optimizedBgMobile.src}
-      media="(max-width: 767px)"
-      fetchpriority="high"
-    />
-  </Fragment>
-
   <section class="dealer-login-section-container">
     <div
       class="max-container px-4 py-8 sm:px-8 md:px-16.5 md:py-17.5 lg:px-[clamp(1rem,6.2vw+1rem,100px)]"
@@ -67,50 +33,52 @@ const { title, subTitle } = Astro.props;
       class="max-container mb-8 px-0 md:mb-17.5 md:px-8.5 lg:px-[clamp(1rem,3.1vw+1rem,50px)]"
     >
       <div
-        class="dealer-banner-bg aspect-43/60 bg-cover bg-center bg-no-repeat p-4.5 md:aspect-auto md:p-11.5"
+        class="relative overflow-hidden bg-[linear-gradient(104deg,#21314D_0%,#0D1833_100%)] p-4.5 sm:p-8 md:p-11.5"
       >
+        <!-- Watermark wordmark (bottom-right, overflows the frame like the design) -->
+        <img
+          src="/images/icons/proforce-logo-white-1.svg"
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          class="pointer-events-none absolute right-10.5 bottom-2.5 w-[55%] max-w-117 opacity-10 select-none sm:right-14 sm:bottom-4 sm:w-[45%] md:right-26.5 md:bottom-6.75 md:w-[37%]"
+        />
+
         <div
-          class="flex h-full flex-col items-start gap-8 border px-8 py-11.5 [border-image:linear-gradient(to_right,rgba(255,255,255,0.4)_0%,rgba(255,255,255,0)_100%)_1] sm:px-12 md:px-14 md:[border-image:linear-gradient(to_right,rgba(255,255,255,0.4)_0%,rgba(255,255,255,0)_100%)_1]"
+          class="relative flex flex-col gap-6 border px-6 py-10 [border-image:linear-gradient(to_right,rgba(255,255,255,0.4)_0%,rgba(255,255,255,0.25)_55%,rgba(255,255,255,0)_75%)_1] sm:px-12 md:flex-row md:items-start md:justify-between md:gap-10 md:px-15 md:py-14"
         >
-          <h2
-            class="text-pf-yellow font-pf-mera-pro text-lg tracking-[15%] uppercase sm:text-left sm:text-2xl"
-          >
-            Join Proforce
-          </h2>
+          <!-- "Designed in USA" — top on mobile, top-right on desktop -->
           <p
-            class="font-pf-galano-grotesque mt-1 max-w-111.25 text-[15px] leading-6.5 font-normal text-white opacity-80 sm:text-left md:mt-0"
+            class="font-pf-mera-pro text-pf-yellow order-first text-[8px] leading-4 tracking-[40%] uppercase md:order-last md:shrink-0 md:pt-2 md:text-xs lg:text-sm"
           >
-            Become a certified Proforce partner. Grow your business with
-            industry-leading products, transparent terms, and a commitment to
-            shared success.
+            Designed in USA
           </p>
-          <MainButton
-            client:load
-            label="Apply Now"
-            href={ROUTES.DEALER_REGISTER.href}
-            className="text-pf-navy mt-3 flex max-w-42.25 justify-center border-white bg-white px-6 py-4 text-xs font-semibold tracking-[1%] transition-colors duration-200 hover:bg-transparent hover:text-white sm:max-w-full md:mt-0 md:px-11 md:py-4 md:text-sm"
-          />
+
+          <div class="flex flex-col items-start gap-5 md:gap-6">
+            <h2
+              class="font-pf-galano-grotesque text-pf-yellow text-[24px] leading-tight font-bold tracking-[6%] uppercase sm:text-[28px] lg:text-[32px]"
+            >
+              Become a Partner
+            </h2>
+            <p
+              class="font-pf-galano-grotesque max-w-120 text-sm leading-6.5 font-normal text-white/80 sm:text-[15px] md:leading-7"
+            >
+              Join Proforce as an authorized installer or distributor. Scale
+              your business with our complete PPF lineup, Dealer Portal access,
+              and dedicated support.
+            </p>
+            <MainButton
+              client:load
+              label="Apply Now"
+              href={ROUTES.DEALER_REGISTER.href}
+              className="text-pf-navy mt-3 mb-16 flex max-w-42.25 justify-center border-white bg-white px-6 py-4 text-xs font-semibold tracking-[1%] transition-colors duration-200 hover:bg-transparent hover:text-white sm:max-w-full md:mt-0 md:px-11 md:py-4 md:text-sm"
+            />
+          </div>
         </div>
       </div>
     </div>
   </section>
 </MainLayout>
-
-<style
-  define:vars={{
-    mobileBg: `url('${optimizedBgMobile.src}')`,
-    desktopBg: `url('${optimizedBgDesktop.src}')`,
-  }}
->
-  .dealer-banner-bg {
-    background-image: var(--mobileBg);
-  }
-  @media (min-width: 768px) {
-    .dealer-banner-bg {
-      background-image: var(--desktopBg);
-    }
-  }
-</style>
 
 <script>
   const header = document.querySelector(".main-header") as HTMLElement | null;
