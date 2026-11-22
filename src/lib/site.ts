@@ -1062,7 +1062,7 @@ export const PRODUCTS = [
     title: "Proforce Phantom Satin",
     slug: "phantom-satin",
     thickness: "7.5 mil",
-    warranty: "6 years",
+    warranty: "5 years",
     technology: {
       heading: "SATIN MATTE FINISH",
       description:
@@ -1082,14 +1082,14 @@ export const PRODUCTS = [
       },
       {
         id: 3,
-        title: "Matte Finish",
+        title: "Satin Matte Finish",
         description:
           "Transforms gloss paint into a smooth, rich matte look with a premium feel.",
         icon: IconProtection,
       },
       {
         id: 2,
-        title: "Easy Care",
+        title: "Stealth Look",
         description:
           "Hydrophobic barrier repels water, mud and road-mud for quick, easy washes.",
         icon: IconHydrophobic,
@@ -1097,7 +1097,7 @@ export const PRODUCTS = [
 
       {
         id: 4,
-        title: "Heat Recovery",
+        title: "Self Healing",
         description:
           "Warm sun fades light swirls and scuffs, keeping the satin finish fresh.",
         icon: IconHealing,
