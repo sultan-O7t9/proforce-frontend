@@ -691,9 +691,9 @@ export const PRODUCTS = [
     thickness: "7.5 mil",
     warranty: "5 years",
     technology: {
-      heading: "RICH COLOR FINISH",
+      heading: "ART TECHNOLOGY™",
       description:
-        "Color pigments are built directly into resilient polyurethane film for a flawless, paint-like finish and everyday road protection.",
+        "Our Advanced Repositioning Technology ensures stretch-free alignment, and the polymer-infused film delivers a paint-like finish and road protection.",
     },
     image: "/images/products/product-color-ppf.webp",
     sku: "PFP7-60-50",

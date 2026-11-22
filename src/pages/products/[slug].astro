@@ -179,17 +179,29 @@ const subName = titleParts.slice(1).join(" ");
             {product.technology.heading}
           </h5>
           <p
-            class="font-pf-galano-grotesque text-pf-navy-dark tech-description mb-6 max-w-165.75 text-sm leading-7 opacity-80 md:mb-13 md:text-xl"
+            class="font-pf-galano-grotesque text-pf-navy-dark tech-description mb-6 max-w-137.5 text-sm leading-7 opacity-80 md:mb-13 md:text-xl"
           >
             {product.technology.description}
           </p>
 
-          <MainButton
-            client:load
-            label="Download Specs"
-            href=""
-            className="text-pf-navy-dark border-pf-navy-dark hover:bg-pf-navy hover:border-pf-navy flex max-w-46 justify-center rounded-sm border bg-transparent px-4 py-3.25 text-xs font-semibold tracking-[1%] transition-colors duration-200 hover:text-white sm:w-4/5 md:max-w-62.5 md:px-4 md:py-4 md:text-base"
-          />
+          <div class="flex gap-6">
+            <MainButton
+              client:load
+              label="Download Specs"
+              href=""
+              className="text-pf-navy-dark border-pf-navy-dark hover:bg-pf-navy hover:border-pf-navy flex max-w-46 justify-center rounded-sm border bg-transparent px-4 py-3.25 text-xs font-semibold tracking-[1%] transition-colors duration-200 hover:text-white sm:w-4/5 md:max-w-62.5 md:px-4 md:py-4 md:text-base"
+            />
+            {
+              product.slug.includes("color") ? (
+                <MainButton
+                  client:load
+                  label="Find An Installer"
+                  href={ROUTES.INSTALLERS.href}
+                  className="text-pf-navy-dark border-pf-navy-dark hover:bg-pf-navy hover:border-pf-navy flex max-w-46 justify-center rounded-sm border bg-transparent px-4 py-3.25 text-xs font-semibold tracking-[1%] transition-colors duration-200 hover:text-white sm:w-4/5 md:max-w-62.5 md:px-4 md:py-4 md:text-base"
+                />
+              ) : null
+            }
+          </div>
         </div>
         <div class="-mt-8 px-10 md:mt-0 md:hidden md:px-0">
           {
