@@ -7,7 +7,7 @@
     import Checkbox from "@/components/forms/Checkbox.svelte";
     import MainButton from "@/components/buttons/MainButton.svelte";
     import AlertMessage from "@/components/AlertMessage.svelte";
-    import { COUNTRY_OPTIONS, PRODUCT_OPTIONS, ROUTES, getInstallerOptions } from "@/lib/site";
+    import { COUNTRY_OPTIONS, PRODUCT_OPTIONS, ROUTES, INSTALLERS, INSTALLER_OPTIONS, getInstallerOptions } from "@/lib/site";
     import AlertMessageModal from "@/components/AlertMessageModal.svelte";
 
     export let activeTab: string;
@@ -45,9 +45,44 @@
     const fieldInputClass = "h-12.5 py-0 px-3.75 rounded-[3px] border-[1.4px] text-sm font-medium placeholder:text-pf-black/40";
 
     // Installer list narrowed by selected country/city (from INSTALLERS in site.ts)
-    $: installerOptions = getInstallerOptions(installerCountry, installerCity);
+    // When Country/City were autofilled from the installer, keep showing every installer
+    // so the user can freely switch to another one.
+    let locationAutofilled = false;
+    $: installerOptions = locationAutofilled
+        ? getInstallerOptions()
+        : getInstallerOptions(installerCountry, installerCity);
     // Clear a selected installer that's no longer in the narrowed list
     $: if (installer && !installerOptions.some((o) => o.value === installer)) installer = "";
+
+    // City options for the selected country (from INSTALLERS keys)
+    const toLabel = (key: string) => key.replace(/[-_]/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+    $: cityOptions = Object.keys((INSTALLERS as Record<string, Record<string, unknown>>)[installerCountry] ?? {}).map(
+        (key) => ({ label: toLabel(key), value: key }),
+    );
+
+    // Clear a city that doesn't belong to the selected country
+    $: if (installerCity && !cityOptions.some((o) => o.value === installerCity)) installerCity = "";
+
+    // Autofill Country, City and phone country code from the selected installer
+    function handleInstallerChange() {
+        delete errors.installer;
+        const selected = INSTALLER_OPTIONS.find((o) => o.value === installer);
+        if (!selected) {
+            // Installer cleared -> reset location so all installers are listed again
+            installerCountry = "";
+            installerCity = "";
+            locationAutofilled = false;
+            errors = errors;
+            return;
+        }
+        locationAutofilled = true;
+        installerCountry = selected.country;
+        installerCity = selected.city;
+        phoneCountry = selected.country;
+        delete errors.installerCountry;
+        delete errors.installerCity;
+        errors = errors;
+    }
 
     // Error state dictionary
     let errors: Record<string, string> = {};
@@ -137,6 +172,19 @@
                         error={errors.customerName}
                         on:input={() => delete errors.customerName}
                     />
+                      <SearchableSelect
+                        labelClass={fieldLabelClass}
+                        inputClass={`${fieldInputClass} pr-11`}
+                        iconClass="text-pf-navy-dark"
+                        options={installerOptions}
+                        label="Installer"
+                        placeholder="Select Studio"
+                        id="installer"
+                        name="installer"
+                        bind:value={installer}
+                        error={errors.installer}
+                        on:change={handleInstallerChange}
+                    />
                     <SearchableSelect
                         labelClass={fieldLabelClass}
                         inputClass={`${fieldInputClass} pr-11`}
@@ -148,7 +196,7 @@
                         options={COUNTRY_OPTIONS}
                         bind:value={installerCountry}
                         error={errors.installerCountry}
-                        on:change={() => delete errors.installerCountry}
+                        on:change={() => { delete errors.installerCountry; locationAutofilled = false; }}
                     />
                     <SearchableSelect
                         labelClass={fieldLabelClass}
@@ -158,24 +206,12 @@
                         placeholder="Select City"
                         id="installer-city"
                         name="installer-city"
-                        options={COUNTRY_OPTIONS}
+                        options={cityOptions}
                         bind:value={installerCity}
                         error={errors.installerCity}
-                        on:change={() => delete errors.installerCity}
+                        on:change={() => { delete errors.installerCity; locationAutofilled = false; }}
                     />
-                    <SearchableSelect
-                        labelClass={fieldLabelClass}
-                        inputClass={`${fieldInputClass} pr-11`}
-                        iconClass="text-pf-navy-dark"
-                        options={installerOptions}
-                        label="Installer"
-                        placeholder="Select Studio"
-                        id="installer"
-                        name="installer"
-                        bind:value={installer}
-                        error={errors.installer}
-                        on:change={() => delete errors.installer}
-                    />
+
                     <PhoneInput
                         label="Mobile Number"
                         id="customer-phone"

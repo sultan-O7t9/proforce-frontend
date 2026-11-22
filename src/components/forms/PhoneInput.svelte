@@ -20,6 +20,7 @@
         { code: "fr", name: "France", dialCode: "+33" },
         { code: "pt", name: "Portugal", dialCode: "+351" },
         { code: "ge", name: "Georgia", dialCode: "+995" },
+        { code: "by", name: "Belarus", dialCode: "+375" },
     ];
 
     export let label: string | undefined = undefined;

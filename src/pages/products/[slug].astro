@@ -41,8 +41,7 @@ const subName = titleParts.slice(1).join(" ");
   </Fragment>
   <section
     class={twMerge(
-      "bg-pf-navy hero-section-container sticky top-0 flex h-[73vh] md:min-h-[85vh] flex-col items-start justify-end md:justify-center bg-cover bg-right px-8 py-5 md:px-12 lg:px-[clamp(1rem,6.2vw+1rem,100px)]",
-      subName.toLowerCase() === "apex" ? "bg-center md:bg-right" : "",
+      "bg-pf-navy hero-section-container sticky top-0 flex h-[73vh] md:min-h-[85vh] flex-col items-start justify-end md:justify-center bg-cover bg-position-[right_25%_center] md:bg-right px-8 py-5 md:px-12 lg:px-[clamp(1rem,6.2vw+1rem,100px)]",
     )}
     style={`background-image: url('${optimizedBg.src}');`}
   >
@@ -54,13 +53,16 @@ const subName = titleParts.slice(1).join(" ");
       >
         <span class="animate-slide-up opacity-0">
           {
-            brandName
-              .split("")
-              .map((char) => (
-                <span class="char inline-block opacity-0">
-                  {char === " " ? "\u00A0" : char}
+            brandName.split(" ").map((word, i, words) => (
+              <Fragment>
+                <span class="inline-block whitespace-nowrap">
+                  {word.split("").map((char) => (
+                    <span class="char inline-block opacity-0">{char}</span>
+                  ))}
                 </span>
-              ))
+                {i < words.length - 1 && " "}
+              </Fragment>
+            ))
           }
         </span>
         <span
@@ -72,13 +74,16 @@ const subName = titleParts.slice(1).join(" ");
           )}
         >
           {
-            subName
-              .split("")
-              .map((char) => (
-                <span class="char inline-block opacity-0">
-                  {char === " " ? "\u00A0" : char}
+            subName.split(" ").map((word, i, words) => (
+              <Fragment>
+                <span class="inline-block whitespace-nowrap">
+                  {word.split("").map((char) => (
+                    <span class="char inline-block opacity-0">{char}</span>
+                  ))}
                 </span>
-              ))
+                {i < words.length - 1 && " "}
+              </Fragment>
+            ))
           }
         </span>
       </h2>

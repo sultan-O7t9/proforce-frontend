@@ -96,7 +96,17 @@
                     htmlType="submit"
                     className="bg-pf-navy hover:text-pf-navy border-pf-navy flex justify-center px-5 py-3.5 text-xs font-semibold tracking-[1%] transition-colors duration-200 hover:bg-transparent sm:w-4/5 md:max-w-62.5 md:px-4 md:py-4 md:text-sm"
                 />
-                <ContactModal />
+                <ContactModal>
+                    <svelte:fragment slot="trigger">
+                         <p class="text-pf-black/70 mt-5 md:mt-0">
+            Need any help? <button
+                type="button"
+                data-open-modal="contact-modal"
+                class="text-pf-navy contact-btn hover:text-pf-yellow cursor-pointer font-bold"
+            >Contact Us</button>
+        </p>
+                     </svelte:fragment>
+                </ContactModal>
             </form>
             <div class="md:block hidden h-full flex-1">
                 <img
@@ -132,10 +142,18 @@
 
                                 </div>
                             </div>
-                            <div class="flex gap-4 sm:gap-7 md:gap-12.5 flex-col mt-10 justify-center items-center mx-auto w-full">
-                            <p class="text-lg font-pf-galano-grotesque font-semibold">This product is verified as authentic. It is used and has been already applied by {verifiedData.installer}</p>
+                            <div class="flex gap-4 sm:gap-7 md:gap-12.5 flex-col md:mt-10 justify-center items-center mx-auto w-full">
+                            <p class="md:text-lg text-center font-pf-galano-grotesque font-medium">This product is verified as authentic. It is <b class="uppercase">{verifiedData.status}</b> and has been already applied by <b>{verifiedData.installer}</b></p>
+                                <div class="flex gap-4 md:gap-7 flex-col md:flex-row justify-center items-center w-full mt-4 md:mt-0">
 
                                 <ReportModal/>
+                                 <MainButton
+                                      label="Try Again"
+                                      type="link" htmlType="button" href="/support"
+                                      className="bg-pf-navy hover:text-pf-navy border-pf-navy hover:bg-transparent flex md:max-w-62.5 justify-center px-5 py-3.5 text-xs font-semibold tracking-[1%] transition-colors duration-200 sm:w-4/5 md:px-4 md:py-4 md:text-sm"
+                                  />
+                                </div>
+
                             </div>
                         {:else}
                             <div class="mt-3.5 flex w-full flex-col items-center justify-center gap-4 md:mt-10.5 md:flex-row md:gap-7.5">

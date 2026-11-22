@@ -54,13 +54,7 @@
 <div class="relative flex gap-8">
     <ModalComponent bind:this={modalComponent} id="contact-modal">
     <svelte:fragment slot="anchor">
-        <p class="text-pf-black/70 mt-5 md:mt-0">
-            Need any help? <button
-                type="button"
-                data-open-modal="contact-modal"
-                class="text-pf-navy contact-btn hover:text-pf-yellow cursor-pointer font-bold"
-            >Contact Us</button>
-        </p>
+        <slot name="trigger" />
     </svelte:fragment>
 
     <svelte:fragment slot="header">

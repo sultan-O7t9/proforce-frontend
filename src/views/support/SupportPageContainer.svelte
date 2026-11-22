@@ -119,7 +119,8 @@
                     <h6
                         class="font-pf-galano-grotesque max-w-84 md:max-w-full text-center text-sm font-medium tracking-[1%] md:text-base mx-auto"
                     >
-                        Activate your Proforce warranty by registering with your details below.
+                    {activeTab === 'tab-registration'?'Activate your Proforce warranty by registering with your details.':'Verify your Proforce warranty status by reviewing your details.'}
+
                     </h6>
                 </div>
 

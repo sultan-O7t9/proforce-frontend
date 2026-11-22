@@ -315,6 +315,7 @@ export const COUNTRY_OPTIONS = [
   { label: "France", value: "fr" },
   { label: "Portugal", value: "pt" },
   { label: "Georgia", value: "ge" },
+  { label: "Belarus", value: "by" },
 ];
 // Product dropdown options (keep in sync with pages/products/[slug].astro)
 export const PRODUCT_OPTIONS = [

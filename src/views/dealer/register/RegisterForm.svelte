@@ -123,7 +123,7 @@
                 >
                     <RadioGroup
                         options={roleOptions}
-                        containerClass="w-full max-w-168.5 justify-start md:gap-25"
+                        containerClass="w-full max-w-168.5 justify-start md:gap-25 uppercase"
                         bind:value={role}
                     />
 
