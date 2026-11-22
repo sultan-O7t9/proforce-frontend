@@ -895,21 +895,21 @@ export const PRODUCTS = [
       },
       {
         id: 3,
-        title: "Mirror Gloss",
+        title: "color Cap sheet",
         description:
-          "Evocoat topcoat adds deep, wet-look shine and blocks UV fading.",
+          "Evocoat topcoat adds wet shine, blocks UV and offers fast, easy pre-cut weeding.",
         icon: IconProtection,
       },
       {
         id: 2,
-        title: "Ceramic Shield",
+        title: "ultra clarity",
         description:
-          "Hydrophobic ceramic surface repels water, mud and stains for easy washes.",
+          "Hydrophobic surface enhances color with metallic pop and repels water & dirt.",
         icon: IconHydrophobic,
       },
       {
         id: 4,
-        title: "Scratch Healing",
+        title: "Self Healing",
         description:
           "Heat-activated top layer erases fine scratches and swirl marks in the sun.",
         icon: IconHealing,
