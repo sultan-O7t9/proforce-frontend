@@ -63,8 +63,11 @@ const slides = ORDER.map((slug) => PRODUCTS.find((p) => p.slug === slug))
       <!-- ============ Product menu ============ -->
       <nav aria-label="Proforce products" class="mb-8 lg:mb-0">
         <div
-          class="lineup-menu bg-pf-ghost-white border-pf-navy/50 relative -mr-4.5 overflow-x-auto rounded-l-[21px] border border-r-0 p-1.5 sm:-mr-10 lg:mr-0 lg:overflow-visible lg:rounded-[21px] lg:border-r lg:px-5 lg:py-6.5"
+          class="lineup-menu bg-pf-ghost-white border-pf-navy/50 relative overflow-x-auto border p-1.5 lg:overflow-visible lg:px-5 lg:py-6.5"
+          data-at-start="true"
+          data-at-end="false"
         >
+          <div class="relative w-max lg:w-full">
           <!-- Moving active pill -->
           <div
             class="lineup-indicator pointer-events-none absolute top-0 left-0 z-0 h-10 w-0 rounded-xl shadow-[0px_5px_10px_rgba(33,49,77,0.25)] lg:h-13.5"
@@ -107,6 +110,7 @@ const slides = ORDER.map((slug) => PRODUCTS.find((p) => p.slug === slug))
               ))
             }
           </ul>
+          </div>
         </div>
       </nav>
 
@@ -189,6 +193,44 @@ const slides = ORDER.map((slug) => PRODUCTS.find((p) => p.slug === slug))
   }
   .lineup-menu::-webkit-scrollbar {
     display: none;
+  }
+
+  /* Mobile/tablet horizontal menu: an edge with more items beyond it bleeds off the
+     screen (straight, no border); an edge at the scroll end is rounded and inset.
+     Margin and padding change together so the content never shifts while toggling. */
+  @media (max-width: 63.999rem) {
+    .lineup-menu {
+      --bleed: 1.125rem; /* matches px-4.5 */
+      --pad: 0.375rem; /* p-1.5 */
+      border-radius: 21px;
+      transition:
+        border-radius 0.2s ease,
+        border-color 0.2s ease;
+    }
+    .lineup-menu[data-at-start="false"] {
+      margin-left: calc(var(--bleed) * -1);
+      padding-left: calc(var(--pad) + var(--bleed));
+      border-left-color: transparent;
+      border-top-left-radius: 0;
+      border-bottom-left-radius: 0;
+    }
+    .lineup-menu[data-at-end="false"] {
+      margin-right: calc(var(--bleed) * -1);
+      padding-right: calc(var(--pad) + var(--bleed));
+      border-right-color: transparent;
+      border-top-right-radius: 0;
+      border-bottom-right-radius: 0;
+    }
+  }
+  @media (min-width: 40rem) and (max-width: 63.999rem) {
+    .lineup-menu {
+      --bleed: 2.5rem; /* matches sm:px-10 */
+    }
+  }
+  @media (min-width: 64rem) {
+    .lineup-menu {
+      border-radius: 21px;
+    }
   }
 
   .lineup-tab[data-active="true"] {
@@ -346,6 +388,18 @@ const slides = ORDER.map((slug) => PRODUCTS.find((p) => p.slug === slug))
       raf = requestAnimationFrame(() => moveIndicator(current, true));
     };
     window.addEventListener("resize", resnap);
+
+    // ---------- Menu edge state (open/rounded ends of the horizontal menu) ----------
+    const updateEdges = () => {
+      const m = menu!;
+      const max = m.scrollWidth - m.clientWidth;
+      m.dataset.atStart = String(m.scrollLeft <= 1);
+      m.dataset.atEnd = String(m.scrollLeft >= max - 1);
+    };
+    menu.addEventListener("scroll", updateEdges, { passive: true });
+    window.addEventListener("resize", updateEdges);
+    document.fonts?.ready.then(updateEdges);
+    updateEdges();
     desktopMq.addEventListener("change", resnap);
     document.fonts?.ready.then(resnap);
 
