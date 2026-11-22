@@ -750,7 +750,7 @@ export const PRODUCTS = [
     video: "/vids/phantom.mp4",
     title: "Proforce Phantom",
     slug: "phantom",
-    thickness: "7 mil",
+    thickness: "7.5 mil",
     warranty: "6 years",
     technology: {
       heading: "HIGH-GLOSS FINISH",
@@ -760,13 +760,13 @@ export const PRODUCTS = [
     image: "/images/products/product-phantom.webp",
     sku: "PFP7-60-50",
     description:
-      "Premium protection for the everyday driver. A 7-mil invisible shield defends against daily rock chips, bug splatter and sun damage while keeping your original paint bright and glossy.",
+      "Premium protection for the everyday driver. A 7.5-mil invisible shield defends against daily rock chips, bug splatter and sun damage while keeping your original paint bright and glossy.",
     features: [
       {
         id: 1,
         title: "Daily Armor",
         description:
-          "Invisible 7-mil shield guards paint from stone chips and bug splatter.",
+          "Invisible 7.5-mil shield guards paint from stone chips and bug splatter.",
         icon: IconResistance,
       },
       {
