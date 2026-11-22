@@ -716,7 +716,7 @@ export const PRODUCTS = [
       },
       {
         id: 3,
-        title: "Color Lock",
+        title: "Color Change",
         description:
           "Hydrophobic, UV-resistant topcoat repels dirt and keeps color vibrant.",
         icon: IconHydrophobic,
