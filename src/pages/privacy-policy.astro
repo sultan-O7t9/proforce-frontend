@@ -2,9 +2,16 @@
 import InfoPageLayout from "@/layouts/InfoPageLayout.astro";
 
 import { PRIVACY_POLICY } from "@/lib/site";
+import { PAGE_SEO, webPageJsonLd } from "@/lib/seo";
 ---
 
-<InfoPageLayout title="Privacy Policy" updatedAt="November 26, 2026">
+<InfoPageLayout
+  title="Privacy Policy"
+  updatedAt="November 26, 2026"
+  metaTitle={PAGE_SEO.privacy.title}
+  description={PAGE_SEO.privacy.description}
+  jsonLd={webPageJsonLd(PAGE_SEO.privacy, "/privacy-policy")}
+>
   {
     PRIVACY_POLICY
       ? PRIVACY_POLICY.map((policy) => (

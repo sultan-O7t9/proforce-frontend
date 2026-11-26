@@ -15,9 +15,11 @@ import IconHealing from "@/components/icons/products/features/IconHealing.astro"
 import IconHydrophobic from "@/components/icons/products/features/IconHydrophobic.astro";
 
 export const SITE = {
-  name: "Proforce PPF",
-  description: "A minimal, best-practice Astro + Tailwind starter project.",
-  url: "https://example.com",
+  name: "PROFORCE PPF",
+  legalName: "ONEFILM PPF LLC",
+  description:
+    "Explore PROFORCE Paint Protection Film by ONEFILM PPF LLC. 7.5-mil & 8.5-mil Clear, Satin Matte, and Color PPF with EVOCOAT™, ART TECHNOLOGY™, and self-healing.",
+  url: "https://proforceppf.com",
 } as const;
 
 export const BREAKPOINTS = {
@@ -325,7 +327,7 @@ export const PRODUCT_OPTIONS = [
   { label: "Proforce Apex Flagship", value: "apex-flagship" },
   { label: "Proforce Apex Seven", value: "apex-seven" },
   { label: "Proforce Phantom Five", value: "phantom-five" },
-  { label: "Proforce Phantom Satin", value: "phantom-satin" },
+  { label: "Proforce Satin Matte", value: "phantom-satin" },
 ];
 export const ALL_COUNTRIES = {
   af: "afghanistan",
@@ -828,6 +830,14 @@ export const PRODUCTS = [
     video: "/vids/phantom.mp4",
     title: "Proforce Color PPF",
     slug: "color-ppf",
+    seo: {
+      metaTitle: "Proforce Color PPF | 7.5-Mil ART TECHNOLOGY™ Colored Film",
+      metaDescription:
+        "Change your car's color with real 7.5-mil rock-chip armor. Proforce Color PPF features ART TECHNOLOGY™ stretch-free alignment, deep gloss, and self-healing.",
+      h1: "Proforce Color PPF — 7.5-Mil Colored Paint Protection Film",
+      imgAlt:
+        "Proforce Color PPF PFC7-60-50 7.5-mil ART Technology colored paint protection film",
+    },
     thickness: "7.5 mil",
     warranty: "5 years",
     technology: {
@@ -836,7 +846,7 @@ export const PRODUCTS = [
         "Our Advanced Repositioning Technology ensures stretch-free alignment, and the polymer-infused film delivers a paint-like finish and road protection.",
     },
     image: "/images/products/product-color-ppf.webp",
-    sku: "PFP7-60-50",
+    sku: "PFC7-60-50",
     description:
       "Change your car's color without giving up protection. Proforce Color PPF pairs rich, paint-like color with a 7.5-mil shield that defends against rock chips and heals light scratches, something standard vinyl can't do.",
     features: [
@@ -858,7 +868,7 @@ export const PRODUCTS = [
         id: 3,
         title: "Color Change",
         description:
-          "Transform your car’s appearance with a seamless, reversible color change.",
+          "Hydrophobic, UV-resistant topcoat repels dirt and keeps color vibrant.",
         icon: IconHydrophobic,
       },
       {
@@ -890,6 +900,14 @@ export const PRODUCTS = [
     video: "/vids/phantom.mp4",
     title: "Proforce Phantom",
     slug: "phantom",
+    seo: {
+      metaTitle: "Proforce Phantom PPF | 7.5-Mil High-Gloss Daily Protection",
+      metaDescription:
+        "Premium 7.5-mil invisible paint protection film for daily drivers. Proforce Phantom stops rock chips, bug splatter, and UV damage with high-gloss clarity.",
+      h1: "Proforce Phantom — 7.5-Mil High-Gloss Paint Protection Film",
+      imgAlt:
+        "Proforce Phantom PFP7-60-50 7.5-mil invisible high-gloss paint protection film",
+    },
     thickness: "7.5 mil",
     warranty: "6 years",
     technology: {
@@ -948,16 +966,24 @@ export const PRODUCTS = [
       fill: "#FDD637",
       textHeading: "text-pf-navy-dark",
     },
-    descriptionTitle: "PRO-GRADE PROTECTION",
+    descriptionTitle: "Pro-Grade Protection",
     video: "/vids/phantom-plus.mp4",
     title: "Proforce Phantom+",
     slug: "phantom-plus",
+    seo: {
+      metaTitle: "Proforce Phantom+ PPF | Pro-Grade 8.5-Mil Self-Healing Film",
+      metaDescription:
+        "Pro-grade 8.5-mil highway armor. Proforce Phantom+ delivers active self-healing polymers, anti-yellowing UV guard, and hydrophobic water beading.",
+      h1: "Proforce Phantom+ — Pro-Grade 8.5-Mil Active Self-Healing PPF",
+      imgAlt:
+        "Proforce Phantom+ PFP8-60-50 8.5-mil active self-healing highway paint protection film",
+    },
     thickness: "8.5 mil",
     warranty: "6 years",
     technology: {
       heading: "ACTIVE SELF-HEALING",
       description:
-        "Advanced elastomeric polymer in an 8.5-mil shield actively heals surface scratches and swirl marks with natural heat exposure.",
+        "Advanced elastomeric polymers in an 8.5-mil shield actively heal surface scratches and swirl marks with natural heat exposure.",
     },
     image: "/images/products/product-phantom-plus.webp",
     sku: "PFP8-60-50",
@@ -1010,10 +1036,18 @@ export const PRODUCTS = [
       fill: "#060A14",
       textHeading: "text-pf-navy-dark",
     },
-    descriptionTitle: "THE ULTIMATE PROTECTION",
+    descriptionTitle: "The Ultimate Protection",
     video: "/vids/apex.mp4",
     title: "Proforce Apex Flagship",
     slug: "apex-flagship",
+    seo: {
+      metaTitle: "Proforce Apex Flagship PPF | 8.5-Mil EVOCOAT™ Protection",
+      metaDescription:
+        "The ultimate 8.5-mil paint protection film. Proforce Apex Flagship features EVOCOAT TECHNOLOGY™ nano-ceramic gloss, color cap sheet weeding, and self-healing.",
+      h1: "Proforce Apex Flagship — 8.5-Mil EVOCOAT™ Paint Protection Film",
+      imgAlt:
+        "Proforce Apex Flagship PFA-60-50 8.5-mil EVOCOAT nano-ceramic paint protection film",
+    },
     thickness: "8.5 mil",
     warranty: "10 years",
     technology: {
@@ -1022,7 +1056,7 @@ export const PRODUCTS = [
         "Our proprietary nano-ceramic topcoat intensifies gloss to a mirror-like finish, repels water and stains, and shields paint from UV damage.",
     },
     image: "/images/products/product-apex-flagship.webp",
-    sku: "PAF-85-50",
+    sku: "PFA-60-50",
     description:
       "The apex of paint protection, built for owners who accept nothing less. An ultra-tough 8.5-mil shield defends against rock chips and road hazards, while mirror-deep EVOCOAT TECHNOLOGY™ keeps your car flawless for years.",
     features: [
@@ -1035,16 +1069,16 @@ export const PRODUCTS = [
       },
       {
         id: 3,
-        title: "color Cap sheet",
+        title: "Color Cap sheet",
         description:
-          "Tinted protective cap sheet highlights cut lines for faster, easier pre-cut film weeding.",
+          "Evocoat topcoat adds wet shine, blocks UV and offers fast, easy pre-cut weeding.",
         icon: IconProtection,
       },
       {
         id: 2,
-        title: "ultra clarity",
+        title: "Ultra Clarity",
         description:
-          "Crystal-clear, distortion-free film enhances factory paint depth and makes metallic finishes pop.",
+          "Hydrophobic surface enhances color with metallic pop and repels water & dirt.",
         icon: IconHydrophobic,
       },
       {
@@ -1072,10 +1106,18 @@ export const PRODUCTS = [
       fill: "#060A14",
       textHeading: "text-pf-navy-dark",
     },
-    descriptionTitle: "HEAVY-DUTY ARMOR",
+    descriptionTitle: "Heavy-Duty Armor",
     video: "/vids/apex.mp4",
     title: "Proforce Apex Seven",
     slug: "apex-seven",
+    seo: {
+      metaTitle: "Proforce Apex Seven PPF | Heavy-Duty 8.5-Mil EVOCOAT™ Film",
+      metaDescription:
+        "Heavy-duty 8.5-mil paint protection for tough roads. Proforce Apex Seven pairs EVOCOAT TECHNOLOGY™ stain defense with glass clarity and swirl healing.",
+      h1: "Proforce Apex Seven — Heavy-Duty 8.5-Mil EVOCOAT™ PPF",
+      imgAlt:
+        "Proforce Apex Seven PFA7-60-50 heavy-duty 8.5-mil EVOCOAT paint protection film",
+    },
     thickness: "8.5 mil",
     warranty: "7 years",
     technology: {
@@ -1084,7 +1126,7 @@ export const PRODUCTS = [
         "Heavy-duty 8.5-mil film paired with Evocoat nano-ceramic technology for maximum impact defense and a rich, stain-resistant gloss.",
     },
     image: "/images/products/product-apex-seven.webp",
-    sku: "PAS-85-50",
+    sku: "PFA7-60-50",
     description:
       "Heavy-duty protection for tough roads and harsh weather. Extra-thick 8.5-mil armor and EVOCOAT TECHNOLOGY™ defend your paint from gravel, salt and grime preserving showroom-new look for years.",
     features: [
@@ -1097,7 +1139,7 @@ export const PRODUCTS = [
       },
       {
         id: 3,
-        title: "Gloss Clarity",
+        title: "Glass Clarity",
         description:
           "Distortion-free clarity enriches factory color with deep, high-gloss shine.",
         icon: IconProtection,
@@ -1135,10 +1177,18 @@ export const PRODUCTS = [
       fill: "#FDD637",
       textHeading: "text-pf-navy-dark",
     },
-    descriptionTitle: "SMART DAILY DEFENSE",
+    descriptionTitle: "Smart Daily Defense",
     video: "/vids/phantom.mp4",
     title: "Proforce Phantom Five",
     slug: "phantom-five",
+    seo: {
+      metaTitle: "Proforce Phantom Five PPF | Smart 7.5-Mil Daily Defense Film",
+      metaDescription:
+        "Smart, dependable 7.5-mil protection for daily commutes. Proforce Phantom Five guards against road chips, UV fading, and grime with sun-activated healing.",
+      h1: "Proforce Phantom Five — 7.5-Mil Smart Daily Defense PPF",
+      imgAlt:
+        "Proforce Phantom Five PFF7-60-50 7.5-mil everyday commuter paint protection film",
+    },
     thickness: "7.5 mil",
     warranty: "5 years",
     technology: {
@@ -1147,7 +1197,7 @@ export const PRODUCTS = [
         "A glossy, crystal-clear topcoat with built-in hydrophobic protection repels water, dirt and road grime, so your vehicle looks newer, longer.",
     },
     image: "/images/products/product-phantom-five.webp",
-    sku: "PFP5-75-50",
+    sku: "PFF7-60-50",
     description:
       "Smart, dependable protection for your daily commute. A 7.5-mil barrier guards your car against road chips, sun damage and dirt, giving you peace of mind at outstanding value.",
     features: [
@@ -1155,7 +1205,7 @@ export const PRODUCTS = [
         id: 1,
         title: "Commuter Armor",
         description:
-          "Reliable 7.5-mil barrier absorbs highway pebbles and parking-lot scuffs.",
+          "Dependable 7.5-mil barrier absorbs highway pebbles and parking-lot scuffs.",
         icon: IconResistance,
       },
       {
@@ -1181,7 +1231,7 @@ export const PRODUCTS = [
       },
     ],
   },
-  // Phantom Satin
+  // Satin Matte
   {
     id: 6,
     background: PhantomSatinBg,
@@ -1197,10 +1247,18 @@ export const PRODUCTS = [
       fill: "#FDD637",
       textHeading: "text-pf-navy-dark",
     },
-    descriptionTitle: "MATTE FINISH WITH PROTECTION",
+    descriptionTitle: "Matte Finish with Protection",
     video: "/vids/phantom.mp4",
-    title: "Proforce Phantom Satin",
+    title: "Proforce Satin Matte",
     slug: "phantom-satin",
+    seo: {
+      metaTitle: "Proforce Satin Matte PPF | 7.5-Mil Matte, 5-Yr Warranty",
+      metaDescription:
+        "Transform gloss paint into a smooth satin finish. Proforce Satin Matte 7.5-mil PPF blocks rock chips and UV fading, heals swirls, with a 5-year warranty.",
+      h1: "Proforce Satin Matte — 7.5-Mil Stealth Matte Paint Protection Film",
+      imgAlt:
+        "Proforce Satin Matte PFS7-60-50 7.5-mil stealth satin matte paint protection film",
+    },
     thickness: "7.5 mil",
     warranty: "5 years",
     technology: {
@@ -1209,7 +1267,7 @@ export const PRODUCTS = [
         "A refined satin topcoat creates a smooth, low-sheen matte look while adding hydrophobic defense and UV protection against everyday road hazards.",
     },
     image: "/images/products/product-phantom-satin.webp",
-    sku: "PFPS-75-50",
+    sku: "PFS7-60-50",
     description:
       "Premium protection with a bold, modern satin finish. A 7.5-mil clear shield guards your paint from rock chips, road debris and UV fading while giving your car a smooth, understated matte look.",
     features: [
@@ -1217,21 +1275,21 @@ export const PRODUCTS = [
         id: 1,
         title: "Satin Armor",
         description:
-          "Durable 7.5-mil protection guards road-salt debris and daily scuffs.",
+          "Durable 7.5-mil film absorbs rock chips, road debris and daily scuffs.",
         icon: IconResistance,
       },
       {
         id: 3,
         title: "Satin Matte Finish",
         description:
-          "A low-glare satin finish delivers a sleek, understated stealth appearance.",
+          "Transforms gloss paint into a smooth, rich satin look without repainting.",
         icon: IconProtection,
       },
       {
         id: 2,
         title: "Stealth Look",
         description:
-          "Hydrophobic barrier repels water, mud and road-mud for quick, easy washes.",
+          "Hydrophobic topcoat repels water, dirt and mud for quick, easy washes.",
         icon: IconHydrophobic,
       },
 

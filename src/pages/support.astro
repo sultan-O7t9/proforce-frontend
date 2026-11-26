@@ -1,9 +1,15 @@
 ---
 import MainLayout from "@/layouts/MainLayout.astro";
-import { SITE } from "@/lib/site";
+import { PAGE_SEO, webPageJsonLd } from "@/lib/seo";
 import SupportPageContainerAstroComponent from "@/views/support/SupportPageContainer.svelte";
 ---
 
-<MainLayout title={"Support"} className="relative" headerTheme="dark">
+<MainLayout
+  metaTitle={PAGE_SEO.support.title}
+  description={PAGE_SEO.support.description}
+  jsonLd={webPageJsonLd(PAGE_SEO.support, "/support")}
+  className="relative"
+  headerTheme="dark"
+>
   <SupportPageContainerAstroComponent client:only />
 </MainLayout>

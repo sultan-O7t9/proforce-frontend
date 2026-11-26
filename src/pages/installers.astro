@@ -3,6 +3,7 @@ import MainLayout from "@/layouts/MainLayout.astro";
 import InstallerCard from "@/components/InstallerCard.svelte";
 import InstallerMapSearch from "@/views/installers/InstallerMapSearchLeaflet.svelte";
 import { INSTALLERS, MAPS_API_KEY } from "@/lib/site";
+import { PAGE_SEO, webPageJsonLd } from "@/lib/seo";
 
 interface Installer {
   name: string;
@@ -14,6 +15,9 @@ interface Installer {
 
 <MainLayout
   title={"Find an Installer"}
+  metaTitle={PAGE_SEO.installers.title}
+  description={PAGE_SEO.installers.description}
+  jsonLd={webPageJsonLd(PAGE_SEO.installers, "/installers")}
   className="relative"
   headerTheme="light"
   ctaVariant="filled"

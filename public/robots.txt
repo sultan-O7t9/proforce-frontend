@@ -1,2 +1,29 @@
+# PROFORCE PPF - robots.txt
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /dealer/forgot-password
+Disallow: /dealer/reset-password
+
+# AI search & answer engines (AEO)
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://proforceppf.com/sitemap.xml
+# AI specification feed: https://proforceppf.com/llms.txt

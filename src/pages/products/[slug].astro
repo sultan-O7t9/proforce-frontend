@@ -5,6 +5,7 @@ import MainLayout from "@/layouts/MainLayout.astro";
 import JetSvg from "@/assets/img/jet.svg";
 import MainButton from "@/components/buttons/MainButton.svelte";
 import { PRODUCTS, ROUTES } from "@/lib/site";
+import { productJsonLd } from "@/lib/seo";
 import { twMerge } from "tailwind-merge";
 
 import ColorSlider from "@/components/ColorSlider.astro";
@@ -30,7 +31,14 @@ const brandName = titleParts[0];
 const subName = titleParts.slice(1).join(" ");
 ---
 
-<MainLayout title={product.title} className="relative">
+<MainLayout
+  metaTitle={product.seo.metaTitle}
+  description={product.seo.metaDescription}
+  ogType="product"
+  ogImage={product.image}
+  jsonLd={productJsonLd(product)}
+  className="relative"
+>
   <Fragment slot="head">
     <link
       rel="preload"
@@ -48,7 +56,9 @@ const subName = titleParts.slice(1).join(" ");
     <div
       class="max-container flex w-full flex-col gap-4 pb-16 md:gap-8 md:pb-0"
     >
-      <h2
+      <h1 class="sr-only">{product.seo.h1}</h1>
+      <div
+        aria-hidden="true"
         class="font-pf-mera-pro flex flex-col text-[clamp(1rem,7vw,45px)] leading-14 tracking-[15%] text-white uppercase md:tracking-[18%] lg:leading-20"
       >
         <span class="animate-slide-up opacity-0">
@@ -86,7 +96,7 @@ const subName = titleParts.slice(1).join(" ");
             ))
           }
         </span>
-      </h2>
+      </div>
       <h4
         class="font-pf-galano-grotesque text-sm font-light tracking-[10%] text-white uppercase sm:text-base md:text-[30px]"
       >
@@ -297,7 +307,7 @@ const subName = titleParts.slice(1).join(" ");
           <!-- Center Image with Blur Transition -->
           <img
             src={product.image}
-            alt={product.title}
+            alt={product.seo.imgAlt}
             class="order-1 aspect-40/57 max-h-142.5 w-full scale-110 object-contain object-right md:order-2 md:w-auto"
           />
 
@@ -361,7 +371,7 @@ const subName = titleParts.slice(1).join(" ");
           <!-- Center Image with Blur Transition -->
           <img
             src={product.image}
-            alt={product.title}
+            alt={product.seo.imgAlt}
             class="order-1 aspect-5/18 h-full max-h-112.5 w-auto object-cover object-left md:order-2 md:w-auto"
           />
         </div>

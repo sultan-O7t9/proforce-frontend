@@ -2,9 +2,16 @@
 import InfoPageLayout from "@/layouts/InfoPageLayout.astro";
 
 import { TERMS } from "@/lib/site";
+import { PAGE_SEO, webPageJsonLd } from "@/lib/seo";
 ---
 
-<InfoPageLayout title="Terms & Conditions" updatedAt="November 26, 2026">
+<InfoPageLayout
+  title="Terms & Conditions"
+  updatedAt="November 26, 2026"
+  metaTitle={PAGE_SEO.terms.title}
+  description={PAGE_SEO.terms.description}
+  jsonLd={webPageJsonLd(PAGE_SEO.terms, "/terms")}
+>
   {
     TERMS
       ? TERMS.map((policy) => (

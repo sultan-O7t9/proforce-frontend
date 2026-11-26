@@ -3,10 +3,20 @@ import MainLayout from "@/layouts/MainLayout.astro";
 import MainButton from "@/components/buttons/MainButton.svelte";
 import { ROUTES } from "@/lib/site";
 
-const { title, subTitle } = Astro.props;
+import type { ComponentProps } from "astro/types";
+
+type SeoProps = Pick<
+  ComponentProps<typeof MainLayout>,
+  "metaTitle" | "description" | "jsonLd" | "noindex"
+>;
+interface Props extends SeoProps {
+  title?: string;
+  subTitle?: string;
+}
+const { title, subTitle, ...seo } = Astro.props;
 ---
 
-<MainLayout title={title} className="relative" headerTheme="dark">
+<MainLayout {...seo} title={title} className="relative" headerTheme="dark">
   <section class="dealer-login-section-container">
     <div
       class="max-container px-4 py-8 sm:px-8 md:px-16.5 md:py-17.5 lg:px-[clamp(1rem,6.2vw+1rem,100px)]"

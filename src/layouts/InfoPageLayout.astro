@@ -1,14 +1,20 @@
 ---
 import MainLayout from "@/layouts/MainLayout.astro";
 
-interface Props {
+import type { ComponentProps } from "astro/types";
+
+type SeoProps = Pick<
+  ComponentProps<typeof MainLayout>,
+  "metaTitle" | "description" | "jsonLd" | "noindex"
+>;
+interface Props extends SeoProps {
   title?: string;
   updatedAt?: string;
 }
-const { title = "", updatedAt = "" } = Astro.props;
+const { title = "", updatedAt = "", ...seo } = Astro.props;
 ---
 
-<MainLayout title={title} className="relative" headerTheme="dark">
+<MainLayout {...seo} title={title} className="relative" headerTheme="dark">
   <section class="info-page-section pb-24">
     <h1
       class="font-pf-mera-pro text-pf-navy-dark mb-10 px-8 pt-10 text-center text-xl tracking-[10%] uppercase md:mb-24 md:pt-16 md:text-2xl"

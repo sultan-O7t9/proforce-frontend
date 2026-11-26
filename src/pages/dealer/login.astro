@@ -1,10 +1,14 @@
 ---
 import DealerLayout from "@/layouts/DealerLayout.astro";
 import LoginForm from "@/views/dealer/login/LoginForm.svelte";
+import { PAGE_SEO, webPageJsonLd } from "@/lib/seo";
 ---
 
 <DealerLayout
   title="Dealer Portal Login"
+  metaTitle={PAGE_SEO.dealerPortal.title}
+  description={PAGE_SEO.dealerPortal.description}
+  jsonLd={webPageJsonLd(PAGE_SEO.dealerPortal, "/dealer/login")}
   subTitle="Sign in to manage inventory, register warranties, and track key business insights."
 >
   <LoginForm client:load />

@@ -17,6 +17,7 @@ import MapSection from "@/views/home/MapSection.astro";
 
 import HeroBg from "@/assets/img/home/bg-temp.png";
 import LoaderScreen from "@/components/LoaderScreen.astro";
+import { HOME_JSON_LD, HOME_SEO } from "@/lib/seo";
 
 const optimizedBg = await getImage({
   src: HeroBg,
@@ -25,7 +26,15 @@ const optimizedBg = await getImage({
 });
 ---
 
-<MainLayout title="Home" className="relative">
+<MainLayout
+  metaTitle={HOME_SEO.title}
+  description={HOME_SEO.description}
+  ogDescription={HOME_SEO.ogDescription}
+  twitterDescription={HOME_SEO.twitterDescription}
+  keywords={HOME_SEO.keywords}
+  jsonLd={HOME_JSON_LD}
+  className="relative"
+>
   <Fragment slot="head">
     <link
       rel="preload"
