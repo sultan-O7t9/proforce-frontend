@@ -4,6 +4,8 @@
     import MainButton from "@/components/buttons/MainButton.svelte";
     import Input from "@/components/forms/Input.svelte";
     import supportLogo from "@/assets/img/support-logo.svg";
+    import PortalNotice from "@/components/PortalNotice.svelte";
+    import { PORTALS_LIVE } from "@/lib/site";
 
     import WarrantyRegistration from "@/views/support/WarrantyRegistration.svelte";
     import WarrantyVerification from "@/views/support/WarrantyVerification.svelte";
@@ -109,6 +111,12 @@
         <div
             class="max-container flex flex-col gap-12 px-4 py-8 sm:px-8 md:gap-24 md:px-16.5 md:py-17.5 lg:px-[clamp(1rem,6.2vw+1rem,100px)]"
         >
+            {#if !PORTALS_LIVE}
+                <PortalNotice
+                    className="-mb-4 md:-mb-12"
+                    message="Our Warranty & Verification portals are currently being upgraded and will be live soon. Stay tuned."
+                />
+            {/if}
             <div>
                 <div class="mb-10 flex flex-col gap-4 md:gap-6">
                     <h1

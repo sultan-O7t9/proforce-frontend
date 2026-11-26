@@ -1,5 +1,6 @@
 <script lang="ts">
     import MainButton from "@/components/buttons/MainButton.svelte";
+    import { PORTALS_LIVE } from "@/lib/site";
     import Input from "@/components/forms/Input.svelte";
     import AlertMessage from "@/components/AlertMessage.svelte"; // Adjust path as needed
     import supportLogo from "@/assets/img/support-logo.svg";
@@ -29,6 +30,7 @@
     }
 
     function handleVerify() {
+        if (!PORTALS_LIVE) return;
         rollIdError = "";
 
         if (!productRollId.trim()) {
@@ -92,6 +94,7 @@
                     on:input={() => (rollIdError = "")}
                 />
                 <MainButton type="button"
+                    disabled={!PORTALS_LIVE}
                     label="Verify"
                     htmlType="submit"
                     className="bg-pf-navy hover:text-pf-navy border-pf-navy flex justify-center px-5 py-3.5 text-xs font-semibold tracking-[1%] transition-colors duration-200 hover:bg-transparent sm:w-4/5 md:max-w-62.5 md:px-4 md:py-4 md:text-sm"

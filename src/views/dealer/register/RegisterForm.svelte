@@ -1,6 +1,8 @@
 <script lang="ts">
     import { onMount } from "svelte";
     import MainButton from "@/components/buttons/MainButton.svelte";
+    import { PORTALS_LIVE } from "@/lib/site";
+    import PortalNotice from "@/components/PortalNotice.svelte";
     import { COUNTRY_OPTIONS } from "@/lib/site";
     import Input from "@/components/forms/Input.svelte";
     import RadioGroup from "@/components/forms/RadioGroup.svelte";
@@ -100,6 +102,12 @@
         <div
             class="max-container px-4 py-8 sm:px-8 md:px-16.5 md:py-17.5 lg:px-[clamp(1rem,6.2vw+1rem,100px)]"
         >
+            {#if !PORTALS_LIVE}
+                <PortalNotice
+                    className="mb-8 md:mb-12"
+                    message="Our Dealer Portal is currently being upgraded and partner applications will open soon. Stay tuned."
+                />
+            {/if}
             <div
                 class="bg-pf-ghost-white/50 flex flex-col items-center justify-center gap-8.75 rounded-lg px-4 py-8 md:gap-17.5 md:px-10 md:py-15"
             >
@@ -228,6 +236,7 @@
                     <MainButton
                         label="Submit for Registration"
                         htmlType="submit" type="button"
+                        disabled={!PORTALS_LIVE}
                         className="bg-pf-navy hover:text-pf-navy border-pf-navy mx-auto flex max-w-95 justify-center px-5 py-3.5 text-xs font-semibold tracking-[1%] transition-colors duration-200 hover:bg-transparent sm:w-4/5 md:px-4 md:py-4 md:text-sm"
                     />
                 </form>

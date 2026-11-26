@@ -22,6 +22,12 @@ export const SITE = {
   url: "https://proforceppf.com",
 } as const;
 
+/**
+ * Warranty, verification and dealer portals are offline while the backend is
+ * upgraded. Flip to true to remove the notices and re-enable the form buttons.
+ */
+export const PORTALS_LIVE = false;
+
 export const BREAKPOINTS = {
   md: 768,
 } as const;

@@ -1,7 +1,8 @@
 ---
 import MainLayout from "@/layouts/MainLayout.astro";
 import MainButton from "@/components/buttons/MainButton.svelte";
-import { ROUTES } from "@/lib/site";
+import PortalNotice from "@/components/PortalNotice.svelte";
+import { PORTALS_LIVE, ROUTES } from "@/lib/site";
 
 import type { ComponentProps } from "astro/types";
 
@@ -21,6 +22,14 @@ const { title, subTitle, ...seo } = Astro.props;
     <div
       class="max-container px-4 py-8 sm:px-8 md:px-16.5 md:py-17.5 lg:px-[clamp(1rem,6.2vw+1rem,100px)]"
     >
+      {
+        !PORTALS_LIVE && (
+          <PortalNotice
+            className="mb-8 md:mb-12"
+            message="Our Dealer Portal is currently being upgraded and will be live soon. Stay tuned."
+          />
+        )
+      }
       <div
         class="md:bg-pf-ghost-white/50 s:px-8 flex flex-col items-center justify-center gap-8.75 rounded-lg pt-8 md:gap-17.5 md:px-10 md:py-15"
       >

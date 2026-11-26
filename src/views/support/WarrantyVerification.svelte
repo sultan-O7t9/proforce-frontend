@@ -1,6 +1,7 @@
 <script lang="ts">
     import Input from "@/components/forms/Input.svelte";
     import MainButton from "@/components/buttons/MainButton.svelte";
+    import { PORTALS_LIVE } from "@/lib/site";
     import AlertMessage from "@/components/AlertMessage.svelte";
     import { twMerge } from "tailwind-merge";
     import ContactModal from "./ContactModal.svelte";
@@ -29,6 +30,7 @@
     };
 
     function handleSubmit() {
+        if (!PORTALS_LIVE) return;
         errors = {}; // Reset errors
 
         if (!productRollId) errors.productRollId = "This field is required.";
@@ -77,6 +79,7 @@
                 />
 
                 <MainButton type="button"
+                    disabled={!PORTALS_LIVE}
                     label="Verify"
                     htmlType="submit"
                     className="bg-pf-navy hover:text-pf-navy border-pf-navy flex justify-center px-5 py-3.5 text-xs font-semibold tracking-[1%] transition-colors duration-200 hover:bg-transparent sm:w-4/5 md:max-w-62.5 md:px-4 md:py-4 md:text-sm mt-10 md:mt-12.5"

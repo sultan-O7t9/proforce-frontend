@@ -6,6 +6,7 @@
     import DatePicker from "@/components/forms/DatePicker.svelte";
     import Checkbox from "@/components/forms/Checkbox.svelte";
     import MainButton from "@/components/buttons/MainButton.svelte";
+    import { PORTALS_LIVE } from "@/lib/site";
     import AlertMessage from "@/components/AlertMessage.svelte";
     import { COUNTRY_OPTIONS, PRODUCT_OPTIONS, ROUTES, INSTALLERS, INSTALLER_OPTIONS, getInstallerOptions } from "@/lib/site";
     import AlertMessageModal from "@/components/AlertMessageModal.svelte";
@@ -88,6 +89,7 @@
     let errors: Record<string, string> = {};
 
     function handleSubmit() {
+        if (!PORTALS_LIVE) return;
         errors = {}; // Reset errors
 
 
@@ -334,6 +336,7 @@
                 label="Submit for Registration"
                 htmlType="submit"
                 type="button"
+                disabled={!PORTALS_LIVE}
                 className="bg-pf-navy hover:text-pf-navy border-pf-navy mx-auto flex max-w-95 justify-center px-5 py-3.5 text-xs font-semibold tracking-[1%] transition-colors duration-200 hover:bg-transparent sm:w-4/5 md:px-4 md:py-4 md:text-sm"
             />
         </form>
