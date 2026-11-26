@@ -587,8 +587,42 @@ export const INSTALLERS = {
           lng: 73.0748458,
         },
       },
+      {
+        name: "The Studio",
+        contact: "0331-7557766",
+        address: "8 Hill Rd, F-6/3, Islamabad 44220",
+        instagram: "https://www.instagram.com/thestudioisb",
+        google_map: "https://maps.app.goo.gl/g9yvV8EeevgnDo9s7",
+        marker: {
+          lat: 33.7348193,
+          lng: 73.07135,
+        },
+      },
+      {
+        name: "Finesse Car Care Isb",
+        contact: "0306-5885222",
+        address: "Opposite NUST Gate # 02, H-13, Islamabad, 55000",
+        instagram: "https://www.instagram.com/finesse.carcare.pk",
+        google_map: "https://maps.app.goo.gl/5YZeUX49mDh9j7zG9",
+        marker: {
+          lat: 33.6491,
+          lng: 72.9912,
+        },
+      },
     ],
     lahore: [
+      {
+        name: "Finesse Car Care",
+        contact: "0306-5885222",
+        address:
+          "Total Petrol Pump, Main Ferozpur Road, next to Hameed Latif Hospital, Abu Bakar Block, Garden Town, Lahore, 54600",
+        instagram: "https://www.instagram.com/finesse.carcare.pk",
+        google_map: "https://maps.app.goo.gl/pNoMjNXCp8mHvZDH8",
+        marker: {
+          lat: 31.4997,
+          lng: 74.3236,
+        },
+      },
       {
         name: "Auto Aesthetica",
         contact: "0324 4117527",
@@ -618,14 +652,52 @@ export const INSTALLERS = {
     rawalpindi: [
       {
         name: "Car Art",
-        contact: "03325122952",
+        contact: "0332-5121952",
         address:
-          "Commercial Plot B, Main Airport Road, St 9, Faisal Colony, Rawalpindi. 00444",
+          "Commercial Plot # B, Main Airport Road, St 9, Faisal Colony, Rawalpindi 00444",
         instagram: "https://www.instagram.com/carartpakistan",
-        google_map: "https://maps.app.goo.gl/QTyXYtntVB8GR6K87?g_st=ic",
+        google_map: "https://maps.app.goo.gl/TRnWZXGvW62qhR8G8",
         marker: {
-          lat: 33.5855,
-          lng: 73.0837,
+          lat: 33.6025491,
+          lng: 73.1228961,
+        },
+      },
+      {
+        name: "Detail Dungeon",
+        contact: "03260167777",
+        address:
+          "Al-Samad Tower, GT Road, adjacent Elysium Marquee, Model Town Humak, Islamabad",
+        instagram: "https://www.instagram.com/detaildungeon",
+        google_map: "https://maps.app.goo.gl/u5P7cjQwqDqzq3Wt9",
+        marker: {
+          lat: 33.5369648,
+          lng: 73.1256279,
+        },
+      },
+      {
+        name: "Reload Auto",
+        contact: "0308-5559999",
+        address:
+          "Alfalah Plaza, Kiyani House Street, Opp DHA 2 Gate 2, GT Road, Islamabad 00666",
+        instagram: "https://www.instagram.com/reloadautocaree",
+        google_map: "https://maps.app.goo.gl/sYMfV5LaVvwJCJRS9",
+        marker: {
+          lat: 33.5237103,
+          lng: 73.1418174,
+        },
+      },
+    ],
+    bahawalpur: [
+      {
+        name: "Reshine Car Studio",
+        contact: "0300-4801333",
+        address:
+          "Lower Ground Floor, Gourmet Bakers, Gulberg Road, Model Town, Bahawalpur, 63100",
+        instagram: "https://www.instagram.com/reshinecarstudio",
+        google_map: "https://maps.app.goo.gl/mSUXw9kteRpmjpZ57",
+        marker: {
+          lat: 29.4004814,
+          lng: 71.6546185,
         },
       },
     ],
@@ -786,7 +858,7 @@ export const PRODUCTS = [
         id: 3,
         title: "Color Change",
         description:
-          "Hydrophobic, UV-resistant topcoat repels dirt and keeps color vibrant.",
+          "Transform your car’s appearance with a seamless, reversible color change.",
         icon: IconHydrophobic,
       },
       {
@@ -896,7 +968,7 @@ export const PRODUCTS = [
         id: 1,
         title: "Highway Armor",
         description:
-          "Upgraded 8-mil film cushions your paint against rock chips at highway speed.",
+          "Upgraded 8.5-mil film cushions your paint against rock chips at highway speed.",
         icon: IconResistance,
       },
       {
@@ -965,14 +1037,14 @@ export const PRODUCTS = [
         id: 3,
         title: "color Cap sheet",
         description:
-          "Evocoat topcoat adds wet shine, blocks UV and offers fast, easy pre-cut weeding.",
+          "Tinted protective cap sheet highlights cut lines for faster, easier pre-cut film weeding.",
         icon: IconProtection,
       },
       {
         id: 2,
         title: "ultra clarity",
         description:
-          "Hydrophobic surface enhances color with metallic pop and repels water & dirt.",
+          "Crystal-clear, distortion-free film enhances factory paint depth and makes metallic finishes pop.",
         icon: IconHydrophobic,
       },
       {
@@ -1152,7 +1224,7 @@ export const PRODUCTS = [
         id: 3,
         title: "Satin Matte Finish",
         description:
-          "Transforms gloss paint into a smooth, rich matte look with a premium feel.",
+          "A low-glare satin finish delivers a sleek, understated stealth appearance.",
         icon: IconProtection,
       },
       {
