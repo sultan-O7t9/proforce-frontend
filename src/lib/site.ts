@@ -585,7 +585,7 @@ export const INSTALLERS = {
       },
       {
         name: "Galaxy Car Detailing",
-        contact: "03405771140",
+        contact: "0340 5771140",
         address:
           "Rajput Plaza Fazal E Haq Rd, near PIA booking office, Block E, G-6/2 Blue Area, Islamabad 44000",
         instagram: "https://www.instagram.com/galaxycardetailing",
@@ -597,7 +597,7 @@ export const INSTALLERS = {
       },
       {
         name: "The Studio",
-        contact: "0331-7557766",
+        contact: "0331 7557766",
         address: "8 Hill Rd, F-6/3, Islamabad 44220",
         instagram: "https://www.instagram.com/thestudioisb",
         google_map: "https://maps.app.goo.gl/g9yvV8EeevgnDo9s7",
@@ -608,7 +608,7 @@ export const INSTALLERS = {
       },
       {
         name: "Finesse Car Care Isb",
-        contact: "0306-5885222",
+        contact: "0306 5885222",
         address: "Opposite NUST Gate # 02, H-13, Islamabad, 55000",
         instagram: "https://www.instagram.com/finesse.carcare.pk",
         google_map: "https://maps.app.goo.gl/5YZeUX49mDh9j7zG9",
@@ -621,7 +621,7 @@ export const INSTALLERS = {
     lahore: [
       {
         name: "Finesse Car Care",
-        contact: "0306-5885222",
+        contact: "0306 5885222",
         address:
           "Total Petrol Pump, Main Ferozpur Road, next to Hameed Latif Hospital, Abu Bakar Block, Garden Town, Lahore, 54600",
         instagram: "https://www.instagram.com/finesse.carcare.pk",
@@ -660,7 +660,7 @@ export const INSTALLERS = {
     rawalpindi: [
       {
         name: "Car Art",
-        contact: "0332-5121952",
+        contact: "0332 5121952",
         address:
           "Commercial Plot # B, Main Airport Road, St 9, Faisal Colony, Rawalpindi 00444",
         instagram: "https://www.instagram.com/carartpakistan",
@@ -672,7 +672,7 @@ export const INSTALLERS = {
       },
       {
         name: "Detail Dungeon",
-        contact: "03260167777",
+        contact: "0326 0167777",
         address:
           "Al-Samad Tower, GT Road, adjacent Elysium Marquee, Model Town Humak, Islamabad",
         instagram: "https://www.instagram.com/detaildungeon",
@@ -684,7 +684,7 @@ export const INSTALLERS = {
       },
       {
         name: "Reload Auto",
-        contact: "0308-5559999",
+        contact: "0308 5559999",
         address:
           "Alfalah Plaza, Kiyani House Street, Opp DHA 2 Gate 2, GT Road, Islamabad 00666",
         instagram: "https://www.instagram.com/reloadautocaree",
@@ -698,7 +698,7 @@ export const INSTALLERS = {
     bahawalpur: [
       {
         name: "Reshine Car Studio",
-        contact: "0300-4801333",
+        contact: "0300 4801333",
         address:
           "Lower Ground Floor, Gourmet Bakers, Gulberg Road, Model Town, Bahawalpur, 63100",
         instagram: "https://www.instagram.com/reshinecarstudio",
@@ -726,7 +726,7 @@ export const INSTALLERS = {
     jhelum: [
       {
         name: "Auto Correct",
-        contact: "03213070100",
+        contact: "0321 3070100",
         address: "GT road, Kala Gujran, Jhelum. 49600",
         instagram: "https://www.instagram.com/autocorrectpk",
         google_map: "https://maps.app.goo.gl/29xcfdq23WRebMFz8?g_st=ic",
